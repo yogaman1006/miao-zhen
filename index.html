@@ -70,7 +70,7 @@ header{padding:calc(8px + env(safe-area-inset-top,0px)) 16px 6px;display:flex;al
 
 /* ---------- feed ---------- */
 main{flex:1;min-height:0;position:relative}
-#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;position:relative}
 .post{
   height:100%;scroll-snap-align:start;scroll-snap-stop:always;
   display:flex;flex-direction:column;padding:14px 16px 12px;gap:10px;
@@ -79,11 +79,6 @@ main{flex:1;min-height:0;position:relative}
 .tagpill.none{background:var(--panel2);color:var(--warn);border:1px dashed var(--warn)}
 .embed-wrap{flex:1;min-height:0;overflow:hidden;border-radius:18px;background:var(--panel);border:1px solid var(--line);position:relative}
 .post-photo{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;pointer-events:none;-webkit-touch-callout:none}
-.sound-btn{
-  position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:6;min-height:44px;padding:8px 16px;
-  border-radius:999px;background:rgba(0,0,0,.68);border:1px solid rgba(255,255,255,.4);
-  color:#fff;font-size:16px;font-weight:800;
-}
 .btn{
   min-height:56px;border-radius:16px;padding:10px 14px;font-size:18px;font-weight:800;
   background:var(--panel2);color:var(--text);border:1px solid var(--line);
@@ -192,10 +187,14 @@ nav.bottom .badge{
 .foot-notes p{margin:4px 0}
 /* 看影片畫面：影片撐滿；長按才出現的標籤列和按鈕疊在底部 */
 #view-home .post{position:relative;padding:0;gap:0;display:block;max-width:none;margin:0}
-#view-home .embed-wrap{position:absolute;inset:0;border:0;border-radius:0;background:#000;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#view-home .embed-wrap{position:absolute;inset:0;z-index:2;border:0;border-radius:0;background:#000;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#view-home .post.live .embed-wrap{background:transparent}
+#view-home .post.live .post-photo{opacity:0}
 /* YouTube 播放器只有一個，蓋在目前這支上面；它不接手指（pointer-events:none），上下滑、長按、點一下都落在下面的卡片 */
-#player-layer{position:absolute;inset:0;z-index:2;pointer-events:none;background:#000;opacity:1;transition:opacity .15s}
-#player-layer.off{opacity:0}
+/* YouTube 播放器只有一個，放在捲動區裡、壓在目前這支卡片的正下面，跟著卡片一起滑；
+   手指碰到的永遠是上面那層透明的卡片，所以上下滑、長按、點一下都歸這個網頁，不會被 YouTube 吃掉 */
+#player-layer{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none;background:#000;opacity:1;transition:opacity .15s}
+/* 換支時不把播放器變透明（iPhone 可能把看不見的影片當成不用播），改由上面那張卡片的縮圖蓋住，開始播才把卡片變透明 */
 #player-layer iframe,#yt-player{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
 .ov{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:24px 62px calc(10px + env(safe-area-inset-bottom)) 10px;
   background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px}
@@ -215,7 +214,7 @@ nav.bottom .badge{
 #view-home .ov,#view-home .to-classify{transition:opacity .25s}
 #view-home:not(.show-ui) .ov,#view-home:not(.show-ui) .to-classify{opacity:0;pointer-events:none}
 #view-home.bare .to-classify{opacity:1;pointer-events:auto;bottom:auto;top:calc(10px + env(safe-area-inset-top))}
-#view-home.bare #player-layer,#view-home.bare .sound-btn{display:none}
+#view-home.bare #player-layer{visibility:hidden}
 .ov .ov-btn{min-height:44px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:800;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;flex:none;text-decoration:none;display:inline-flex;align-items:center}
 .ov .ov-btn.armed{background:var(--danger);border-color:var(--danger)}
 .skip-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 20px;background:rgba(0,0,0,.5);color:#fff;font-size:20px;font-weight:800;opacity:0;pointer-events:none;
@@ -227,10 +226,8 @@ nav.bottom .badge{
 </style>
 </head>
 <body>
-<main id="view-home"><div id="feed" aria-live="polite"></div>
-  <div id="player-layer" class="off" aria-hidden="true"><div id="yt-player"></div></div>
+<main id="view-home"><div id="feed" aria-live="polite"><div id="player-layer" class="off" aria-hidden="true"><div id="yt-player"></div></div></div>
   <div class="skip-flash" id="flash"></div>
-  <button class="sound-btn" id="sound-btn" type="button" hidden>開聲音</button>
   <button class="to-classify" id="to-classify" type="button" aria-label="分類頁">☰</button></main>
 <section id="view-classify" hidden aria-label="分類頁">
   <header>
@@ -1535,7 +1532,6 @@ function applyView(){
   document.getElementById("tab-classify").classList.toggle("on", view==="classify");
   document.querySelector("nav.bottom").hidden = view==="home";
   if(view!=="home") hideUi();
-  updateSoundBtn();
 }
 
 /* ---------- 標籤 ---------- */
@@ -1917,6 +1913,9 @@ function appendMore(){
   homeOrder = homeOrder.concat(ids);
   mountSections(feed, ids);
 }
+function clearFeed(feed){
+  Array.prototype.slice.call(feed.children).forEach(function(n){ if(n.id!=="player-layer") n.remove(); });
+}
 function renderHome(){
   var feed = document.getElementById("feed");
   endView();
@@ -1925,8 +1924,12 @@ function renderHome(){
   homeView.classList.add("bare");
   layerOff(true);
   pausePlayer();
+  clearFeed(feed);
   function empty(h1, p, btn){
-    feed.innerHTML = '<div class="empty"><div class="big">苗振</div><h1>'+h1+'</h1><p>'+p+'</p>'+(btn||"")+'</div>';
+    var div = document.createElement("div");
+    div.className = "empty";
+    div.innerHTML = '<div class="big">苗振</div><h1>'+h1+'</h1><p>'+p+'</p>'+(btn||"");
+    feed.appendChild(div);
   }
   if(!state.posts.length){
     empty("動作都刪掉了", "可以用分類頁的「備份匯出／匯入」把之前的備份匯回來。");
@@ -1942,7 +1945,6 @@ function renderHome(){
   }
   if(!activePosts().length && !homeOrder.length){ empty("影片都在封存裡", "到「分類」頁點「封存」篩選，可以把想看的移回來。"); return; }
   if(!homeOrder.length){ empty("目前沒有播得了的影片", "到「分類」頁看每支的原因，可以點一下再試。"); return; }
-  feed.innerHTML = "";
   homeView.classList.remove("bare");
   mountSections(feed, homeOrder);
   settleSoon(0);
@@ -1968,7 +1970,6 @@ function settle(){
 var lastScrollTop = 0;
 document.getElementById("feed").addEventListener("scroll", function(){
   var feed = this;
-  if(Math.abs(feed.scrollTop - lastScrollTop) > 2 && current && Math.abs(current.sec.offsetTop - feed.scrollTop) > 8) layerOff();
   lastScrollTop = feed.scrollTop;
   if(feed.scrollTop + feed.clientHeight*3 >= feed.scrollHeight) appendMore();
   if(uiShownTop!==null){
@@ -1977,7 +1978,7 @@ document.getElementById("feed").addEventListener("scroll", function(){
   }
   settleSoon();
 }, {passive:true});
-window.addEventListener("resize", function(){ settleSoon(); });
+window.addEventListener("resize", function(){ if(current) placeLayer(current.sec); settleSoon(); });
 
 /* ---------- 長按 0.7 秒叫出標籤列和按鈕；點一下暫停／繼續 ---------- */
 var longPressAt = 0;
@@ -2105,11 +2106,20 @@ window.addEventListener("pagehide", function(){ endView(); flushSave(); });
 /* ---------- YouTube 播放器：整頁只有一個，換支時 loadVideoById，只播 s–e，播完從 s 重播 ---------- */
 var player = null, playerReady = false, apiState = "idle", pending = null;
 var soundOn = false, soundCheck = null;
-function layerOff(now){ var l = document.getElementById("player-layer"); l.classList.add("off"); }
-function layerOn(){ if(view==="home") document.getElementById("player-layer").classList.remove("off"); }
-function updateSoundBtn(){
-  var b = document.getElementById("sound-btn");
-  b.hidden = soundOn || view!=="home" || apiState==="failed";
+function layerOff(){
+  document.getElementById("player-layer").classList.add("off");
+  Array.prototype.forEach.call(document.querySelectorAll("#feed .post.live"), function(s){ s.classList.remove("live"); });
+}
+function layerOn(){
+  if(view!=="home" || !current) return;
+  document.getElementById("player-layer").classList.remove("off");
+  current.sec.classList.add("live");
+}
+/* 把播放器移到這張卡片正下面（只改位置，不搬動元素，YouTube 不會重新載入） */
+function placeLayer(sec){
+  var l = document.getElementById("player-layer"), feed = document.getElementById("feed");
+  l.style.top = sec.offsetTop + "px";
+  l.style.height = (feed.clientHeight || sec.offsetHeight) + "px";
 }
 function loadApi(){
   if(apiState!=="idle") return;
@@ -2124,7 +2134,6 @@ function loadApi(){
 }
 function apiFailed(msg){
   apiState = "failed";
-  updateSoundBtn();
   toast(msg+"；長按影片可以在 YouTube 開", 8000);
 }
 function makePlayer(){
@@ -2162,7 +2171,7 @@ function loadInto(c, first){
     if(current!==c || !playerReady) return;
     var st = player.getPlayerState();
     if(st!==1 && st!==3 && !c.userPaused){
-      if(soundOn){ soundOn = false; player.mute(); updateSoundBtn(); }
+      if(soundOn){ soundOn = false; player.mute(); }
       player.playVideo();
     }
   }, 2500);
@@ -2187,6 +2196,7 @@ function activate(sec){
     sec.dataset.tagsig = tagSig(post);
   }
   layerOff();
+  placeLayer(sec);
   if(apiState==="failed") return;
   if(!playerReady){ pending = current; loadApi(); return; }
   loadInto(current, false);
@@ -2249,12 +2259,23 @@ function onYtError(e){
   removeSections(id);
   if(view==="classify") renderClassifyList();
 }
-document.getElementById("sound-btn").addEventListener("click", function(){
+/* 沒有「開聲音」鈕：iPhone 規定一開始只能靜音自動播，所以碰一下畫面（點、滑、長按都算）就打開聲音，之後換支也保持有聲 */
+function soundUp(){
   soundOn = true;
-  updateSoundBtn();
-  if(current) current.sound = true;
-  if(playerReady){ player.unMute(); player.setVolume(100); if(current && !current.userPaused) player.playVideo(); }
-});
+  if(!playerReady) return;
+  try{
+    if(!player.isMuted()) return;
+    player.unMute(); player.setVolume(100);
+    var c = current;
+    // iPhone 若因為開聲音把影片停掉：改回靜音繼續播，下次碰畫面再試
+    setTimeout(function(){
+      if(!c || c!==current || c.userPaused) return;
+      var st = player.getPlayerState();
+      if(st===2){ soundOn = false; player.mute(); player.playVideo(); }
+    }, 1200);
+  }catch(e){}
+}
+["touchend","click"].forEach(function(n){ document.addEventListener(n, soundUp, true); });
 
 render();
 })();
