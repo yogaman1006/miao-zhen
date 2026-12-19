@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="苗振動作庫">
+<meta name="theme-color" content="#d9d7d2">
+<title>苗振動作庫</title>
+<style>
+:root{--bg:#d9d7d2;--card:#e9e7e3;--ink:#2b2b2a;--sub:#5f5e5b;--line:#bdbab4;--dark:#3a3a38;--on:#2b2b2a;--onInk:#f1efeb}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Heiti TC",sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%;overflow-x:hidden}
+header{padding:14px 16px 6px;padding-top:max(14px,env(safe-area-inset-top))}
+h1{font-size:24px;margin:0;letter-spacing:.02em}
+#playerWrap{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+#player{position:relative;width:100%;aspect-ratio:16/9;background:var(--dark);border-radius:10px;overflow:hidden}
+#player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#player .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cfccc6;font-size:18px;padding:16px;text-align:center}
+#now{margin:8px 0 0;font-size:17px;word-break:break-word}
+#yt{display:inline-block;margin-top:4px;font-size:17px;color:var(--ink)}
+#yt[hidden]{display:none}
+.tools{padding:12px 16px 4px}
+#q{width:100%;font-size:18px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);-webkit-appearance:none;appearance:none}
+#chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 16px 4px}
+.chip{font-size:17px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--on);color:var(--onInk);border-color:var(--on)}
+#count{padding:6px 16px;color:var(--sub);font-size:17px}
+#list{list-style:none;margin:0;padding:0 16px 8px;display:grid;gap:10px}
+.card{width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:block}
+.card.playing{border-color:var(--dark);box-shadow:inset 4px 0 0 var(--dark)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .nm{font-size:19px;font-weight:600}
+.card .ct{font-size:15px;color:var(--sub);white-space:nowrap}
+.card .tm{font-size:17px;margin-top:2px}
+.card .nt{font-size:17px;color:var(--sub);margin-top:4px;word-break:break-word}
+footer{padding:14px 16px 28px;padding-bottom:max(28px,env(safe-area-inset-bottom));color:var(--sub);font-size:17px}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<header><h1>苗振動作庫</h1></header>
+<div id="playerWrap">
+  <div id="player"><div class="hint">點下面的動作，這裡播精華</div></div>
+  <p id="now">還沒選動作</p>
+  <a id="yt" href="#" target="_blank" rel="noopener" hidden>在 YouTube 開啟</a>
+</div>
+<div class="tools"><input id="q" type="search" placeholder="搜尋動作或重點" aria-label="搜尋" autocomplete="off"></div>
+<div id="chips"></div>
+<div id="count"></div>
+<ul id="list"></ul>
+<footer>
+  <p>1 支會員專屬影片沒有放。</p>
+  <p>標題沒寫器材的動作，分類可能還有漏。</p>
+  <p>秒數誤差約 ±2 秒。</p>
+</footer>
+<script>
+const DATA = [
+ {
+  "cat": "小飛鳥",
+  "id": "XaWHEKqvKy4",
+  "s": 0,
+  "e": 42,
+  "name": "小飛鳥向上肩屈",
+  "note": "錯誤：0–34　正確：35–42"
+ },
+ {
+  "cat": "小飛鳥",
+  "id": "XtWhBU9hTBo",
+  "s": 50,
+  "e": 68,
+  "name": "繩索下拉下背",
+  "note": "無錯誤 正確60-68 字幕： 然後你的腳後跟一直抬起來→這個要把氣吸到胸腰筋膜"
+ },
+ {
+  "cat": "小飛鳥",
+  "id": "tP6IBdQ5sPg",
+  "s": 25,
+  "e": 42,
+  "name": "跪姿小飛鳥夾胸",
+  "note": "無錯誤（口述後果）正確36-42"
+ },
+ {
+  "cat": "小飛鳥",
+  "id": "ofbS8fITcuQ",
+  "s": 28,
+  "e": 56,
+  "name": "跪姿飛鳥夾胸",
+  "note": "無錯誤 正確46-56 字幕： 這個是練胸的外側緣→因為你不夾緊"
+ },
+ {
+  "cat": "龍門架",
+  "id": "fCS6TfpucWU",
+  "s": 6,
+  "e": 34,
+  "name": "低位前平舉往前推",
+  "note": "無錯誤 字幕： 如果你做好了→你方便往前推"
+ },
+ {
+  "cat": "龍門架",
+  "id": "1giDSksNxrU",
+  "s": 58,
+  "e": 72,
+  "name": "低位夾胸練上胸",
+  "note": "錯誤0-8隔開未含 字幕： 滑輪調到最低→手臂與軀幹夾角45–60度"
+ },
+ {
+  "cat": "龍門架",
+  "id": "Lq0Hv0xZSkk",
+  "s": 4,
+  "e": 19,
+  "name": "單手握把扶腰後移",
+  "note": "無錯誤 正確10-19 字幕： 放在門框上→你按你的腰"
+ },
+ {
+  "cat": "龍門架",
+  "id": "5F12_iVimL4",
+  "s": 14,
+  "e": 32,
+  "name": "單腿繩索髖鉸鏈",
+  "note": "無錯誤 字幕： 我可以這樣練→小腿盡量垂直"
+ },
+ {
+  "cat": "龍門架",
+  "id": "FlvTEV7uOX4",
+  "s": 28,
+  "e": 48,
+  "name": "單臂前平舉",
+  "note": "無錯誤 字幕： 又要往上→又要往前"
+ },
+ {
+  "cat": "龍門架",
+  "id": "ZVH5GlOVZzc",
+  "s": 15,
+  "e": 38,
+  "name": "大重量跪姿夾胸",
+  "note": "無錯誤 正確28-38 字幕： 肩關節……→(無明顯字幕)"
+ },
+ {
+  "cat": "龍門架",
+  "id": "cX_mX8dTQCM",
+  "s": 8,
+  "e": 20,
+  "name": "站姿夾胸",
+  "note": "無錯誤 正確12-20 字幕： 初學者肩穩定不好→(無明顯字幕)"
+ },
+ {
+  "cat": "龍門架",
+  "id": "n-atBMjr8_s",
+  "s": 230,
+  "e": 272,
+  "name": "站姿繩索臂屈伸",
+  "note": "錯誤230-252 正確252-272 字幕： 大臂不要跟過去了→肩膀出來了"
+ },
+ {
+  "cat": "龍門架",
+  "id": "alpEWxsjOLk",
+  "s": 63,
+  "e": 88,
+  "name": "繩索前平舉",
+  "note": "無錯誤 字幕： 直接在這兒也啟動→這樣才能把這裏摳進去"
+ },
+ {
+  "cat": "龍門架",
+  "id": "KxbRsRe75J0",
+  "s": 9,
+  "e": 38,
+  "name": "繩索前平舉肩屈",
+  "note": "無錯誤 字幕： 既往上做肩屈的動作→它是往外往後拉的"
+ },
+ {
+  "cat": "龍門架",
+  "id": "wn7twEPXJgE",
+  "s": 18,
+  "e": 45,
+  "name": "高位拉繩重心後移",
+  "note": "無錯誤 正確30-45 字幕： 把足弓升起來→始終把你往前拉"
+ },
+ {
+  "cat": "龍門架",
+  "id": "OuHahpObXmY",
+  "s": 111,
+  "e": 182,
+  "name": "龍門架前平舉",
+  "note": "錯誤111-115 正確120-182 字幕： 她是控制不了她的肋骨的→(無清楚字幕)"
+ },
+ {
+  "cat": "龍門架",
+  "id": "x6Cu01MGht8",
+  "s": 18,
+  "e": 71,
+  "name": "龍門架夾胸",
+  "note": "錯誤18-44 正確45-71"
+ },
+ {
+  "cat": "繩索",
+  "id": "FF3NPoOOUPo",
+  "s": 0,
+  "e": 12,
+  "name": "三角肌後束繩索後拉",
+  "note": "錯誤：無　正確：6–12"
+ },
+ {
+  "cat": "繩索",
+  "id": "YjboDn535ek",
+  "s": 3,
+  "e": 26,
+  "name": "單臂繩索側平舉",
+  "note": "錯誤：無　正確：3–26"
+ },
+ {
+  "cat": "繩索",
+  "id": "UzkicYA1qJo",
+  "s": 65,
+  "e": 90,
+  "name": "坐姿划船",
+  "note": "錯誤：無（口述錯誤）　正確：83–90"
+ },
+ {
+  "cat": "繩索",
+  "id": "PMT8nLg0IoI",
+  "s": 54,
+  "e": 86,
+  "name": "坐姿划船（高效版）",
+  "note": "錯誤：低效版 0–12 未含（見下）　正確：54–86"
+ },
+ {
+  "cat": "繩索",
+  "id": "esSyB-7vqqw",
+  "s": 22,
+  "e": 51,
+  "name": "坐姿劃船",
+  "note": "錯誤：22–29 錯誤坐姿　正確：30–51"
+ },
+ {
+  "cat": "繩索",
+  "id": "c7Q97kcfIUI",
+  "s": 4,
+  "e": 18,
+  "name": "坐姿繩索划船",
+  "note": "無錯誤 字幕： 往前送→夾住"
+ },
+ {
+  "cat": "繩索",
+  "id": "vcQDb5ZaCNk",
+  "s": 16,
+  "e": 38,
+  "name": "寬握腕屈示範",
+  "note": "正確16-32 錯誤32-38 字幕： 加上指屈→勾不住"
+ },
+ {
+  "cat": "繩索",
+  "id": "2ViUktdU1P8",
+  "s": 0,
+  "e": 9,
+  "name": "直臂繩索下拉",
+  "note": "無錯誤 正確0-5 字幕： 繩索這樣往下拉的時候呢→是這個小臂前臂旋前"
+ },
+ {
+  "cat": "繩索",
+  "id": "Uqo3qsj7alk",
+  "s": 0,
+  "e": 14,
+  "name": "直臂繩索下拉",
+  "note": "無錯誤 正確0-6 字幕： 最重要的是→手指不能握得住"
+ },
+ {
+  "cat": "繩索",
+  "id": "S__yaTGpRc4",
+  "s": 298,
+  "e": 322,
+  "name": "站姿繩索臂屈伸",
+  "note": "無錯誤 正確305-322 字幕： 先握裏面→小拇指再往後往上挑上來"
+ },
+ {
+  "cat": "繩索",
+  "id": "YFkmuFUSa9w",
+  "s": 32,
+  "e": 58,
+  "name": "繩索下拉",
+  "note": "錯誤握法32-39 正確40-58"
+ },
+ {
+  "cat": "繩索",
+  "id": "jUlmGTO90R8",
+  "s": 0,
+  "e": 6,
+  "name": "繩索下拉",
+  "note": "錯誤：0–3　正確：4–6"
+ },
+ {
+  "cat": "繩索",
+  "id": "znI9lLzgI8M",
+  "s": 7,
+  "e": 21,
+  "name": "繩索下拉長頭",
+  "note": "錯誤7-12 正確13-21 字幕： 是在動作啟動前→這樣長頭受力才會最好"
+ },
+ {
+  "cat": "繩索",
+  "id": "2HiGcyTNKQ4",
+  "s": 25,
+  "e": 38,
+  "name": "繩索前平舉",
+  "note": "無錯誤 字幕： 你都做不到→滑輪最大的好處是什麼"
+ },
+ {
+  "cat": "繩索",
+  "id": "sXJ3-cVG5cg",
+  "s": 0,
+  "e": 26,
+  "name": "繩索前平舉",
+  "note": "無錯誤（口頭對比啞鈴）正確0-12"
+ },
+ {
+  "cat": "繩索",
+  "id": "MZsMu-FyZzk",
+  "s": 20,
+  "e": 35,
+  "name": "繩索寬握後束下拉",
+  "note": "錯誤：無　正確：27–35"
+ },
+ {
+  "cat": "繩索",
+  "id": "RgsGGEt5_i8",
+  "s": 73,
+  "e": 92,
+  "name": "繩索直臂下拉",
+  "note": "錯誤8-14隔開 字幕： 回到上面→不能有任何的滑動"
+ },
+ {
+  "cat": "繩索",
+  "id": "WI5C-DtmPFE",
+  "s": 30,
+  "e": 46,
+  "name": "繩索直臂下拉",
+  "note": "錯誤50-55隔開 正確30-38 字幕： (示範無字幕)→往下拉"
+ },
+ {
+  "cat": "繩索",
+  "id": "cis2Ux72wkM",
+  "s": 12,
+  "e": 45,
+  "name": "繩索頸後臂屈伸",
+  "note": "錯誤21-34 正確28-45 字幕： 你的手就沒那麼好發力→就沒那麼好了"
+ },
+ {
+  "cat": "繩索",
+  "id": "Y6ksijsgB7E",
+  "s": 33,
+  "e": 56,
+  "name": "躺姿繩索側平舉",
+  "note": "無錯誤 正確42-56 字幕： 往上提拉→(示範無字幕)"
+ },
+ {
+  "cat": "繩索",
+  "id": "5eoObFnTODk",
+  "s": 31,
+  "e": 47,
+  "name": "雙繩索高位下拉",
+  "note": "錯誤31-37 正確38-47 字幕： 也不要這樣拉→掛在後背上"
+ },
+ {
+  "cat": "繩索",
+  "id": "CamUadbN5hk",
+  "s": 25,
+  "e": 45,
+  "name": "高位下拉",
+  "note": "錯誤：無　正確：25–45"
+ },
+ {
+  "cat": "繩索",
+  "id": "-km4LCt0FM4",
+  "s": 55,
+  "e": 73,
+  "name": "高位繩索彎舉扣殺",
+  "note": "無錯誤 字幕： 還是平的那邊→還是扣到下巴下面"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "QQ2eLgTgT-A",
+  "s": 240,
+  "e": 285,
+  "name": "三指勾握提走",
+  "note": "無錯誤 正確255-285 字幕： 就買菜就搬東西→對外面三個手指勾住了之後"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "CiBh7yzo-0E",
+  "s": 6,
+  "e": 21,
+  "name": "上斜啞鈴推胸",
+  "note": "錯誤6-10 正確11-20 字幕： 推的時候啞鈴如果這樣掉→裏邊三個手指是握住的"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "3BfR6xooDl0",
+  "s": 0,
+  "e": 8,
+  "name": "上斜啞鈴推胸",
+  "note": "錯誤14-22隔開 字幕： 手臂夾一點→上胸主要功能是肩屈"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "tnKRmoP0hzo",
+  "s": 0,
+  "e": 16,
+  "name": "上斜推胸前置握",
+  "note": "錯誤0-5 正確5-16 字幕： 不要在上斜凳上拿啞鈴→啞鈴豎著放在大腿上"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "vjs3WEtNG1w",
+  "s": 0,
+  "e": 17,
+  "name": "上斜推胸前置握",
+  "note": "錯誤0-5 正確5-17 字幕： 不要在上斜凳上拿啞鈴→吸滿氣再躺下"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "kmMa07SWcto",
+  "s": 128,
+  "e": 162,
+  "name": "上斜臥推",
+  "note": "錯誤105-125隔開 字幕： 往外推→上胸發力"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "f-O2Slvhrkw",
+  "s": 3,
+  "e": 33,
+  "name": "俯身臂屈伸",
+  "note": "錯誤3-15 正確15-33 字幕： 他的前臂是不旋前的→三個手指沒握緊"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "Hxg4hhIaa58",
+  "s": 4,
+  "e": 34,
+  "name": "俯身臂屈伸",
+  "note": "錯誤39-52段外 字幕： 來頭→三個手指不鬆"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "QvWnnrKNBoU",
+  "s": 703,
+  "e": 765,
+  "name": "側平舉",
+  "note": "錯誤703-715 正確715-765 字幕：我沒有做任何的調整→用這三個手指捏緊"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "mznQrsdk2xo",
+  "s": 40,
+  "e": 64,
+  "name": "側平舉",
+  "note": "無錯誤 字幕： 無字幕依畫面"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "AciUJFljG7c",
+  "s": 105,
+  "e": 138,
+  "name": "側平舉握法",
+  "note": "錯誤0-35隔開 字幕： 握緊→肌肉拉長"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "fanN9w_GtNA",
+  "s": 275,
+  "e": 325,
+  "name": "前平舉",
+  "note": "無錯誤 正確295-325 字幕： 做側平舉→無燒錄字幕可讀"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "KlrSPwEX6ew",
+  "s": 44,
+  "e": 71,
+  "name": "啞鈴側屈",
+  "note": "錯誤44-53 正確53-71 字幕： 兩邊力量抵消了→我這樣做"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "bkmpHjdBZPg",
+  "s": 15,
+  "e": 40,
+  "name": "啞鈴側平舉",
+  "note": "正確15-32 錯誤35-40 字幕： 無畫面字幕"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "BDLt6ytuwe4",
+  "s": 19,
+  "e": 45,
+  "name": "啞鈴前平舉",
+  "note": "無錯誤 字幕： 啟動時候→自然也就下降了"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "E9gKnzzNRFo",
+  "s": 2,
+  "e": 21,
+  "name": "啞鈴彎舉",
+  "note": "無錯誤 字幕： 把小臂旋後到最大角度做啞鈴彎舉→你再去做彎舉"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "yx4NpC4CKQE",
+  "s": 13,
+  "e": 19,
+  "name": "啞鈴握法",
+  "note": "無錯誤 無示範講解 字幕： 全世界99%的教練→教你的老師可能也不太會"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "vpTCP4WwqkU",
+  "s": 0,
+  "e": 12,
+  "name": "啞鈴握法",
+  "note": "無錯誤 無示範 字幕： 大多數人如果握不對→TFCC"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "xumkJBY8iWo",
+  "s": 18,
+  "e": 44,
+  "name": "單手啞鈴划船握法",
+  "note": "正確18-32 錯誤32-38 字幕： 就這樣就好了→也可以這樣"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "lu5moIBl4RU",
+  "s": 32,
+  "e": 57,
+  "name": "單手頸後臂屈伸",
+  "note": "錯誤32-40 正確40-57 字幕： 你開始握到中間→我做完一組之後"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "Gmp3VgWgQkI",
+  "s": 20,
+  "e": 37,
+  "name": "單手頸後臂屈伸",
+  "note": "錯誤口述5-17 字幕： 他是這樣放的→練得更高"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "t7tQG2rwPQQ",
+  "s": 38,
+  "e": 58,
+  "name": "單臂划船尺側握法",
+  "note": "錯誤10-20隔開 字幕： 這都是錯誤的→從尺側到大臂的內側"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "R6nkRHCJuoA",
+  "s": 5,
+  "e": 26,
+  "name": "單臂划船拉到腰側停",
+  "note": "錯誤5-10 正確11-26 字幕： 這樣是練三角肌後束的→所以拉的時候就拉到這"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "D2ZLbtOtvJ8",
+  "s": 58,
+  "e": 72,
+  "name": "單臂划船直上直下",
+  "note": "錯誤6-14隔開 字幕： 背闊肌單側收縮→所以拉的時候就拉到這"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "I7shKRMdBOE",
+  "s": 3,
+  "e": 33,
+  "name": "單臂啞鈴划船",
+  "note": "錯誤3-18 正確18-33 字幕： 這裏不能跳→直接往下放"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "An1uqH75Gi4",
+  "s": 108,
+  "e": 138,
+  "name": "單臂啞鈴划船",
+  "note": "錯誤19-55隔開 字幕： 撐的手這裏→這個動作"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "E5nnpIrMU3k",
+  "s": 178,
+  "e": 206,
+  "name": "單臂彎舉",
+  "note": "正確180-200 錯誤200-206 字幕：把你的肩胛調回來→這樣起來以後是在三角肌前束"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "te7VKIFAbC0",
+  "s": 32,
+  "e": 48,
+  "name": "壓小臂孤立翻腕彎舉",
+  "note": "無錯誤 字幕： 把小臂壓住了→再翻上來"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "zATKoN3S7UA",
+  "s": 110,
+  "e": 130,
+  "name": "手持片站板穩定",
+  "note": "無錯誤 正確115-125 字幕： 幫助她穩定→因為她平時已經自重壓在上面了（實際面部理論長講，誤抓類）"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "QeaqRXtpvqE",
+  "s": 8,
+  "e": 34,
+  "name": "手槍指單臂划船",
+  "note": "無錯誤 字幕： 所以做槍式的時候呢→吸滿氣這樣拉"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "Y5Bp5Ov0ZaY",
+  "s": 17,
+  "e": 52,
+  "name": "手腕小臂旋轉",
+  "note": "無錯誤 字幕： 找給大家→我這樣給你練"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "RDMtoGS-5Zc",
+  "s": 50,
+  "e": 72,
+  "name": "捏啞鈴橈偏錘式彎舉",
+  "note": "錯誤50-55 正確56-72 字幕： 手腕如果一掉→這樣才能練到肱肌嘛"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "s95WFr7WXek",
+  "s": 13,
+  "e": 40,
+  "name": "提啞鈴行走",
+  "note": "無錯誤 字幕： 這兩個怎麼練→自然就扣緊了"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "LcqVVqgsAfU",
+  "s": 2,
+  "e": 32,
+  "name": "握鈴無空隙",
+  "note": "錯誤2-10 正確12-32 字幕： 手與啞鈴有空隙→沒有任何空隙"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "zMRSujvzLbk",
+  "s": 10,
+  "e": 40,
+  "name": "斜握啞鈴彎舉",
+  "note": "錯誤0-10 正確20-40 字幕： 跟啞鈴之間→好像握的是歪的"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "_E9R-3qE1ys",
+  "s": 232,
+  "e": 255,
+  "name": "斜握彎舉",
+  "note": "錯誤232-238 正確238-255 字幕：你感覺使不上勁兒是嗎→斜著握他的阻力就會大"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "XqWXgdGwJYc",
+  "s": 12,
+  "e": 47,
+  "name": "新手啞鈴控制",
+  "note": "錯誤12-27 正確27-47 字幕： 都是肱肌主導不對→我的啞鈴的上面"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "tkZEZvhaK8k",
+  "s": 0,
+  "e": 11,
+  "name": "歪握啞鈴",
+  "note": "錯誤0-3 正確3-6 字幕： 那這樣才是正著的→橢圓形的手腕骨頭"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "EC9UxQsrAaI",
+  "s": 7,
+  "e": 16,
+  "name": "歪握啞鈴",
+  "note": "正確7-10 錯誤11-15 字幕： 基本上握對的話→你的手根本就握不住"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "0qLoaHJViFg",
+  "s": 0,
+  "e": 9,
+  "name": "直握啞鈴",
+  "note": "錯誤0-8 no-正確 字幕： 你看上去握得非常直→你的會員練的過程中"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "h2HGQv7fiUQ",
+  "s": 55,
+  "e": 105,
+  "name": "站姿啞鈴彎舉",
+  "note": "正確55-70 錯誤75-90 字幕： 肘關節→這樣一穩定你就穩不住了"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "Vi5Gn0TiBQE",
+  "s": 16,
+  "e": 38,
+  "name": "站立穩定腳趾抓地",
+  "note": "錯誤0-8段外 正確28-38 字幕： 與地面的接觸面積是最大的→不要往左邊來"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "MTjkqxlgDg4",
+  "s": 195,
+  "e": 245,
+  "name": "肱肌彎舉握中",
+  "note": "錯誤195-210 正確215-245 字幕： 別讓我轉動→因為你被要握在中間"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "6sr6_QJ8Wtw",
+  "s": 75,
+  "e": 110,
+  "name": "蘭花指俯身臂屈伸",
+  "note": "錯誤0-40隔開 字幕： 蘭花指→別掉下來"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "v03TXbrp_9g",
+  "s": 118,
+  "e": 145,
+  "name": "頸後臂屈伸",
+  "note": "錯誤40-60隔開 正確125-145 字幕： 但我給你們演示一下→15個還是在中間"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "uPxTeXW9X7I",
+  "s": 8,
+  "e": 60,
+  "name": "頸後臂屈伸握法",
+  "note": "無錯誤 正確50-60 字幕： 我從開始到結束→有沒有動"
+ },
+ {
+  "cat": "啞鈴",
+  "id": "etrNgBCsvf4",
+  "s": 235,
+  "e": 285,
+  "name": "髖鉸鏈觸啞鈴",
+  "note": "錯誤130-140隔開 字幕： 找到大腳趾貼的面積最大的位置→無燒錄字幕可讀"
+ },
+ {
+  "cat": "引體向上",
+  "id": "TP2fPy7iTcc",
+  "s": 48,
+  "e": 65,
+  "name": "站姿對握引體",
+  "note": "錯誤跪姿5-25隔開未含 字幕： 這就對握→腳後跟到手之間的連接. 另站姿雙槓80-100未取"
+ },
+ {
+  "cat": "引體向上",
+  "id": "W8L5D2Ac7lg",
+  "s": 20,
+  "e": 38,
+  "name": "站姿引體測試",
+  "note": "無錯誤 字幕： 在不離地的時候→哪個腳後跟離地了"
+ },
+ {
+  "cat": "雙槓臂屈伸",
+  "id": "NaOfCFYIzzQ",
+  "s": 57,
+  "e": 94,
+  "name": "寬窄握雙槓臂屈伸",
+  "note": "錯誤窄距80-94 字幕： 但他調到裏邊了→三頭是這樣的"
+ },
+ {
+  "cat": "雙槓臂屈伸",
+  "id": "PL3tfzVbYDM",
+  "s": 81,
+  "e": 111,
+  "name": "雙槓臂屈伸腿前伸",
+  "note": "錯誤口述48-80 字幕： 你肘往外開→下巴扣住鎖骨"
+ },
+ {
+  "cat": "其他",
+  "id": "VwKiXSTegxQ",
+  "s": 8,
+  "e": 24,
+  "name": "三指握法",
+  "note": "無錯誤 字幕： 這樣握著→你外面的三根手指"
+ },
+ {
+  "cat": "其他",
+  "id": "38Cs9cKKpBM",
+  "s": 44,
+  "e": 64,
+  "name": "勾魂手指捲槓",
+  "note": "錯誤44-53 正確54-64 字幕： 不是這樣直接放下去→然後呢用指肚推"
+ },
+ {
+  "cat": "其他",
+  "id": "nGlnqJ_Pag8",
+  "s": 99,
+  "e": 127,
+  "name": "啞鈴推肩",
+  "note": "錯誤14-28隔開 字幕： 再來試一下→我一邊糾正他的"
+ },
+ {
+  "cat": "其他",
+  "id": "uPBeKbNj6Rs",
+  "s": 5,
+  "e": 20,
+  "name": "啞鈴推胸軌跡",
+  "note": "錯誤5-14 正確15-19 字幕： 阻力是直上直下的→不要把簡單動作做複雜"
+ },
+ {
+  "cat": "其他",
+  "id": "GchSoooQyew",
+  "s": 8,
+  "e": 28,
+  "name": "啞鈴推胸軌跡",
+  "note": "錯誤8-17 正確19-28 字幕： 阻力又不是往裏拉的→這樣直接推就好了"
+ },
+ {
+  "cat": "其他",
+  "id": "eJASbXWxi8k",
+  "s": 88,
+  "e": 112,
+  "name": "啞鈴握法",
+  "note": "錯誤0-40隔開 字幕： 握緊→阻力才大"
+ },
+ {
+  "cat": "其他",
+  "id": "HKE-j1wxDJY",
+  "s": 76,
+  "e": 97,
+  "name": "單腿蹬腿臀凹陷",
+  "note": "無錯誤 正確87-97 字幕： 骨盆前傾→你可以試一下這個 (誤抓確認)"
+ },
+ {
+  "cat": "其他",
+  "id": "aRollEJUmfo",
+  "s": 2,
+  "e": 16,
+  "name": "大重量起鈴吸氣",
+  "note": "錯誤2-7 正確8-16 字幕： 拿起來才吸氣→吸滿氣憋住"
+ },
+ {
+  "cat": "其他",
+  "id": "5zhpVRqk5Bc",
+  "s": 3,
+  "e": 27,
+  "name": "寬距引體模擬",
+  "note": "無錯誤 字幕： 所有的寬距的都是練上背的→下面拉的越開"
+ },
+ {
+  "cat": "其他",
+  "id": "5MB0UGkWiJ4",
+  "s": 12,
+  "e": 52,
+  "name": "彎舉不轉腕",
+  "note": "錯誤12-27 正確35-52 字幕： 轉手腕示範→你先把"
+ },
+ {
+  "cat": "其他",
+  "id": "yGxoM98QMtU",
+  "s": 12,
+  "e": 32,
+  "name": "彎舉手指發力",
+  "note": "無錯誤 正確18-32 字幕： 你的啞鈴杆壓在→把它頂上去"
+ },
+ {
+  "cat": "其他",
+  "id": "acyUvS1oUZU",
+  "s": 2,
+  "e": 22,
+  "name": "手指用力分胸背",
+  "note": "無錯誤 字幕： 這三個手指就是→比較漂亮"
+ },
+ {
+  "cat": "其他",
+  "id": "R-1oAehbLHk",
+  "s": 62,
+  "e": 88,
+  "name": "掌心朝下前平舉",
+  "note": "錯誤5-20隔開 字幕： 掌心朝下→感覺非常好"
+ },
+ {
+  "cat": "其他",
+  "id": "dIiTUi3STdY",
+  "s": 44,
+  "e": 62,
+  "name": "握啞鈴觀念",
+  "note": "無錯誤 無示範 字幕： 說得天花亂墜→沒有人教"
+ },
+ {
+  "cat": "其他",
+  "id": "RyrZmxvKRJ4",
+  "s": 50,
+  "e": 70,
+  "name": "握槓扣拇指",
+  "note": "錯誤50-58 正確58-70 字幕： 這個人大拇指沒有勁→再把大拇指扣上"
+ },
+ {
+  "cat": "其他",
+  "id": "LGXauj-_WRk",
+  "s": 60,
+  "e": 95,
+  "name": "握法示範",
+  "note": "錯誤25-45隔開 字幕： 你的小拇指和無名指→像握棍子一樣握"
+ },
+ {
+  "cat": "其他",
+  "id": "tKhnWj2KbR4",
+  "s": 14,
+  "e": 55,
+  "name": "握鈴姿勢",
+  "note": "錯誤14-32 正確33-55 字幕： TFCC→正確握法講解"
+ },
+ {
+  "cat": "其他",
+  "id": "TRWSjtsg67E",
+  "s": 98,
+  "e": 138,
+  "name": "肩外旋划船手勢",
+  "note": "錯誤0-35隔開 字幕： 肩關節外旋→背部發力"
+ },
+ {
+  "cat": "其他",
+  "id": "YdBe0oNxC0k",
+  "s": 55,
+  "e": 100,
+  "name": "肩推握法",
+  "note": "正確55-80 錯誤90-100 字幕： 他小拇指和無名指→你的啞鈴推起來以後容易這樣"
+ },
+ {
+  "cat": "其他",
+  "id": "QnMHEdXcZIM",
+  "s": 22,
+  "e": 52,
+  "name": "肩胛熱身",
+  "note": "錯誤0-15隔開 字幕： 肩胛骨穩定→夾緊"
+ },
+ {
+  "cat": "其他",
+  "id": "vVcVN3iyV1g",
+  "s": 20,
+  "e": 48,
+  "name": "胸大肌上中下啟動示意",
+  "note": "錯誤：無　正確：20–48 徒手示意"
+ },
+ {
+  "cat": "其他",
+  "id": "N1eNrc66TAE",
+  "s": 51,
+  "e": 63,
+  "name": "負重雙槓撐",
+  "note": "無錯誤口播無完整示範 字幕： 如果把他們做一些→你可以吊著槓鈴片去撐"
+ }
+];
+const CATS = ["小飛鳥","龍門架","繩索","啞鈴","引體向上","雙槓臂屈伸","其他"];
+const $ = s => document.querySelector(s);
+const ms = n => Math.floor(n/60) + ":" + String(n%60).padStart(2,"0");
+const len = n => n < 60 ? n + " 秒" : ms(n);
+let cat = "全部", q = "", cur = -1;
+
+function chips(){
+  const box = $("#chips");
+  const all = [["全部", DATA.length]].concat(CATS.map(c => [c, DATA.filter(d => d.cat === c).length]));
+  all.forEach(([c, n]) => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button";
+    b.textContent = c + " " + n;
+    b.dataset.cat = c;
+    b.setAttribute("aria-pressed", c === cat ? "true" : "false");
+    b.onclick = () => { cat = c; box.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.cat === cat ? "true" : "false")); render(); };
+    box.appendChild(b);
+  });
+}
+
+function render(){
+  const list = $("#list"); list.textContent = "";
+  const k = q.trim().toLowerCase();
+  let n = 0;
+  DATA.forEach((d, i) => {
+    if (cat !== "全部" && d.cat !== cat) return;
+    if (k && !(d.name + " " + d.note + " " + d.cat).toLowerCase().includes(k)) return;
+    n++;
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "card" + (i === cur ? " playing" : ""); b.dataset.i = i;
+    const top = document.createElement("div"); top.className = "top";
+    const nm = document.createElement("span"); nm.className = "nm"; nm.textContent = d.name;
+    const ct = document.createElement("span"); ct.className = "ct"; ct.textContent = d.cat;
+    top.append(nm, ct);
+    const tm = document.createElement("div"); tm.className = "tm";
+    tm.textContent = ms(d.s) + "–" + ms(d.e) + "　共 " + len(d.e - d.s);
+    const nt = document.createElement("div"); nt.className = "nt"; nt.textContent = d.note;
+    b.append(top, tm, nt);
+    b.onclick = () => play(i);
+    li.appendChild(b); list.appendChild(li);
+  });
+  $("#count").textContent = n === 0 ? "沒有符合的動作" : "共 " + n + " 支";
+}
+
+function play(i){
+  const d = DATA[i]; cur = i;
+  const f = document.createElement("iframe");
+  f.src = "https://www.youtube.com/embed/" + encodeURIComponent(d.id) + "?start=" + d.s + "&end=" + d.e + "&autoplay=1&playsinline=1&rel=0";
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+  f.setAttribute("allowfullscreen", "");
+  f.title = d.name;
+  const p = $("#player"); p.textContent = ""; p.appendChild(f);
+  $("#now").textContent = "正在播：" + d.cat + "｜" + d.name + "（" + ms(d.s) + "–" + ms(d.e) + "，播完自動停）";
+  const a = $("#yt"); a.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(d.id) + "&t=" + d.s + "s"; a.hidden = false;
+  document.querySelectorAll(".card.playing").forEach(x => x.classList.remove("playing"));
+  const c = document.querySelector('.card[data-i="' + i + '"]'); if (c) c.classList.add("playing");
+}
+
+$("#q").addEventListener("input", e => { q = e.target.value; render(); });
+chips(); render();
+</script>
+</body>
+</html>
