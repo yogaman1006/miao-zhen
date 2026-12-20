@@ -4619,7 +4619,9 @@ function normalizeState(raw){
 function seed(st){
   var now = Date.now(), n = 0;
   var order = EQUIPS.concat(PARTS.filter(function(x){ return EQUIPS.indexOf(x)<0; }));
-  order.forEach(function(c, i){ var t = ensureTagIn(st, c); if(t && !t.lastUsed) t.lastUsed = order.length - i; });
+  // 部位、器材標籤照固定順序排（部位在前）；自己點過的（時間戳很大）不動
+  order = PARTS.concat(EQUIPS.filter(function(x){ return PARTS.indexOf(x)<0; }));
+  order.forEach(function(c, i){ var t = ensureTagIn(st, c); if(t && (t.lastUsed||0) < 1000) t.lastUsed = order.length - i; });
   DATA.forEach(function(d, i){
     if(st.seeded.indexOf(d.id)>=0) return;
     st.seeded.push(d.id);
