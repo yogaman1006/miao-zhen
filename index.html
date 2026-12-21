@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="苗振動作庫">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#E4E2DE">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
 <link rel="manifest" href="manifest.json?v=5">
 <title>苗振動作庫</title>
 <style>
 :root{
-  --bg:#000; --panel:#111418; --panel2:#1a1f26; --line:#2b333f;
-  --text:#f5f7fa; --muted:#a7b2c0; --accent:#1d9bf0; --accent-dark:#0b6ea8;
-  --good:#00ba7c; --warn:#f5b301; --danger:#f4212e;
+  /* 清水模灰 */
+  --bg:#E4E2DE; --panel:#F3F2EF; --panel2:#D7D4CF; --line:#BCB8B1;
+  --text:#1C1B19; --muted:#5B5751; --accent:#34312D; --accent-dark:#000;
+  --good:#2E7D4F; --warn:#9A6400; --danger:#C62828;
   --bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -69,9 +70,9 @@ header{padding:calc(8px + env(safe-area-inset-top,0px)) 16px 6px;display:flex;al
   background:var(--panel);font-size:17px;font-weight:600;color:var(--text);
 }
 .chip .n{color:var(--muted);font-weight:500;margin-left:5px}
-.chip.on{background:var(--text);color:#000;border-color:var(--text)}
-.chip.on .n{color:#444}
-.chip.untagged.on{background:var(--warn);border-color:var(--warn)}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.chip.on .n{color:#CFCBC5}
+.chip.untagged.on{background:var(--warn);border-color:var(--warn);color:#fff}
 
 /* ---------- feed ---------- */
 main{flex:1;min-height:0;position:relative}
@@ -80,7 +81,7 @@ main{flex:1;min-height:0;position:relative}
   height:100%;scroll-snap-align:start;scroll-snap-stop:always;
   display:flex;flex-direction:column;padding:14px 16px 12px;gap:10px;
 }
-.tagpill{background:var(--accent-dark);color:#fff;border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
+.tagpill{background:var(--panel2);color:var(--text);border-radius:999px;padding:4px 13px;font-size:16px;font-weight:700}
 .tagpill.none{background:var(--panel2);color:var(--warn);border:1px dashed var(--warn)}
 .embed-wrap{flex:1;min-height:0;overflow:hidden;border-radius:18px;background:var(--panel);border:1px solid var(--line);position:relative}
 .post-photo{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain;pointer-events:none;-webkit-touch-callout:none}
@@ -106,14 +107,14 @@ main{flex:1;min-height:0;position:relative}
 nav.bottom{
   display:grid;grid-template-columns:1fr 1fr;gap:8px;
   padding:10px 12px calc(10px + var(--bottom-pad));
-  border-top:1px solid var(--line);background:rgba(10,12,15,.96);
+  border-top:1px solid var(--line);background:rgba(228,226,222,.97);
 }
 nav.bottom button{
   min-height:60px;border-radius:16px;font-size:17px;font-weight:800;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 2px;white-space:nowrap;
 }
 nav.bottom button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 nav.bottom .badge{
-  display:inline-block;min-width:26px;padding:0 7px;border-radius:999px;background:var(--warn);color:#000;font-size:15px;margin-left:5px;vertical-align:2px;
+  display:inline-block;min-width:26px;padding:0 7px;border-radius:999px;background:var(--warn);color:#fff;font-size:15px;margin-left:5px;vertical-align:2px;
 }
 
 /* ---------- sheets / panels ---------- */
@@ -140,7 +141,7 @@ nav.bottom .badge{
 .setup-note{color:var(--muted);font-size:17px;margin:0 0 14px}
 #toast{
   position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(96px + var(--bottom-pad));
-  background:var(--text);color:#000;font-weight:800;font-size:17px;border-radius:999px;
+  background:var(--text);color:var(--bg);font-weight:800;font-size:17px;border-radius:999px;
   padding:12px 22px;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
   max-width:92vw;text-align:center;
 }
@@ -171,12 +172,12 @@ nav.bottom .badge{
 .tagmgmt-row .btn{min-height:52px;padding:8px 14px;font-size:16px}
 .list-item{display:flex;gap:10px;align-items:stretch;margin-bottom:10px}
 .list-main{flex:1;min-width:0;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;color:var(--text);display:flex;gap:12px;align-items:flex-start}
-.list-main .thumb{flex:none;width:112px;height:63px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.list-main .thumb{flex:none;width:66px;height:104px;border-radius:10px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .list-main .thumb img{display:block;width:100%;height:100%;object-fit:cover}
 .list-main .list-text{flex:1;min-width:0;display:block}
 .list-main .who{font-size:19px;font-weight:800;display:block}
-.list-main .meta{color:var(--muted);font-size:15px;margin-top:2px;word-break:break-all}
-.list-main .note{font-size:16px;margin-top:4px;word-break:break-word}
+.list-main .meta{color:var(--muted);font-size:16px;margin-top:2px;word-break:break-all}
+.list-main .note{font-size:17px;margin-top:4px;word-break:break-word}
 .list-main .bad-line{margin-top:6px;font-size:15px;color:var(--warn)}
 .list-main .ltags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
 @media (min-width:720px){#view-classify{max-width:640px;margin:0 auto;width:100%}}
@@ -188,52 +189,35 @@ nav.bottom .badge{
 .arc-btn{min-width:44px;min-height:44px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:16px;font-weight:700;padding:8px 12px;white-space:nowrap}
 .score-line{font-size:17px;color:var(--muted);margin-top:4px}
 .version-line{color:var(--muted);font-size:16px;padding:18px 16px 0}
-.foot-notes{color:var(--muted);font-size:16px;padding:6px 16px 0}
+.foot-notes{color:var(--muted);font-size:17px;padding:6px 16px 0}
 .foot-notes p{margin:4px 0}
-/* 看影片畫面：影片撐滿；長按才出現的標籤列和按鈕疊在底部 */
-#view-home .post{position:relative;padding:0;gap:0;display:block;max-width:none;margin:0}
-#view-home .embed-wrap{position:absolute;inset:0;z-index:2;border:0;border-radius:0;background:#000;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-#view-home .post.live .embed-wrap{background:transparent}
-#view-home .post.live .post-photo{opacity:0}
-/* YouTube 播放器只有一個，蓋在目前這支上面；它不接手指（pointer-events:none），上下滑、長按、點一下都落在下面的卡片 */
-/* YouTube 播放器只有一個，放在捲動區裡、壓在目前這支卡片的正下面，跟著卡片一起滑；
-   手指碰到的永遠是上面那層透明的卡片，所以上下滑、長按、點一下都歸這個網頁，不會被 YouTube 吃掉 */
-#player-layer{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none;background:#000;opacity:1;transition:opacity .15s}
-/* 換支時不把播放器變透明（iPhone 可能把看不見的影片當成不用播），改由上面那張卡片的縮圖蓋住，開始播才把卡片變透明 */
-#player-layer iframe,#yt-player{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
-.ov{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:24px 62px calc(10px + env(safe-area-inset-bottom)) 10px;
-  background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px}
-.ov-row{display:flex;align-items:center;gap:8px}
-.ov .ov-info{color:#fff;font-size:17px;line-height:1.45;text-shadow:0 1px 2px #000}
-.ov .ov-info b{font-size:20px}
-.ov .ov-note{font-size:17px;word-break:break-word}
-.ov .ov-line{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.ov .ov-line::-webkit-scrollbar{display:none}
-.ov .tagrow{flex:none;overflow:visible;padding:0}
-.ov .tagchip{min-height:44px;padding:6px 14px;font-size:17px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff}
-.ov .tagchip.on{background:rgba(29,155,240,.85);border-color:transparent}
-.ov .tagchip.add{min-width:44px;padding:6px 0;border-style:dashed;color:#fff}
-.ov .newtag-row input{background:rgba(0,0,0,.6);border-color:rgba(255,255,255,.35)}
-.to-classify{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;border-radius:50%;
-  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;line-height:1}
-#view-home .ov,#view-home .to-classify{transition:opacity .25s}
-#view-home:not(.show-ui) .ov,#view-home:not(.show-ui) .to-classify{opacity:0;pointer-events:none}
-#view-home.bare .to-classify{opacity:1;pointer-events:auto;bottom:auto;top:calc(10px + env(safe-area-inset-top))}
-#view-home.bare #player-layer{visibility:hidden}
-.ov .ov-btn{min-height:44px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:800;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;flex:none;text-decoration:none;display:inline-flex;align-items:center}
-.ov .ov-btn.armed{background:var(--danger);border-color:var(--danger)}
-.skip-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 20px;background:rgba(0,0,0,.5);color:#fff;font-size:20px;font-weight:800;opacity:0;pointer-events:none;
-  border-radius:16px;white-space:nowrap}
-.skip-flash.show{animation:skipflash 1.2s ease-out}
-.skip-flash.hold{opacity:1;animation:none}
-#view-home .post.pin-ui .ov{opacity:1;pointer-events:auto}
-@keyframes skipflash{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
+/* 看影片：上面直式播放器（Shorts 9:16），下面是這支的資料和接下來的清單 */
+#view-home{flex:1;min-height:0;display:flex;flex-direction:column}
+#player-box{flex:none;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;display:flex;justify-content:center}
+.player-frame{height:min(64dvh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;max-width:100%;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.player-frame iframe{display:block;width:100%;height:100%;border:0}
+#home-scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 24px;overscroll-behavior:contain}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.now .now-name{font-size:21px;font-weight:800;line-height:1.35}
+.now .now-meta{color:var(--muted);font-size:16px;margin-top:2px}
+.now .now-note{font-size:17px;margin-top:6px;word-break:break-word}
+.now .tagrow{margin-top:10px}
+.now .now-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.now .now-btns a,.now .now-btns button{min-height:44px}
+.next-title{font-size:20px;margin:6px 0 10px}
+.list-item.playing .list-main{border:2px solid var(--accent)}
+@media (min-width:720px){#home-scroll{max-width:640px;margin:0 auto;width:100%}}
 </style>
 </head>
 <body>
-<main id="view-home"><div id="feed" aria-live="polite"><div id="player-layer" class="off" aria-hidden="true"><div id="yt-player"></div></div></div>
-  <div class="skip-flash" id="flash"></div>
-  <button class="to-classify" id="to-classify" type="button" aria-label="分類頁">☰</button></main>
+<main id="view-home">
+  <div id="player-box"><div class="player-frame" id="player-frame"></div></div>
+  <div id="home-scroll">
+    <div class="now" id="now" data-id=""></div>
+    <h2 class="next-title" id="next-title">接下來</h2>
+    <div id="home-list"></div>
+  </div>
+</main>
 <section id="view-classify" hidden aria-label="分類頁">
   <header>
     <div class="logo">苗振 <span>動作庫</span></div>
@@ -257,7 +241,7 @@ nav.bottom .badge{
         <h2>標籤管理</h2>
         <div id="tag-mgmt"></div>
         <h2>推薦</h2>
-        <p class="setup-note">主頁依你的觀看調整出現頻率：常快速滑掉的少出現，看完、重播、開聲音、加標籤、點開 YouTube 的常出現，同標籤的跟著變，另外留兩成隨機。分數和觀看紀錄存在這支手機的瀏覽器，會跟備份一起匯出。</p>
+        <p class="setup-note">主頁清單依你的觀看排順序：換上來很快就換掉的往後排，停留久的、加標籤的、點開 YouTube 的往前排，同標籤的跟著變，另外留兩成隨機。網頁看不到影片有沒有播完，所以只看停留時間。分數和觀看紀錄存在這支手機的瀏覽器，會跟備份一起匯出。</p>
         <div class="row"><button class="btn danger" id="btn-reset-rec" type="button">重置推薦</button></div>
       </div>
     </details>
@@ -265,22 +249,21 @@ nav.bottom .badge{
   <div class="searchbar"><input id="search" type="search" placeholder="搜尋動作、重點或標籤" aria-label="搜尋" autocomplete="off" enterkeyhint="search"></div>
   <div class="filters" id="filters-part" aria-label="部位篩選"></div>
   <div class="filters" id="filters-equip" aria-label="器材篩選"></div>
+  <div class="filters" id="filters-src" aria-label="來源篩選"></div>
   <div class="filters last" id="filters" aria-label="標籤篩選"></div>
   <div class="classify-section">
     <h2 id="list-title">清單</h2>
     <div id="classify-list"></div>
   </div>
   <div class="foot-notes">
+    <p>只收 YouTube Shorts（短影片），沒有剪，整支播。</p>
+    <p>點清單的卡片只會換播放器，要再點播放鍵才開始播，這樣才有聲音。</p>
     <p>9 支會員專屬影片沒有放。</p>
     <p>標題沒寫器材或部位的動作，分類可能還有漏。</p>
-    <p>秒數誤差約 ±2–5 秒，信心低的在 note 有標。</p>
-    <p>Jeff Nippard 的 52 段來自他 YouTube 頻道 7 支影片（英文講解），只播講那個動作的段落。40 段已依字幕核對（3 段已修正秒數）；二頭那支影片的 12 段字幕沒抓到，還沒核對。</p>
-    <p>全部 476 支影片 2026-12-20 用 YouTube 查過，都允許在這個頁面裡播。</p>
-    <p>「增肌推薦」標籤：只用啞鈴和小飛鳥，每個細節部位 3 個動作（Jeff 的 52 段＋苗振同動作 23 支）。</p>
   </div>
   <p class="version-line" id="version-line"></p>
 </section>
-<nav class="bottom" hidden>
+<nav class="bottom">
   <button class="on" id="tab-home" type="button">看影片</button>
   <button id="tab-classify" type="button">分類<span class="badge" id="un-badge" hidden></span></button>
 </nav>
@@ -300,4809 +283,3670 @@ nav.bottom .badge{
 
 <div id="toast" role="status"></div>
 <script>
-/* 苗振動作庫 V2：版面和分類方式照 X 分類 V3.24；影片用 YouTube 播放器只播精華 s–e。
+/* 苗振動作庫 V4：只收 Shorts，整支播；播放器是一般的 YouTube 嵌入，不自動播、不靜音、不剪，點播放鍵才播（才有聲音）。
    資料（標籤、封存、觀看紀錄）只存在這支手機的瀏覽器（localStorage），不上傳到任何地方。 */
 (function(){
 "use strict";
 var DATA = [
  {
   "id": "XaWHEKqvKy4",
-  "s": 0,
-  "e": 42,
   "name": "小飛鳥向上肩屈",
   "equip": "小飛鳥",
   "part": "",
-  "note": "錯誤：0–34　正確：35–42"
+  "note": "錯誤：0–34　正確：35–42",
+  "src": "苗振"
  },
  {
   "id": "XtWhBU9hTBo",
-  "s": 50,
-  "e": 68,
   "name": "繩索下拉下背",
   "equip": "小飛鳥",
   "part": "",
-  "note": "無錯誤 正確60-68 字幕： 然後你的腳後跟一直抬起來→這個要把氣吸到胸腰筋膜"
+  "note": "無錯誤 正確60-68 字幕： 然後你的腳後跟一直抬起來→這個要把氣吸到胸腰筋膜",
+  "src": "苗振"
  },
  {
   "id": "tP6IBdQ5sPg",
-  "s": 25,
-  "e": 42,
   "name": "跪姿小飛鳥夾胸",
   "equip": "小飛鳥",
   "part": "",
-  "note": "無錯誤（口述後果）正確36-42"
+  "note": "無錯誤（口述後果）正確36-42",
+  "src": "苗振"
  },
  {
   "id": "ofbS8fITcuQ",
-  "s": 28,
-  "e": 56,
   "name": "跪姿飛鳥夾胸",
   "equip": "小飛鳥",
   "part": "",
-  "note": "無錯誤 正確46-56 字幕： 這個是練胸的外側緣→因為你不夾緊"
+  "note": "無錯誤 正確46-56 字幕： 這個是練胸的外側緣→因為你不夾緊",
+  "src": "苗振"
  },
  {
   "id": "fCS6TfpucWU",
-  "s": 6,
-  "e": 34,
   "name": "低位前平舉往前推",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 字幕： 如果你做好了→你方便往前推"
+  "note": "無錯誤 字幕： 如果你做好了→你方便往前推",
+  "src": "苗振"
  },
  {
   "id": "1giDSksNxrU",
-  "s": 58,
-  "e": 72,
   "name": "低位夾胸練上胸",
   "equip": "龍門架",
   "part": "",
-  "note": "錯誤0-8隔開未含 字幕： 滑輪調到最低→手臂與軀幹夾角45–60度"
+  "note": "錯誤0-8隔開未含 字幕： 滑輪調到最低→手臂與軀幹夾角45–60度",
+  "src": "苗振"
  },
  {
   "id": "Lq0Hv0xZSkk",
-  "s": 4,
-  "e": 19,
   "name": "單手握把扶腰後移",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 正確10-19 字幕： 放在門框上→你按你的腰"
+  "note": "無錯誤 正確10-19 字幕： 放在門框上→你按你的腰",
+  "src": "苗振"
  },
  {
   "id": "5F12_iVimL4",
-  "s": 14,
-  "e": 32,
   "name": "單腿繩索髖鉸鏈",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 字幕： 我可以這樣練→小腿盡量垂直"
+  "note": "無錯誤 字幕： 我可以這樣練→小腿盡量垂直",
+  "src": "苗振"
  },
  {
   "id": "FlvTEV7uOX4",
-  "s": 28,
-  "e": 48,
   "name": "單臂前平舉",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 字幕： 又要往上→又要往前"
+  "note": "無錯誤 字幕： 又要往上→又要往前",
+  "src": "苗振"
  },
  {
   "id": "ZVH5GlOVZzc",
-  "s": 15,
-  "e": 38,
   "name": "大重量跪姿夾胸",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 正確28-38 字幕： 肩關節……→(無明顯字幕)"
+  "note": "無錯誤 正確28-38 字幕： 肩關節……→(無明顯字幕)",
+  "src": "苗振"
  },
  {
   "id": "cX_mX8dTQCM",
-  "s": 8,
-  "e": 20,
   "name": "站姿夾胸",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 正確12-20 字幕： 初學者肩穩定不好→(無明顯字幕)"
- },
- {
-  "id": "n-atBMjr8_s",
-  "s": 230,
-  "e": 272,
-  "name": "站姿繩索臂屈伸",
-  "equip": "龍門架",
-  "part": "",
-  "note": "錯誤230-252 正確252-272 字幕： 大臂不要跟過去了→肩膀出來了"
+  "note": "無錯誤 正確12-20 字幕： 初學者肩穩定不好→(無明顯字幕)",
+  "src": "苗振"
  },
  {
   "id": "alpEWxsjOLk",
-  "s": 63,
-  "e": 88,
   "name": "繩索前平舉",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 字幕： 直接在這兒也啟動→這樣才能把這裏摳進去"
+  "note": "無錯誤 字幕： 直接在這兒也啟動→這樣才能把這裏摳進去",
+  "src": "苗振"
  },
  {
   "id": "KxbRsRe75J0",
-  "s": 9,
-  "e": 38,
   "name": "繩索前平舉肩屈",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 字幕： 既往上做肩屈的動作→它是往外往後拉的"
+  "note": "無錯誤 字幕： 既往上做肩屈的動作→它是往外往後拉的",
+  "src": "苗振"
  },
  {
   "id": "wn7twEPXJgE",
-  "s": 18,
-  "e": 45,
   "name": "高位拉繩重心後移",
   "equip": "龍門架",
   "part": "",
-  "note": "無錯誤 正確30-45 字幕： 把足弓升起來→始終把你往前拉"
- },
- {
-  "id": "OuHahpObXmY",
-  "s": 111,
-  "e": 182,
-  "name": "龍門架前平舉",
-  "equip": "龍門架",
-  "part": "",
-  "note": "錯誤111-115 正確120-182 字幕： 她是控制不了她的肋骨的→(無清楚字幕)"
+  "note": "無錯誤 正確30-45 字幕： 把足弓升起來→始終把你往前拉",
+  "src": "苗振"
  },
  {
   "id": "x6Cu01MGht8",
-  "s": 18,
-  "e": 71,
   "name": "龍門架夾胸",
   "equip": "龍門架",
   "part": "",
-  "note": "錯誤18-44 正確45-71"
+  "note": "錯誤18-44 正確45-71",
+  "src": "苗振"
  },
  {
   "id": "FF3NPoOOUPo",
-  "s": 0,
-  "e": 12,
   "name": "三角肌後束繩索後拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：無　正確：6–12"
- },
- {
-  "id": "YjboDn535ek",
-  "s": 3,
-  "e": 26,
-  "name": "單臂繩索側平舉",
-  "equip": "繩索",
-  "part": "",
-  "note": "錯誤：無　正確：3–26"
+  "note": "錯誤：無　正確：6–12",
+  "src": "苗振"
  },
  {
   "id": "UzkicYA1qJo",
-  "s": 65,
-  "e": 90,
   "name": "坐姿划船",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：無（口述錯誤）　正確：83–90"
+  "note": "錯誤：無（口述錯誤）　正確：83–90",
+  "src": "苗振"
  },
  {
   "id": "PMT8nLg0IoI",
-  "s": 54,
-  "e": 86,
   "name": "坐姿划船（高效版）",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：低效版 0–12 未含（見下）　正確：54–86"
+  "note": "錯誤：低效版 0–12 未含（見下）　正確：54–86",
+  "src": "苗振"
  },
  {
   "id": "esSyB-7vqqw",
-  "s": 22,
-  "e": 51,
   "name": "坐姿劃船",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：22–29 錯誤坐姿　正確：30–51"
+  "note": "錯誤：22–29 錯誤坐姿　正確：30–51",
+  "src": "苗振"
  },
  {
   "id": "c7Q97kcfIUI",
-  "s": 4,
-  "e": 18,
   "name": "坐姿繩索划船",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 字幕： 往前送→夾住"
+  "note": "無錯誤 字幕： 往前送→夾住",
+  "src": "苗振"
  },
  {
   "id": "vcQDb5ZaCNk",
-  "s": 16,
-  "e": 38,
   "name": "寬握腕屈示範",
   "equip": "繩索",
   "part": "",
-  "note": "正確16-32 錯誤32-38 字幕： 加上指屈→勾不住"
+  "note": "正確16-32 錯誤32-38 字幕： 加上指屈→勾不住",
+  "src": "苗振"
  },
  {
   "id": "2ViUktdU1P8",
-  "s": 0,
-  "e": 9,
   "name": "直臂繩索下拉",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 正確0-5 字幕： 繩索這樣往下拉的時候呢→是這個小臂前臂旋前"
+  "note": "無錯誤 正確0-5 字幕： 繩索這樣往下拉的時候呢→是這個小臂前臂旋前",
+  "src": "苗振"
  },
  {
   "id": "Uqo3qsj7alk",
-  "s": 0,
-  "e": 14,
   "name": "直臂繩索下拉",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 正確0-6 字幕： 最重要的是→手指不能握得住"
- },
- {
-  "id": "S__yaTGpRc4",
-  "s": 298,
-  "e": 322,
-  "name": "站姿繩索臂屈伸",
-  "equip": "繩索",
-  "part": "",
-  "note": "無錯誤 正確305-322 字幕： 先握裏面→小拇指再往後往上挑上來"
+  "note": "無錯誤 正確0-6 字幕： 最重要的是→手指不能握得住",
+  "src": "苗振"
  },
  {
   "id": "YFkmuFUSa9w",
-  "s": 32,
-  "e": 58,
   "name": "繩索下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤握法32-39 正確40-58"
+  "note": "錯誤握法32-39 正確40-58",
+  "src": "苗振"
  },
  {
   "id": "jUlmGTO90R8",
-  "s": 0,
-  "e": 6,
   "name": "繩索下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：0–3　正確：4–6"
+  "note": "錯誤：0–3　正確：4–6",
+  "src": "苗振"
  },
  {
   "id": "znI9lLzgI8M",
-  "s": 7,
-  "e": 21,
   "name": "繩索下拉長頭",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤7-12 正確13-21 字幕： 是在動作啟動前→這樣長頭受力才會最好"
+  "note": "錯誤7-12 正確13-21 字幕： 是在動作啟動前→這樣長頭受力才會最好",
+  "src": "苗振"
  },
  {
   "id": "2HiGcyTNKQ4",
-  "s": 25,
-  "e": 38,
   "name": "繩索前平舉",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 字幕： 你都做不到→滑輪最大的好處是什麼"
+  "note": "無錯誤 字幕： 你都做不到→滑輪最大的好處是什麼",
+  "src": "苗振"
  },
  {
   "id": "sXJ3-cVG5cg",
-  "s": 0,
-  "e": 26,
   "name": "繩索前平舉",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤（口頭對比啞鈴）正確0-12"
+  "note": "無錯誤（口頭對比啞鈴）正確0-12",
+  "src": "苗振"
  },
  {
   "id": "MZsMu-FyZzk",
-  "s": 20,
-  "e": 35,
   "name": "繩索寬握後束下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：無　正確：27–35"
+  "note": "錯誤：無　正確：27–35",
+  "src": "苗振"
  },
  {
   "id": "RgsGGEt5_i8",
-  "s": 73,
-  "e": 92,
   "name": "繩索直臂下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤8-14隔開 字幕： 回到上面→不能有任何的滑動"
+  "note": "錯誤8-14隔開 字幕： 回到上面→不能有任何的滑動",
+  "src": "苗振"
  },
  {
   "id": "WI5C-DtmPFE",
-  "s": 30,
-  "e": 46,
   "name": "繩索直臂下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤50-55隔開 正確30-38 字幕： (示範無字幕)→往下拉"
+  "note": "錯誤50-55隔開 正確30-38 字幕： (示範無字幕)→往下拉",
+  "src": "苗振"
  },
  {
   "id": "cis2Ux72wkM",
-  "s": 12,
-  "e": 45,
   "name": "繩索頸後臂屈伸",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤21-34 正確28-45 字幕： 你的手就沒那麼好發力→就沒那麼好了"
+  "note": "錯誤21-34 正確28-45 字幕： 你的手就沒那麼好發力→就沒那麼好了",
+  "src": "苗振"
  },
  {
   "id": "Y6ksijsgB7E",
-  "s": 33,
-  "e": 56,
   "name": "躺姿繩索側平舉",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 正確42-56 字幕： 往上提拉→(示範無字幕)"
+  "note": "無錯誤 正確42-56 字幕： 往上提拉→(示範無字幕)",
+  "src": "苗振"
  },
  {
   "id": "5eoObFnTODk",
-  "s": 31,
-  "e": 47,
   "name": "雙繩索高位下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤31-37 正確38-47 字幕： 也不要這樣拉→掛在後背上"
+  "note": "錯誤31-37 正確38-47 字幕： 也不要這樣拉→掛在後背上",
+  "src": "苗振"
  },
  {
   "id": "CamUadbN5hk",
-  "s": 25,
-  "e": 45,
   "name": "高位下拉",
   "equip": "繩索",
   "part": "",
-  "note": "錯誤：無　正確：25–45"
+  "note": "錯誤：無　正確：25–45",
+  "src": "苗振"
  },
  {
   "id": "-km4LCt0FM4",
-  "s": 55,
-  "e": 73,
   "name": "高位繩索彎舉扣殺",
   "equip": "繩索",
   "part": "",
-  "note": "無錯誤 字幕： 還是平的那邊→還是扣到下巴下面"
- },
- {
-  "id": "QQ2eLgTgT-A",
-  "s": 240,
-  "e": 285,
-  "name": "三指勾握提走",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "無錯誤 正確255-285 字幕： 就買菜就搬東西→對外面三個手指勾住了之後"
+  "note": "無錯誤 字幕： 還是平的那邊→還是扣到下巴下面",
+  "src": "苗振"
  },
  {
   "id": "CiBh7yzo-0E",
-  "s": 6,
-  "e": 21,
   "name": "上斜啞鈴推胸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤6-10 正確11-20 字幕： 推的時候啞鈴如果這樣掉→裏邊三個手指是握住的"
+  "note": "錯誤6-10 正確11-20 字幕： 推的時候啞鈴如果這樣掉→裏邊三個手指是握住的",
+  "src": "苗振"
  },
  {
   "id": "3BfR6xooDl0",
-  "s": 0,
-  "e": 8,
   "name": "上斜啞鈴推胸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤14-22隔開 字幕： 手臂夾一點→上胸主要功能是肩屈"
+  "note": "錯誤14-22隔開 字幕： 手臂夾一點→上胸主要功能是肩屈",
+  "src": "苗振"
  },
  {
   "id": "tnKRmoP0hzo",
-  "s": 0,
-  "e": 16,
   "name": "上斜推胸前置握",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-5 正確5-16 字幕： 不要在上斜凳上拿啞鈴→啞鈴豎著放在大腿上"
+  "note": "錯誤0-5 正確5-16 字幕： 不要在上斜凳上拿啞鈴→啞鈴豎著放在大腿上",
+  "src": "苗振"
  },
  {
   "id": "vjs3WEtNG1w",
-  "s": 0,
-  "e": 17,
   "name": "上斜推胸前置握",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-5 正確5-17 字幕： 不要在上斜凳上拿啞鈴→吸滿氣再躺下"
+  "note": "錯誤0-5 正確5-17 字幕： 不要在上斜凳上拿啞鈴→吸滿氣再躺下",
+  "src": "苗振"
  },
  {
   "id": "kmMa07SWcto",
-  "s": 128,
-  "e": 162,
   "name": "上斜臥推",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤105-125隔開 字幕： 往外推→上胸發力"
+  "note": "錯誤105-125隔開 字幕： 往外推→上胸發力",
+  "src": "苗振"
  },
  {
   "id": "f-O2Slvhrkw",
-  "s": 3,
-  "e": 33,
   "name": "俯身臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤3-15 正確15-33 字幕： 他的前臂是不旋前的→三個手指沒握緊"
+  "note": "錯誤3-15 正確15-33 字幕： 他的前臂是不旋前的→三個手指沒握緊",
+  "src": "苗振"
  },
  {
   "id": "Hxg4hhIaa58",
-  "s": 4,
-  "e": 34,
   "name": "俯身臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤39-52段外 字幕： 來頭→三個手指不鬆"
- },
- {
-  "id": "QvWnnrKNBoU",
-  "s": 703,
-  "e": 765,
-  "name": "側平舉",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "錯誤703-715 正確715-765 字幕：我沒有做任何的調整→用這三個手指捏緊"
+  "note": "錯誤39-52段外 字幕： 來頭→三個手指不鬆",
+  "src": "苗振"
  },
  {
   "id": "mznQrsdk2xo",
-  "s": 40,
-  "e": 64,
   "name": "側平舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 無字幕依畫面"
+  "note": "無錯誤 字幕： 無字幕依畫面",
+  "src": "苗振"
  },
  {
   "id": "AciUJFljG7c",
-  "s": 105,
-  "e": 138,
   "name": "側平舉握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-35隔開 字幕： 握緊→肌肉拉長"
- },
- {
-  "id": "fanN9w_GtNA",
-  "s": 275,
-  "e": 325,
-  "name": "前平舉",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "無錯誤 正確295-325 字幕： 做側平舉→無燒錄字幕可讀"
+  "note": "錯誤0-35隔開 字幕： 握緊→肌肉拉長",
+  "src": "苗振"
  },
  {
   "id": "KlrSPwEX6ew",
-  "s": 44,
-  "e": 71,
   "name": "啞鈴側屈",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤44-53 正確53-71 字幕： 兩邊力量抵消了→我這樣做"
+  "note": "錯誤44-53 正確53-71 字幕： 兩邊力量抵消了→我這樣做",
+  "src": "苗振"
  },
  {
   "id": "bkmpHjdBZPg",
-  "s": 15,
-  "e": 40,
   "name": "啞鈴側平舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "正確15-32 錯誤35-40 字幕： 無畫面字幕"
+  "note": "正確15-32 錯誤35-40 字幕： 無畫面字幕",
+  "src": "苗振"
  },
  {
   "id": "BDLt6ytuwe4",
-  "s": 19,
-  "e": 45,
   "name": "啞鈴前平舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 啟動時候→自然也就下降了"
+  "note": "無錯誤 字幕： 啟動時候→自然也就下降了",
+  "src": "苗振"
  },
  {
   "id": "E9gKnzzNRFo",
-  "s": 2,
-  "e": 21,
   "name": "啞鈴彎舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 把小臂旋後到最大角度做啞鈴彎舉→你再去做彎舉"
+  "note": "無錯誤 字幕： 把小臂旋後到最大角度做啞鈴彎舉→你再去做彎舉",
+  "src": "苗振"
  },
  {
   "id": "yx4NpC4CKQE",
-  "s": 13,
-  "e": 19,
   "name": "啞鈴握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 無示範講解 字幕： 全世界99%的教練→教你的老師可能也不太會"
+  "note": "無錯誤 無示範講解 字幕： 全世界99%的教練→教你的老師可能也不太會",
+  "src": "苗振"
  },
  {
   "id": "vpTCP4WwqkU",
-  "s": 0,
-  "e": 12,
   "name": "啞鈴握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 無示範 字幕： 大多數人如果握不對→TFCC"
+  "note": "無錯誤 無示範 字幕： 大多數人如果握不對→TFCC",
+  "src": "苗振"
  },
  {
   "id": "xumkJBY8iWo",
-  "s": 18,
-  "e": 44,
   "name": "單手啞鈴划船握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "正確18-32 錯誤32-38 字幕： 就這樣就好了→也可以這樣"
+  "note": "正確18-32 錯誤32-38 字幕： 就這樣就好了→也可以這樣",
+  "src": "苗振"
  },
  {
   "id": "lu5moIBl4RU",
-  "s": 32,
-  "e": 57,
   "name": "單手頸後臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤32-40 正確40-57 字幕： 你開始握到中間→我做完一組之後"
+  "note": "錯誤32-40 正確40-57 字幕： 你開始握到中間→我做完一組之後",
+  "src": "苗振"
  },
  {
   "id": "Gmp3VgWgQkI",
-  "s": 20,
-  "e": 37,
   "name": "單手頸後臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤口述5-17 字幕： 他是這樣放的→練得更高"
+  "note": "錯誤口述5-17 字幕： 他是這樣放的→練得更高",
+  "src": "苗振"
  },
  {
   "id": "t7tQG2rwPQQ",
-  "s": 38,
-  "e": 58,
   "name": "單臂划船尺側握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤10-20隔開 字幕： 這都是錯誤的→從尺側到大臂的內側"
+  "note": "錯誤10-20隔開 字幕： 這都是錯誤的→從尺側到大臂的內側",
+  "src": "苗振"
  },
  {
   "id": "R6nkRHCJuoA",
-  "s": 5,
-  "e": 26,
   "name": "單臂划船拉到腰側停",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤5-10 正確11-26 字幕： 這樣是練三角肌後束的→所以拉的時候就拉到這"
+  "note": "錯誤5-10 正確11-26 字幕： 這樣是練三角肌後束的→所以拉的時候就拉到這",
+  "src": "苗振"
  },
  {
   "id": "D2ZLbtOtvJ8",
-  "s": 58,
-  "e": 72,
   "name": "單臂划船直上直下",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤6-14隔開 字幕： 背闊肌單側收縮→所以拉的時候就拉到這"
+  "note": "錯誤6-14隔開 字幕： 背闊肌單側收縮→所以拉的時候就拉到這",
+  "src": "苗振"
  },
  {
   "id": "I7shKRMdBOE",
-  "s": 3,
-  "e": 33,
   "name": "單臂啞鈴划船",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤3-18 正確18-33 字幕： 這裏不能跳→直接往下放"
+  "note": "錯誤3-18 正確18-33 字幕： 這裏不能跳→直接往下放",
+  "src": "苗振"
  },
  {
   "id": "An1uqH75Gi4",
-  "s": 108,
-  "e": 138,
   "name": "單臂啞鈴划船",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤19-55隔開 字幕： 撐的手這裏→這個動作"
- },
- {
-  "id": "E5nnpIrMU3k",
-  "s": 178,
-  "e": 206,
-  "name": "單臂彎舉",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "正確180-200 錯誤200-206 字幕：把你的肩胛調回來→這樣起來以後是在三角肌前束"
+  "note": "錯誤19-55隔開 字幕： 撐的手這裏→這個動作",
+  "src": "苗振"
  },
  {
   "id": "te7VKIFAbC0",
-  "s": 32,
-  "e": 48,
   "name": "壓小臂孤立翻腕彎舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 把小臂壓住了→再翻上來"
- },
- {
-  "id": "zATKoN3S7UA",
-  "s": 110,
-  "e": 130,
-  "name": "手持片站板穩定",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "無錯誤 正確115-125 字幕： 幫助她穩定→因為她平時已經自重壓在上面了（實際面部理論長講，誤抓類）"
+  "note": "無錯誤 字幕： 把小臂壓住了→再翻上來",
+  "src": "苗振"
  },
  {
   "id": "QeaqRXtpvqE",
-  "s": 8,
-  "e": 34,
   "name": "手槍指單臂划船",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 所以做槍式的時候呢→吸滿氣這樣拉"
+  "note": "無錯誤 字幕： 所以做槍式的時候呢→吸滿氣這樣拉",
+  "src": "苗振"
  },
  {
   "id": "Y5Bp5Ov0ZaY",
-  "s": 17,
-  "e": 52,
   "name": "手腕小臂旋轉",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 找給大家→我這樣給你練"
+  "note": "無錯誤 字幕： 找給大家→我這樣給你練",
+  "src": "苗振"
  },
  {
   "id": "RDMtoGS-5Zc",
-  "s": 50,
-  "e": 72,
   "name": "捏啞鈴橈偏錘式彎舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤50-55 正確56-72 字幕： 手腕如果一掉→這樣才能練到肱肌嘛"
+  "note": "錯誤50-55 正確56-72 字幕： 手腕如果一掉→這樣才能練到肱肌嘛",
+  "src": "苗振"
  },
  {
   "id": "s95WFr7WXek",
-  "s": 13,
-  "e": 40,
   "name": "提啞鈴行走",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 字幕： 這兩個怎麼練→自然就扣緊了"
+  "note": "無錯誤 字幕： 這兩個怎麼練→自然就扣緊了",
+  "src": "苗振"
  },
  {
   "id": "LcqVVqgsAfU",
-  "s": 2,
-  "e": 32,
   "name": "握鈴無空隙",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤2-10 正確12-32 字幕： 手與啞鈴有空隙→沒有任何空隙"
+  "note": "錯誤2-10 正確12-32 字幕： 手與啞鈴有空隙→沒有任何空隙",
+  "src": "苗振"
  },
  {
   "id": "zMRSujvzLbk",
-  "s": 10,
-  "e": 40,
   "name": "斜握啞鈴彎舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-10 正確20-40 字幕： 跟啞鈴之間→好像握的是歪的"
- },
- {
-  "id": "_E9R-3qE1ys",
-  "s": 232,
-  "e": 255,
-  "name": "斜握彎舉",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "錯誤232-238 正確238-255 字幕：你感覺使不上勁兒是嗎→斜著握他的阻力就會大"
+  "note": "錯誤0-10 正確20-40 字幕： 跟啞鈴之間→好像握的是歪的",
+  "src": "苗振"
  },
  {
   "id": "XqWXgdGwJYc",
-  "s": 12,
-  "e": 47,
   "name": "新手啞鈴控制",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤12-27 正確27-47 字幕： 都是肱肌主導不對→我的啞鈴的上面"
+  "note": "錯誤12-27 正確27-47 字幕： 都是肱肌主導不對→我的啞鈴的上面",
+  "src": "苗振"
  },
  {
   "id": "tkZEZvhaK8k",
-  "s": 0,
-  "e": 11,
   "name": "歪握啞鈴",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-3 正確3-6 字幕： 那這樣才是正著的→橢圓形的手腕骨頭"
+  "note": "錯誤0-3 正確3-6 字幕： 那這樣才是正著的→橢圓形的手腕骨頭",
+  "src": "苗振"
  },
  {
   "id": "EC9UxQsrAaI",
-  "s": 7,
-  "e": 16,
   "name": "歪握啞鈴",
   "equip": "啞鈴",
   "part": "",
-  "note": "正確7-10 錯誤11-15 字幕： 基本上握對的話→你的手根本就握不住"
+  "note": "正確7-10 錯誤11-15 字幕： 基本上握對的話→你的手根本就握不住",
+  "src": "苗振"
  },
  {
   "id": "0qLoaHJViFg",
-  "s": 0,
-  "e": 9,
   "name": "直握啞鈴",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-8 no-正確 字幕： 你看上去握得非常直→你的會員練的過程中"
+  "note": "錯誤0-8 no-正確 字幕： 你看上去握得非常直→你的會員練的過程中",
+  "src": "苗振"
  },
  {
   "id": "h2HGQv7fiUQ",
-  "s": 55,
-  "e": 105,
   "name": "站姿啞鈴彎舉",
   "equip": "啞鈴",
   "part": "",
-  "note": "正確55-70 錯誤75-90 字幕： 肘關節→這樣一穩定你就穩不住了"
+  "note": "正確55-70 錯誤75-90 字幕： 肘關節→這樣一穩定你就穩不住了",
+  "src": "苗振"
  },
  {
   "id": "Vi5Gn0TiBQE",
-  "s": 16,
-  "e": 38,
   "name": "站立穩定腳趾抓地",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-8段外 正確28-38 字幕： 與地面的接觸面積是最大的→不要往左邊來"
- },
- {
-  "id": "MTjkqxlgDg4",
-  "s": 195,
-  "e": 245,
-  "name": "肱肌彎舉握中",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "錯誤195-210 正確215-245 字幕： 別讓我轉動→因為你被要握在中間"
+  "note": "錯誤0-8段外 正確28-38 字幕： 與地面的接觸面積是最大的→不要往左邊來",
+  "src": "苗振"
  },
  {
   "id": "6sr6_QJ8Wtw",
-  "s": 75,
-  "e": 110,
   "name": "蘭花指俯身臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤0-40隔開 字幕： 蘭花指→別掉下來"
+  "note": "錯誤0-40隔開 字幕： 蘭花指→別掉下來",
+  "src": "苗振"
  },
  {
   "id": "v03TXbrp_9g",
-  "s": 118,
-  "e": 145,
   "name": "頸後臂屈伸",
   "equip": "啞鈴",
   "part": "",
-  "note": "錯誤40-60隔開 正確125-145 字幕： 但我給你們演示一下→15個還是在中間"
+  "note": "錯誤40-60隔開 正確125-145 字幕： 但我給你們演示一下→15個還是在中間",
+  "src": "苗振"
  },
  {
   "id": "uPxTeXW9X7I",
-  "s": 8,
-  "e": 60,
   "name": "頸後臂屈伸握法",
   "equip": "啞鈴",
   "part": "",
-  "note": "無錯誤 正確50-60 字幕： 我從開始到結束→有沒有動"
- },
- {
-  "id": "etrNgBCsvf4",
-  "s": 235,
-  "e": 285,
-  "name": "髖鉸鏈觸啞鈴",
-  "equip": "啞鈴",
-  "part": "",
-  "note": "錯誤130-140隔開 字幕： 找到大腳趾貼的面積最大的位置→無燒錄字幕可讀"
+  "note": "無錯誤 正確50-60 字幕： 我從開始到結束→有沒有動",
+  "src": "苗振"
  },
  {
   "id": "TP2fPy7iTcc",
-  "s": 48,
-  "e": 65,
   "name": "站姿對握引體",
   "equip": "引體向上",
   "part": "",
-  "note": "錯誤跪姿5-25隔開未含 字幕： 這就對握→腳後跟到手之間的連接. 另站姿雙槓80-100未取"
+  "note": "錯誤跪姿5-25隔開未含 字幕： 這就對握→腳後跟到手之間的連接. 另站姿雙槓80-100未取",
+  "src": "苗振"
  },
  {
   "id": "W8L5D2Ac7lg",
-  "s": 20,
-  "e": 38,
   "name": "站姿引體測試",
   "equip": "引體向上",
   "part": "",
-  "note": "無錯誤 字幕： 在不離地的時候→哪個腳後跟離地了"
+  "note": "無錯誤 字幕： 在不離地的時候→哪個腳後跟離地了",
+  "src": "苗振"
  },
  {
   "id": "NaOfCFYIzzQ",
-  "s": 57,
-  "e": 94,
   "name": "寬窄握雙槓臂屈伸",
   "equip": "雙槓臂屈伸",
   "part": "",
-  "note": "錯誤窄距80-94 字幕： 但他調到裏邊了→三頭是這樣的"
+  "note": "錯誤窄距80-94 字幕： 但他調到裏邊了→三頭是這樣的",
+  "src": "苗振"
  },
  {
   "id": "PL3tfzVbYDM",
-  "s": 81,
-  "e": 111,
   "name": "雙槓臂屈伸腿前伸",
   "equip": "雙槓臂屈伸",
   "part": "",
-  "note": "錯誤口述48-80 字幕： 你肘往外開→下巴扣住鎖骨"
+  "note": "錯誤口述48-80 字幕： 你肘往外開→下巴扣住鎖骨",
+  "src": "苗振"
  },
  {
   "id": "VwKiXSTegxQ",
-  "s": 8,
-  "e": 24,
   "name": "三指握法",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 字幕： 這樣握著→你外面的三根手指"
+  "note": "無錯誤 字幕： 這樣握著→你外面的三根手指",
+  "src": "苗振"
  },
  {
   "id": "38Cs9cKKpBM",
-  "s": 44,
-  "e": 64,
   "name": "勾魂手指捲槓",
   "equip": "其他",
   "part": "",
-  "note": "錯誤44-53 正確54-64 字幕： 不是這樣直接放下去→然後呢用指肚推"
+  "note": "錯誤44-53 正確54-64 字幕： 不是這樣直接放下去→然後呢用指肚推",
+  "src": "苗振"
  },
  {
   "id": "nGlnqJ_Pag8",
-  "s": 99,
-  "e": 127,
   "name": "啞鈴推肩",
   "equip": "其他",
   "part": "",
-  "note": "錯誤14-28隔開 字幕： 再來試一下→我一邊糾正他的"
+  "note": "錯誤14-28隔開 字幕： 再來試一下→我一邊糾正他的",
+  "src": "苗振"
  },
  {
   "id": "uPBeKbNj6Rs",
-  "s": 5,
-  "e": 20,
   "name": "啞鈴推胸軌跡",
   "equip": "其他",
   "part": "",
-  "note": "錯誤5-14 正確15-19 字幕： 阻力是直上直下的→不要把簡單動作做複雜"
+  "note": "錯誤5-14 正確15-19 字幕： 阻力是直上直下的→不要把簡單動作做複雜",
+  "src": "苗振"
  },
  {
   "id": "GchSoooQyew",
-  "s": 8,
-  "e": 28,
   "name": "啞鈴推胸軌跡",
   "equip": "其他",
   "part": "",
-  "note": "錯誤8-17 正確19-28 字幕： 阻力又不是往裏拉的→這樣直接推就好了"
+  "note": "錯誤8-17 正確19-28 字幕： 阻力又不是往裏拉的→這樣直接推就好了",
+  "src": "苗振"
  },
  {
   "id": "eJASbXWxi8k",
-  "s": 88,
-  "e": 112,
   "name": "啞鈴握法",
   "equip": "其他",
   "part": "",
-  "note": "錯誤0-40隔開 字幕： 握緊→阻力才大"
+  "note": "錯誤0-40隔開 字幕： 握緊→阻力才大",
+  "src": "苗振"
  },
  {
   "id": "HKE-j1wxDJY",
-  "s": 76,
-  "e": 97,
   "name": "單腿蹬腿臀凹陷",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 正確87-97 字幕： 骨盆前傾→你可以試一下這個 (誤抓確認)"
+  "note": "無錯誤 正確87-97 字幕： 骨盆前傾→你可以試一下這個 (誤抓確認)",
+  "src": "苗振"
  },
  {
   "id": "aRollEJUmfo",
-  "s": 2,
-  "e": 16,
   "name": "大重量起鈴吸氣",
   "equip": "其他",
   "part": "",
-  "note": "錯誤2-7 正確8-16 字幕： 拿起來才吸氣→吸滿氣憋住"
+  "note": "錯誤2-7 正確8-16 字幕： 拿起來才吸氣→吸滿氣憋住",
+  "src": "苗振"
  },
  {
   "id": "5zhpVRqk5Bc",
-  "s": 3,
-  "e": 27,
   "name": "寬距引體模擬",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 字幕： 所有的寬距的都是練上背的→下面拉的越開"
+  "note": "無錯誤 字幕： 所有的寬距的都是練上背的→下面拉的越開",
+  "src": "苗振"
  },
  {
   "id": "5MB0UGkWiJ4",
-  "s": 12,
-  "e": 52,
   "name": "彎舉不轉腕",
   "equip": "其他",
   "part": "",
-  "note": "錯誤12-27 正確35-52 字幕： 轉手腕示範→你先把"
+  "note": "錯誤12-27 正確35-52 字幕： 轉手腕示範→你先把",
+  "src": "苗振"
  },
  {
   "id": "yGxoM98QMtU",
-  "s": 12,
-  "e": 32,
   "name": "彎舉手指發力",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 正確18-32 字幕： 你的啞鈴杆壓在→把它頂上去"
+  "note": "無錯誤 正確18-32 字幕： 你的啞鈴杆壓在→把它頂上去",
+  "src": "苗振"
  },
  {
   "id": "acyUvS1oUZU",
-  "s": 2,
-  "e": 22,
   "name": "手指用力分胸背",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 字幕： 這三個手指就是→比較漂亮"
+  "note": "無錯誤 字幕： 這三個手指就是→比較漂亮",
+  "src": "苗振"
  },
  {
   "id": "R-1oAehbLHk",
-  "s": 62,
-  "e": 88,
   "name": "掌心朝下前平舉",
   "equip": "其他",
   "part": "",
-  "note": "錯誤5-20隔開 字幕： 掌心朝下→感覺非常好"
+  "note": "錯誤5-20隔開 字幕： 掌心朝下→感覺非常好",
+  "src": "苗振"
  },
  {
   "id": "dIiTUi3STdY",
-  "s": 44,
-  "e": 62,
   "name": "握啞鈴觀念",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤 無示範 字幕： 說得天花亂墜→沒有人教"
+  "note": "無錯誤 無示範 字幕： 說得天花亂墜→沒有人教",
+  "src": "苗振"
  },
  {
   "id": "RyrZmxvKRJ4",
-  "s": 50,
-  "e": 70,
   "name": "握槓扣拇指",
   "equip": "其他",
   "part": "",
-  "note": "錯誤50-58 正確58-70 字幕： 這個人大拇指沒有勁→再把大拇指扣上"
+  "note": "錯誤50-58 正確58-70 字幕： 這個人大拇指沒有勁→再把大拇指扣上",
+  "src": "苗振"
  },
  {
   "id": "LGXauj-_WRk",
-  "s": 60,
-  "e": 95,
   "name": "握法示範",
   "equip": "其他",
   "part": "",
-  "note": "錯誤25-45隔開 字幕： 你的小拇指和無名指→像握棍子一樣握"
+  "note": "錯誤25-45隔開 字幕： 你的小拇指和無名指→像握棍子一樣握",
+  "src": "苗振"
  },
  {
   "id": "tKhnWj2KbR4",
-  "s": 14,
-  "e": 55,
   "name": "握鈴姿勢",
   "equip": "其他",
   "part": "",
-  "note": "錯誤14-32 正確33-55 字幕： TFCC→正確握法講解"
+  "note": "錯誤14-32 正確33-55 字幕： TFCC→正確握法講解",
+  "src": "苗振"
  },
  {
   "id": "TRWSjtsg67E",
-  "s": 98,
-  "e": 138,
   "name": "肩外旋划船手勢",
   "equip": "其他",
   "part": "",
-  "note": "錯誤0-35隔開 字幕： 肩關節外旋→背部發力"
+  "note": "錯誤0-35隔開 字幕： 肩關節外旋→背部發力",
+  "src": "苗振"
  },
  {
   "id": "YdBe0oNxC0k",
-  "s": 55,
-  "e": 100,
   "name": "肩推握法",
   "equip": "其他",
   "part": "",
-  "note": "正確55-80 錯誤90-100 字幕： 他小拇指和無名指→你的啞鈴推起來以後容易這樣"
+  "note": "正確55-80 錯誤90-100 字幕： 他小拇指和無名指→你的啞鈴推起來以後容易這樣",
+  "src": "苗振"
  },
  {
   "id": "QnMHEdXcZIM",
-  "s": 22,
-  "e": 52,
   "name": "肩胛熱身",
   "equip": "其他",
   "part": "",
-  "note": "錯誤0-15隔開 字幕： 肩胛骨穩定→夾緊"
+  "note": "錯誤0-15隔開 字幕： 肩胛骨穩定→夾緊",
+  "src": "苗振"
  },
  {
   "id": "vVcVN3iyV1g",
-  "s": 20,
-  "e": 48,
   "name": "胸大肌上中下啟動示意",
   "equip": "其他",
   "part": "",
-  "note": "錯誤：無　正確：20–48 徒手示意"
+  "note": "錯誤：無　正確：20–48 徒手示意",
+  "src": "苗振"
  },
  {
   "id": "N1eNrc66TAE",
-  "s": 51,
-  "e": 63,
   "name": "負重雙槓撐",
   "equip": "其他",
   "part": "",
-  "note": "無錯誤口播無完整示範 字幕： 如果把他們做一些→你可以吊著槓鈴片去撐"
+  "note": "無錯誤口播無完整示範 字幕： 如果把他們做一些→你可以吊著槓鈴片去撐",
+  "src": "苗振"
  },
  {
   "id": "vK73b6ehT1k",
-  "s": 63,
-  "e": 80,
   "name": "錘式前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 無錯誤 正確63-75 字幕：這個握法→這個是練三角肌前束"
+  "note": "中 無錯誤 正確63-75 字幕：這個握法→這個是練三角肌前束",
+  "src": "苗振"
  },
  {
   "id": "j4r1djZHmyY",
-  "s": 3,
-  "e": 15,
   "name": "方向盤前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 錯誤3-15 無正確示範 字幕：不要再做這個動作→很多人做這個動作很有感覺"
+  "note": "中 錯誤3-15 無正確示範 字幕：不要再做這個動作→很多人做這個動作很有感覺",
+  "src": "苗振"
  },
  {
   "id": "jT3SfS2KrSg",
-  "s": 48,
-  "e": 62,
   "name": "纜繩前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 無錯誤 字幕：你只能練到三角肌肩屈的功能→始終是向下的"
+  "note": "中 無錯誤 字幕：你只能練到三角肌肩屈的功能→始終是向下的",
+  "src": "苗振"
  },
  {
   "id": "GvaanAhuQ2M",
-  "s": 0,
-  "e": 8,
   "name": "前平舉彙編",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 無錯誤 字幕：這8個前平舉動作全部是練三角肌前束的→哪個訓練三角肌前束更高效"
+  "note": "中 無錯誤 字幕：這8個前平舉動作全部是練三角肌前束的→哪個訓練三角肌前束更高效",
+  "src": "苗振"
  },
  {
   "id": "YRCDPZ2TULc",
-  "s": 12,
-  "e": 28,
   "name": "掌心向下前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 無錯誤 字幕：向上啟動時→掌心向下"
+  "note": "中 無錯誤 字幕：向上啟動時→掌心向下",
+  "src": "苗振"
  },
  {
   "id": "Pxa-_GOH8z8",
-  "s": 41,
-  "e": 59,
   "name": "對握手腕砍前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "低 無錯誤 字幕：我問大家→力量的傳導"
+  "note": "低 無錯誤 字幕：我問大家→力量的傳導",
+  "src": "苗振"
  },
  {
   "id": "b5V2UwuKf6E",
-  "s": 8,
-  "e": 24,
   "name": "掌心方向前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 無錯誤 字幕：有掌心向下的→絕大多數人"
+  "note": "中 無錯誤 字幕：有掌心向下的→絕大多數人",
+  "src": "苗振"
  },
  {
   "id": "Avcf0jqRrJo",
-  "s": 15,
-  "e": 34,
   "name": "坐姿纜繩前平舉",
   "equip": "",
   "part": "肩-前束",
-  "note": "低 無錯誤 字幕被遮依畫面"
- },
- {
-  "id": "t7JiQqQa9Ak",
-  "s": 380,
-  "e": 423,
-  "name": "啞鈴前平舉",
-  "equip": "",
-  "part": "肩-前束",
-  "note": "低 錯誤695-705隔開 正確385-410 字幕：示範無字幕→而且他的肩怎麼練都練不大"
- },
- {
-  "id": "QGMLbUrETyY",
-  "s": 43,
-  "e": 86,
-  "name": "上斜椅前平舉",
-  "equip": "",
-  "part": "肩-前束",
-  "note": "低 錯誤21-43隔開 正確60-86 字幕：彎腰摸地的時候也有曲度了→這樣的類似動作"
+  "note": "低 無錯誤 字幕被遮依畫面",
+  "src": "苗振"
  },
  {
   "id": "_Puv3jigmhI",
-  "s": 5,
-  "e": 27,
   "name": "器械側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 無錯誤 正確5-18 字幕：做側平舉的時候→你的上斜方肌拉長"
+  "note": "中 無錯誤 正確5-18 字幕：做側平舉的時候→你的上斜方肌拉長",
+  "src": "苗振"
  },
  {
   "id": "gWlGZ08AOno",
-  "s": 84,
-  "e": 135,
   "name": "仰臥繩索側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 錯誤5-15隔開 正確110-135 字幕：在這個上面就可以練炸→示範無字幕"
+  "note": "中 錯誤5-15隔開 正確110-135 字幕：在這個上面就可以練炸→示範無字幕",
+  "src": "苗振"
  },
  {
   "id": "9uovsNn2oSM",
-  "s": 55,
-  "e": 87,
   "name": "側平舉徒手示意",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 正確60-75 錯誤80-87 字幕：是在身體前方啟動→你肯定不能把啞鈴"
+  "note": "低 正確60-75 錯誤80-87 字幕：是在身體前方啟動→你肯定不能把啞鈴",
+  "src": "苗振"
  },
  {
   "id": "4sgCpKCGZQg",
-  "s": 26,
-  "e": 66,
   "name": "啞鈴側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 錯誤26-40 正確50-66 字幕：她現在有一個問題是→就看你這三個手指"
+  "note": "中 錯誤26-40 正確50-66 字幕：她現在有一個問題是→就看你這三個手指",
+  "src": "苗振"
  },
  {
   "id": "BeVe_XSYm9o",
-  "s": 38,
-  "e": 65,
   "name": "槓片側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 錯誤85-95隔開 正確45-60 字幕：我如果放在手掌的位置→哪邊越容易上斜方肌來代償"
+  "note": "中 錯誤85-95隔開 正確45-60 字幕：我如果放在手掌的位置→哪邊越容易上斜方肌來代償",
+  "src": "苗振"
  },
  {
   "id": "wTrcndtEZNw",
-  "s": 68,
-  "e": 105,
   "name": "長短力臂交叉側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 無錯誤 正確90-105 字幕：你就既有圍度→示範無字幕"
+  "note": "中 無錯誤 正確90-105 字幕：你就既有圍度→示範無字幕",
+  "src": "苗振"
  },
  {
   "id": "qZu7q_3cGag",
-  "s": 13,
-  "e": 23,
   "name": "坐姿單臂側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中低 錯誤39-47隔開 字幕：看這樣起來以後→練到三角肌上了"
+  "note": "中低 錯誤39-47隔開 字幕：看這樣起來以後→練到三角肌上了",
+  "src": "苗振"
  },
  {
   "id": "qtus66GJXTg",
-  "s": 52,
-  "e": 67,
   "name": "側平舉講解",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 無錯誤 無完整示範 字幕：先把一個基本動作給練熟→動作越熟練你才會越有感覺"
+  "note": "低 無錯誤 無完整示範 字幕：先把一個基本動作給練熟→動作越熟練你才會越有感覺",
+  "src": "苗振"
  },
  {
   "id": "ITpvfYKc3UU",
-  "s": 15,
-  "e": 31,
   "name": "坐姿側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 錯誤20-26 正確26-31 字幕：為什麼難呢→這樣好發力"
+  "note": "低 錯誤20-26 正確26-31 字幕：為什麼難呢→這樣好發力",
+  "src": "苗振"
  },
  {
   "id": "zAkdsF9UkWo",
-  "s": 7,
-  "e": 21,
   "name": "單臂側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 無錯誤 正確14-21 字幕：略微伸展位的→要撐開了"
+  "note": "中 無錯誤 正確14-21 字幕：略微伸展位的→要撐開了",
+  "src": "苗振"
  },
  {
   "id": "3jFWllx19P0",
-  "s": 62,
-  "e": 82,
   "name": "側平舉手腕定位",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 錯誤10-20隔開 正確62-72無完整循環 字幕：但是具體解剖→你會發現"
+  "note": "低 錯誤10-20隔開 正確62-72無完整循環 字幕：但是具體解剖→你會發現",
+  "src": "苗振"
  },
  {
   "id": "Y-GJz7L914U",
-  "s": 12,
-  "e": 25,
   "name": "支撐啞鈴腕屈伸",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 字幕：我可以這樣做→後面不能翹起來"
+  "note": "中 無錯誤 字幕：我可以這樣做→後面不能翹起來",
+  "src": "苗振"
  },
  {
   "id": "0IiyBc-2FrQ",
-  "s": 35,
-  "e": 53,
   "name": "繩索反向側平舉",
   "equip": "",
   "part": "肩-整體",
-  "note": "中低 無錯誤 字幕：你倒是適合在後方啟動→這個是練的後側的"
+  "note": "中低 無錯誤 字幕：你倒是適合在後方啟動→這個是練的後側的",
+  "src": "苗振"
  },
  {
   "id": "97QoQV84Dg8",
-  "s": 32,
-  "e": 49,
   "name": "繩索側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中低 無錯誤 字幕：前1/2的→你的肩不夠飽滿"
+  "note": "中低 無錯誤 字幕：前1/2的→你的肩不夠飽滿",
+  "src": "苗振"
  },
  {
   "id": "NiubmzK5kXQ",
-  "s": 12,
-  "e": 27,
   "name": "側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 無錯誤 正確12-20 無完整循環 字幕：把這裏這一圈摳出來→你可以理解成它"
+  "note": "低 無錯誤 正確12-20 無完整循環 字幕：把這裏這一圈摳出來→你可以理解成它",
+  "src": "苗振"
  },
  {
   "id": "MYnGez6Ur8Q",
-  "s": 48,
-  "e": 62,
   "name": "坐姿側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "低 無錯誤 正確50-58 字幕：第一個動作推薦→力臂短一些"
+  "note": "低 無錯誤 正確50-58 字幕：第一個動作推薦→力臂短一些",
+  "src": "苗振"
  },
  {
   "id": "1nhd-97jxvo",
-  "s": 18,
-  "e": 33,
   "name": "側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 正確18-24 錯誤25-33 字幕：你想把肩練的拋出來→你扣下去呢"
+  "note": "中 正確18-24 錯誤25-33 字幕：你想把肩練的拋出來→你扣下去呢",
+  "src": "苗振"
  },
  {
   "id": "Mgk0vTVa2PI",
-  "s": 32,
-  "e": 50,
   "name": "器械側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 無錯誤 正確42-50 字幕：那這種情況下→示範段無字幕"
- },
- {
-  "id": "soJmemL5XKY",
-  "s": 360,
-  "e": 388,
-  "name": "啞鈴側平舉",
-  "equip": "",
-  "part": "肩-中束",
-  "note": "中 錯誤241-248隔開 正確376-388 字幕：你要用這三個手指握住→你現在就做"
- },
- {
-  "id": "Qu_lVrPKJcA",
-  "s": 494,
-  "e": 520,
-  "name": "啞鈴側平舉",
-  "equip": "",
-  "part": "肩-中束",
-  "note": "中 錯誤355-362隔開 正確510-520 字幕：頭拔出去→身體容易往後仰"
+  "note": "中 無錯誤 正確42-50 字幕：那這種情況下→示範段無字幕",
+  "src": "苗振"
  },
  {
   "id": "poPXZ-asRWM",
-  "s": 40,
-  "e": 92,
   "name": "器械反向飛鳥",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 錯誤5-20隔開 正確82-92 字幕：6秒鐘以上以後呢→起始位無字幕"
+  "note": "低 錯誤5-20隔開 正確82-92 字幕：6秒鐘以上以後呢→起始位無字幕",
+  "src": "苗振"
  },
  {
   "id": "difZ1ue-0z8",
-  "s": 25,
-  "e": 56,
   "name": "器械反向飛鳥",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 無錯誤 正確30-56 字幕：這樣握→展開段無字幕"
+  "note": "低 無錯誤 正確30-56 字幕：這樣握→展開段無字幕",
+  "src": "苗振"
  },
  {
   "id": "BQnp6ECpZW4",
-  "s": 98,
-  "e": 112,
   "name": "劃船機肩伸",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 無錯誤 字幕：吸滿氣→吐氣"
+  "note": "中 無錯誤 字幕：吸滿氣→吐氣",
+  "src": "苗振"
  },
  {
   "id": "ZxhX2ckPD7U",
-  "s": 48,
-  "e": 68,
   "name": "後束掌心向後",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 錯誤50-55 正確55-68 字幕：腕屈曲→掌心向後"
+  "note": "低 錯誤50-55 正確55-68 字幕：腕屈曲→掌心向後",
+  "src": "苗振"
  },
  {
   "id": "6oYDj_d8S7g",
-  "s": 70,
-  "e": 102,
   "name": "繩索後束外展",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 正確70-85 錯誤85-102 字幕：從前方直接到側方了→這樣練不到後束"
+  "note": "中 正確70-85 錯誤85-102 字幕：從前方直接到側方了→這樣練不到後束",
+  "src": "苗振"
  },
  {
   "id": "RmkiOM3aJlo",
-  "s": 3,
-  "e": 18,
   "name": "反向飛鳥機",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 錯誤3-8 正確8-18 字幕：先別挺胸夾背→吸滿氣"
+  "note": "中 錯誤3-8 正確8-18 字幕：先別挺胸夾背→吸滿氣",
+  "src": "苗振"
  },
  {
   "id": "wNCyMwS0RtI",
-  "s": 8,
-  "e": 20,
   "name": "反向飛鳥機",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 無錯誤 字幕：它可以放的很高→它這個把手的呢"
+  "note": "低 無錯誤 字幕：它可以放的很高→它這個把手的呢",
+  "src": "苗振"
  },
  {
   "id": "DMPgqew7cNc",
-  "s": 32,
-  "e": 50,
   "name": "後束水平外展",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 錯誤32-36 正確36-50 字幕：基本上就發不上力了→練三角肌後束的"
+  "note": "低 錯誤32-36 正確36-50 字幕：基本上就發不上力了→練三角肌後束的",
+  "src": "苗振"
  },
  {
   "id": "Opgn4Qo1li0",
-  "s": 18,
-  "e": 32,
   "name": "划船機肩伸",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 無錯誤 字幕：兩邊各40公斤→就這樣一個幅度"
+  "note": "中 無錯誤 字幕：兩邊各40公斤→就這樣一個幅度",
+  "src": "苗振"
  },
  {
   "id": "MtZ_mOS9N0k",
-  "s": 45,
-  "e": 58,
   "name": "後束手掌朝向",
   "equip": "",
   "part": "肩-後束",
-  "note": "低 錯誤45-52 正確52-58 字幕：腕屈曲→你又找了一個"
+  "note": "低 錯誤45-52 正確52-58 字幕：腕屈曲→你又找了一個",
+  "src": "苗振"
  },
  {
   "id": "Ku2Ew37vRvM",
-  "s": 38,
-  "e": 58,
   "name": "坐姿繩索後拉",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 無錯誤 字幕：你試一下→後束感覺很強烈"
- },
- {
-  "id": "SsFWIelB2p8",
-  "s": 192,
-  "e": 222,
-  "name": "反向飛鳥",
-  "equip": "",
-  "part": "背-上背",
-  "note": "中 錯誤43-63隔開 字幕：肘關節稍微彎曲→吸氣拉的時候吐氣"
+  "note": "中 無錯誤 字幕：你試一下→後束感覺很強烈",
+  "src": "苗振"
  },
  {
   "id": "iY6teBjYoos",
-  "s": 104,
-  "e": 124,
   "name": "對鏡上胸收縮展示",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 無錯誤 字幕：我們讓他稍微更清楚一點→無可見字幕"
+  "note": "低 無錯誤 字幕：我們讓他稍微更清楚一點→無可見字幕",
+  "src": "苗振"
  },
  {
   "id": "9aE40JnVpcY",
-  "s": 133,
-  "e": 153,
   "name": "帕納塔上胸推",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 無錯誤 字幕：這個把手是偏寬的→無可見字幕"
+  "note": "低 無錯誤 字幕：這個把手是偏寬的→無可見字幕",
+  "src": "苗振"
  },
  {
   "id": "Eujnrq7OybE",
-  "s": 63,
-  "e": 86,
   "name": "器械上斜推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中 正確63-80 錯誤80-86 字幕：你看他的軌跡→夾的太緊了"
+  "note": "中 正確63-80 錯誤80-86 字幕：你看他的軌跡→夾的太緊了",
+  "src": "苗振"
  },
  {
   "id": "RYqXDFKi3jw",
-  "s": 24,
-  "e": 49,
   "name": "上斜推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 無錯誤 正確30-45 字幕：你想要練上胸→也就是說"
+  "note": "低 無錯誤 正確30-45 字幕：你想要練上胸→也就是說",
+  "src": "苗振"
  },
  {
   "id": "GlhCyCDmn5s",
-  "s": 5,
-  "e": 25,
   "name": "器械坐姿推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 正確10-25 畫面標題練完上胸接著練中胸"
+  "note": "低 無錯誤 正確10-25 畫面標題練完上胸接著練中胸",
+  "src": "苗振"
  },
  {
   "id": "oGxc9K2RzCU",
-  "s": 15,
-  "e": 35,
   "name": "器械上胸推",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 無錯誤 正確20-35 字幕：這樣就比較符合→無可見字幕"
+  "note": "低 無錯誤 正確20-35 字幕：這樣就比較符合→無可見字幕",
+  "src": "苗振"
  },
  {
   "id": "WhmXAbJY74s",
-  "s": 46,
-  "e": 62,
   "name": "肩屈推擠上胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中 無錯誤 字幕：你就要練肩屈的這種的推→就是鎖骨部"
+  "note": "中 無錯誤 字幕：你就要練肩屈的這種的推→就是鎖骨部",
+  "src": "苗振"
  },
  {
   "id": "32IRWUmtznM",
-  "s": 28,
-  "e": 46,
   "name": "側平舉啟動上斜方",
   "equip": "",
   "part": "其他",
-  "note": "中低 錯誤28-34 正確36-46 字幕：你扣下巴→就是上斜方肌啟動"
+  "note": "中低 錯誤28-34 正確36-46 字幕：你扣下巴→就是上斜方肌啟動",
+  "src": "苗振"
  },
  {
   "id": "uubPArzjjUA",
-  "s": 6,
-  "e": 18,
   "name": "槓鈴提拉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 錯誤6-18 無正確示範 字幕：因為你練三角肌中束→你做肩關節內旋"
+  "note": "中 錯誤6-18 無正確示範 字幕：因為你練三角肌中束→你做肩關節內旋",
+  "src": "苗振"
  },
  {
   "id": "UrRL081kjOU",
-  "s": 26,
-  "e": 40,
   "name": "恢復胸曲放鬆上斜方",
   "equip": "",
   "part": "其他",
-  "note": "中低 無錯誤 無動作示範 字幕：胸曲是被壓平→他是不會那麼緊張的"
+  "note": "中低 無錯誤 無動作示範 字幕：胸曲是被壓平→他是不會那麼緊張的",
+  "src": "苗振"
  },
  {
   "id": "F0lHoGAHroA",
-  "s": 18,
-  "e": 36,
   "name": "上斜器械推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中低 錯誤18-27 無正確示範 字幕：你上斜的角度過大→你坐姿的直接往前的推胸"
- },
- {
-  "id": "DSrqEIR_PHw",
-  "s": 39,
-  "e": 94,
-  "name": "上斜啞鈴推",
-  "equip": "",
-  "part": "胸-上胸",
-  "note": "中 正確39-64 錯誤84-94 字幕：吸到胸不要吸到肚子→這時候你大臂就是完全水平"
+  "note": "中低 錯誤18-27 無正確示範 字幕：你上斜的角度過大→你坐姿的直接往前的推胸",
+  "src": "苗振"
  },
  {
   "id": "RVM51heR9TM",
-  "s": 34,
-  "e": 64,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中低 正確34-44 錯誤44-54 字幕：你就不要那麼寬→所以高位下拉的時候"
+  "note": "中低 正確34-44 錯誤44-54 字幕：你就不要那麼寬→所以高位下拉的時候",
+  "src": "苗振"
  },
  {
   "id": "JiLIL26WGzg",
-  "s": 5,
-  "e": 23,
   "name": "直腿硬拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中低 無錯誤 正確5-13 字幕：還有硬拉的時候→這兩個筋膜是連到一起的"
+  "note": "中低 無錯誤 正確5-13 字幕：還有硬拉的時候→這兩個筋膜是連到一起的",
+  "src": "苗振"
  },
  {
   "id": "tzEtyLbWOTg",
-  "s": 134,
-  "e": 169,
   "name": "直腿硬拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 錯誤0-17隔開 正確154-169 字幕：它的練法不一樣→不要再用挺腰的方式去練直腿拉"
+  "note": "中 錯誤0-17隔開 正確154-169 字幕：它的練法不一樣→不要再用挺腰的方式去練直腿拉",
+  "src": "苗振"
  },
  {
   "id": "e4tcbgtnqn8",
-  "s": 40,
-  "e": 60,
   "name": "海豹單臂划船",
   "equip": "",
   "part": "背-上背",
-  "note": "低 無錯誤 正確44-54 字幕：我就做單臂的划船→我可以把這個放過去"
+  "note": "低 無錯誤 正確44-54 字幕：我就做單臂的划船→我可以把這個放過去",
+  "src": "苗振"
  },
  {
   "id": "4BYnFul92SE",
-  "s": 11,
-  "e": 44,
   "name": "槓鈴划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤11-22 正確22-44 字幕：重心全在前腳掌了→你要找到腰沒有感覺"
+  "note": "中 錯誤11-22 正確22-44 字幕：重心全在前腳掌了→你要找到腰沒有感覺",
+  "src": "苗振"
  },
  {
   "id": "-lvhe5z0vCo",
-  "s": 105,
-  "e": 145,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 錯誤85-95隔開 正確125-145 字幕：讓它拉到最長→胸腰筋膜就拉開了"
+  "note": "中 錯誤85-95隔開 正確125-145 字幕：讓它拉到最長→胸腰筋膜就拉開了",
+  "src": "苗振"
  },
  {
   "id": "6r-xevI_Xms",
-  "s": 28,
-  "e": 48,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 錯誤28-38 正確40-48 字幕：你的胸腰筋膜是沒有辦法打開的→就不太容易了"
+  "note": "中 錯誤28-38 正確40-48 字幕：你的胸腰筋膜是沒有辦法打開的→就不太容易了",
+  "src": "苗振"
  },
  {
   "id": "V9cauXS90TA",
-  "s": 10,
-  "e": 22,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "低 錯誤76-84隔開 字幕：無字幕示範→不能這樣肘尖衝外"
+  "note": "低 錯誤76-84隔開 字幕：無字幕示範→不能這樣肘尖衝外",
+  "src": "苗振"
  },
  {
   "id": "W5UR2-sklAU",
-  "s": 12,
-  "e": 40,
   "name": "反手高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 無錯誤 正確30-40 字幕：這時候再拉的時候→無字幕示範"
+  "note": "中 無錯誤 正確30-40 字幕：這時候再拉的時候→無字幕示範",
+  "src": "苗振"
  },
  {
   "id": "rdlLfWlydlQ",
-  "s": 14,
-  "e": 27,
   "name": "下背呼吸啟動",
   "equip": "",
   "part": "背-下背",
-  "note": "低 無錯誤 無完整器械示範 字幕：你的胸腰筋膜的離心"
+  "note": "低 無錯誤 無完整器械示範 字幕：你的胸腰筋膜的離心",
+  "src": "苗振"
  },
  {
   "id": "-gX91fy7GTk",
-  "s": 2,
-  "e": 20,
   "name": "器械划船",
   "equip": "",
   "part": "背-下背",
-  "note": "中 錯誤2-10 正確12-20 字幕：負責穩定的時候呢→無字幕示範"
+  "note": "中 錯誤2-10 正確12-20 字幕：負責穩定的時候呢→無字幕示範",
+  "src": "苗振"
  },
  {
   "id": "3fqtP33yjUw",
-  "s": 0,
-  "e": 13,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 無錯誤 字幕：不是腰椎屈→你的屁股不能離開坐墊"
+  "note": "中 無錯誤 字幕：不是腰椎屈→你的屁股不能離開坐墊",
+  "src": "苗振"
  },
  {
   "id": "Z_n4LsmT_Sc",
-  "s": 8,
-  "e": 28,
   "name": "高位下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "中 無錯誤 字幕：胸腰筋膜打開→又要把胸腔吸滿"
+  "note": "中 無錯誤 字幕：胸腰筋膜打開→又要把胸腔吸滿",
+  "src": "苗振"
  },
  {
   "id": "AF9iEy3vc3Y",
-  "s": 37,
-  "e": 57,
   "name": "坐姿划船呼吸",
   "equip": "",
   "part": "背-下背",
-  "note": "低 錯誤0-17隔開 字幕：你可以理解成→氣就能到你的後背"
- },
- {
-  "id": "6_QgdmtQ6Ss",
-  "s": 326,
-  "e": 348,
-  "name": "坐姿划船",
-  "equip": "",
-  "part": "背-下背",
-  "note": "中 無錯誤 字幕：感覺是在持續的收縮→他就會預先收縮"
+  "note": "低 錯誤0-17隔開 字幕：你可以理解成→氣就能到你的後背",
+  "src": "苗振"
  },
  {
   "id": "EkXkGT26mhc",
-  "s": 116,
-  "e": 154,
   "name": "高位下拉",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 錯誤116-134 正確141-154 字幕：偏一點這樣握→那你覺得我這樣是更好發力"
+  "note": "中 錯誤116-134 正確141-154 字幕：偏一點這樣握→那你覺得我這樣是更好發力",
+  "src": "苗振"
  },
  {
   "id": "q9gTkVukYNg",
-  "s": 32,
-  "e": 58,
   "name": "大黃蜂握法",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 錯誤64-74隔開 字幕：交界的地方→力線最不容易斷的"
+  "note": "低 錯誤64-74隔開 字幕：交界的地方→力線最不容易斷的",
+  "src": "苗振"
  },
  {
   "id": "QZt2-J8KWXI",
-  "s": 35,
-  "e": 62,
   "name": "器械下拉",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 錯誤0-26隔開 字幕：背闊肌拉伸的越開→另外就是需要注意的是"
+  "note": "中 錯誤0-26隔開 字幕：背闊肌拉伸的越開→另外就是需要注意的是",
+  "src": "苗振"
  },
  {
   "id": "eGwEc7hWS8g",
-  "s": 14,
-  "e": 42,
   "name": "繩索外展下拉",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 無錯誤 字幕：水平外展的→可以分兩束"
+  "note": "低 無錯誤 字幕：水平外展的→可以分兩束",
+  "src": "苗振"
  },
  {
   "id": "XFq64h1ZDiA",
-  "s": 16,
-  "e": 32,
   "name": "站姿引體",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 無錯誤 字幕：哪個腳後跟離地了→也很絲滑"
+  "note": "中 無錯誤 字幕：哪個腳後跟離地了→也很絲滑",
+  "src": "苗振"
  },
  {
   "id": "lr4cIiYOT-A",
-  "s": 26,
-  "e": 53,
   "name": "站姿引體器械",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 無錯誤 字幕：你越掛在外面三個手指上→這樣就很高了"
+  "note": "中 無錯誤 字幕：你越掛在外面三個手指上→這樣就很高了",
+  "src": "苗振"
  },
  {
   "id": "ekAtmty0euE",
-  "s": 7,
-  "e": 16,
   "name": "器械單臂划船",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 無錯誤 字幕：拉的感覺→背闊肌收緊"
+  "note": "中 無錯誤 字幕：拉的感覺→背闊肌收緊",
+  "src": "苗振"
  },
  {
   "id": "4eekADygW20",
-  "s": 53,
-  "e": 60,
   "name": "器械划船",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 錯誤0-7隔開 字幕：你要加重→增肌關鍵"
+  "note": "低 錯誤0-7隔開 字幕：你要加重→增肌關鍵",
+  "src": "苗振"
  },
  {
   "id": "kM5_1XbQQCE",
-  "s": 28,
-  "e": 50,
   "name": "單臂高位下拉",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 錯誤28-37 正確40-50 字幕：越吸氣越這樣了→示範段無字幕"
- },
- {
-  "id": "EH6_B1EHT6M",
-  "s": 145,
-  "e": 157,
-  "name": "高位下拉",
-  "equip": "",
-  "part": "背-背闊",
-  "note": "中 無錯誤 字幕：往前→然後往後再頂出來"
- },
- {
-  "id": "Bl54N3UB_nQ",
-  "s": 310,
-  "e": 335,
-  "name": "高位下拉",
-  "equip": "",
-  "part": "背-背闊",
-  "note": "中 無錯誤 正確318-332 字幕：憋住氣做吧→下巴抬"
- },
- {
-  "id": "70k9f7-aiZY",
-  "s": 330,
-  "e": 345,
-  "name": "坐姿划船",
-  "equip": "",
-  "part": "背-背闊",
-  "note": "低 無錯誤 正確335-345 字幕：腰才能穩定住→往前還原"
- },
- {
-  "id": "qYQuHTQByCU",
-  "s": 345,
-  "e": 365,
-  "name": "高位下拉",
-  "equip": "",
-  "part": "背-背闊",
-  "note": "中 正確345-358 錯誤358-365 字幕：正常做的時候呢→拉的時候不要有這樣的動作"
- },
- {
-  "id": "2PMIWW-IOko",
-  "s": 140,
-  "e": 182,
-  "name": "直臂下拉",
-  "equip": "",
-  "part": "背-背闊",
-  "note": "低 無錯誤 正確140-170 字幕：示範段無字幕→背闊肌有感覺嗎"
+  "note": "低 錯誤28-37 正確40-50 字幕：越吸氣越這樣了→示範段無字幕",
+  "src": "苗振"
  },
  {
   "id": "i7tFAW-oHPU",
-  "s": 104,
-  "e": 122,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤10-30段外 字幕：是肩胛骨打開放過去→對"
+  "note": "中 錯誤10-30段外 字幕：是肩胛骨打開放過去→對",
+  "src": "苗振"
  },
  {
   "id": "cGEApalchp4",
-  "s": 24,
-  "e": 40,
   "name": "繩索側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 無錯誤 正確30-40 字幕：使頭向同側屈→我的三角肌中束"
+  "note": "中 無錯誤 正確30-40 字幕：使頭向同側屈→我的三角肌中束",
+  "src": "苗振"
  },
  {
   "id": "ruGOSfe2vT4",
-  "s": 112,
-  "e": 162,
   "name": "器械推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 錯誤112-130 正確150-162 字幕：然後你的胸骨也在→後段無字幕"
+  "note": "中低 錯誤112-130 正確150-162 字幕：然後你的胸骨也在→後段無字幕",
+  "src": "苗振"
  },
  {
   "id": "KU6NSTpMcBI",
-  "s": 12,
-  "e": 27,
   "name": "肩胛鎖骨肌講解",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無訓練循環 字幕：第一次聽說→這就是整個世界"
+  "note": "低 無錯誤 無訓練循環 字幕：第一次聽說→這就是整個世界",
+  "src": "苗振"
  },
  {
   "id": "z87sdxYZe1M",
-  "s": 18,
-  "e": 52,
   "name": "直臂下壓",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 錯誤18-26 正確28-52徒手示意 字幕：你整個人越往前飛了→就是你要看你練的位置"
+  "note": "低 錯誤18-26 正確28-52徒手示意 字幕：你整個人越往前飛了→就是你要看你練的位置",
+  "src": "苗振"
  },
  {
   "id": "lqPwhKURXhQ",
-  "s": 66,
-  "e": 85,
   "name": "海豹划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中低 無錯誤 正確76-85 字幕：前腳踩好一點→後段無字幕"
+  "note": "中低 無錯誤 正確76-85 字幕：前腳踩好一點→後段無字幕",
+  "src": "苗振"
  },
  {
   "id": "5hZxBkttYIA",
-  "s": 48,
-  "e": 62,
   "name": "反向飛鳥",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 正確50-62 字幕：吸→這時候這肌肉才收滿"
+  "note": "中 無錯誤 正確50-62 字幕：吸→這時候這肌肉才收滿",
+  "src": "苗振"
  },
  {
   "id": "eUq3DS0YJfY",
-  "s": 16,
-  "e": 44,
   "name": "反向飛鳥",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 正確28-44 字幕：胸骨前面用力頂住→後段無字幕"
+  "note": "中 無錯誤 正確28-44 字幕：胸骨前面用力頂住→後段無字幕",
+  "src": "苗振"
  },
  {
   "id": "DrwcolDCtog",
-  "s": 5,
-  "e": 15,
   "name": "開瓶蓋姿態檢查",
   "equip": "",
   "part": "其他",
-  "note": "低 錯誤5-15 無正確 字幕：打不開→因為酒店的水她打不開"
+  "note": "低 錯誤5-15 無正確 字幕：打不開→因為酒店的水她打不開",
+  "src": "苗振"
  },
  {
   "id": "43tQkz_a70c",
-  "s": 6,
-  "e": 27,
   "name": "助力帶握力連接",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 錯誤6-11 無正確 字幕：外面就小指→想把它收得很滿"
+  "note": "低 錯誤6-11 無正確 字幕：外面就小指→想把它收得很滿",
+  "src": "苗振"
  },
  {
   "id": "9u6Ubul-dLo",
-  "s": 41,
-  "e": 54,
   "name": "抱肩看胸曲",
   "equip": "",
   "part": "其他",
-  "note": "中 正確41-47 錯誤47-54 字幕：頭不動→你會發現她卡住了"
+  "note": "中 正確41-47 錯誤47-54 字幕：頭不動→你會發現她卡住了",
+  "src": "苗振"
  },
  {
   "id": "GJ7WtsJ-hZQ",
-  "s": 1,
-  "e": 10,
   "name": "練肩手臂發抖",
   "equip": "",
   "part": "肩-整體",
-  "note": "低 錯誤1-6 無正確 字幕：手臂就抖得不行→因為沒有支撐嘛"
+  "note": "低 錯誤1-6 無正確 字幕：手臂就抖得不行→因為沒有支撐嘛",
+  "src": "苗振"
  },
  {
   "id": "kY1EYwRWsp8",
-  "s": 5,
-  "e": 25,
   "name": "坐姿划船坐骨支撐",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤10-20 無正確 字幕：到你的骨盆→也可以把你的中上背拉開"
+  "note": "中 錯誤10-20 無正確 字幕：到你的骨盆→也可以把你的中上背拉開",
+  "src": "苗振"
  },
  {
   "id": "wGJhur6iEBs",
-  "s": 31,
-  "e": 42,
   "name": "器械坐姿水平外展划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤15-23段外 字幕：練肩水平外展的功能→先自然狀態下呼氣"
+  "note": "中 錯誤15-23段外 字幕：練肩水平外展的功能→先自然狀態下呼氣",
+  "src": "苗振"
  },
  {
   "id": "tzMHoFmjNXM",
-  "s": 40,
-  "e": 55,
   "name": "足底調理骨盆",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無正確 字幕：怎樣既可以動她的腿型→足是人之根"
+  "note": "低 無錯誤 無正確 字幕：怎樣既可以動她的腿型→足是人之根",
+  "src": "苗振"
  },
  {
   "id": "YyhBTH75naQ",
-  "s": 6,
-  "e": 30,
   "name": "單臂划船肩胛控制",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 正確13-30 字幕：大拇指握進去→好一點了"
+  "note": "中 無錯誤 正確13-30 字幕：大拇指握進去→好一點了",
+  "src": "苗振"
  },
  {
   "id": "7oTZQ7OGY3A",
-  "s": 24,
-  "e": 44,
   "name": "單臂划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤0-9隔開 字幕：別往前送→對這樣全部在背上了"
+  "note": "中 錯誤0-9隔開 字幕：別往前送→對這樣全部在背上了",
+  "src": "苗振"
  },
  {
   "id": "UvJJzg_-ulw",
-  "s": 1,
-  "e": 15,
   "name": "單臂划船",
   "equip": "",
   "part": "背-背闊",
-  "note": "中 正確1-10 錯誤10-15 字幕：做划船的時候呢→想著是把背拉的更開"
+  "note": "中 正確1-10 錯誤10-15 字幕：做划船的時候呢→想著是把背拉的更開",
+  "src": "苗振"
  },
  {
   "id": "LY0MVAFMkck",
-  "s": 3,
-  "e": 17,
   "name": "單臂划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤3-8 正確9-17 字幕：往下放的時候→肩不能這樣掉下去"
+  "note": "中 錯誤3-8 正確9-17 字幕：往下放的時候→肩不能這樣掉下去",
+  "src": "苗振"
  },
  {
   "id": "ZcStwx1Q9M0",
-  "s": 2,
-  "e": 18,
   "name": "單臂划船",
   "equip": "",
   "part": "背-上背",
-  "note": "低 錯誤2-6 正確7-18 字幕：這樣練不好→用腹肌兜住內臟"
+  "note": "低 錯誤2-6 正確7-18 字幕：這樣練不好→用腹肌兜住內臟",
+  "src": "苗振"
  },
  {
   "id": "tPwtyt7cnss",
-  "s": 34,
-  "e": 52,
   "name": "單臂划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 字幕：可以這樣撐→拉到中下背交界"
+  "note": "中 無錯誤 字幕：可以這樣撐→拉到中下背交界",
+  "src": "苗振"
  },
  {
   "id": "hR64km-rVCQ",
-  "s": 16,
-  "e": 36,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤16-23 正確24-36 字幕：不能弓著→肩胛內收外展同時"
+  "note": "中 錯誤16-23 正確24-36 字幕：不能弓著→肩胛內收外展同時",
+  "src": "苗振"
  },
  {
   "id": "giUZ5EXvkcw",
-  "s": 4,
-  "e": 22,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤30-38隔開 字幕：收腹提肛→往前送把這裏弓出去"
+  "note": "中 錯誤30-38隔開 字幕：收腹提肛→往前送把這裏弓出去",
+  "src": "苗振"
  },
  {
   "id": "3mvBdPWccpI",
-  "s": 16,
-  "e": 32,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 正確16-24 錯誤24-32 字幕：骨盆坐住→還是沒收緊"
+  "note": "中 正確16-24 錯誤24-32 字幕：骨盆坐住→還是沒收緊",
+  "src": "苗振"
  },
  {
   "id": "xfnn1bbJlgw",
-  "s": 2,
-  "e": 24,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤2-10 正確16-24 字幕：不能用前腳掌用力踩住→練中上背的"
+  "note": "中 錯誤2-10 正確16-24 字幕：不能用前腳掌用力踩住→練中上背的",
+  "src": "苗振"
  },
  {
   "id": "w99mUzXc7TU",
-  "s": 4,
-  "e": 19,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中低 錯誤4-9 正確9-19 字幕：你的內側是空的→因為他是用腳尖踩住的"
+  "note": "中低 錯誤4-9 正確9-19 字幕：你的內側是空的→因為他是用腳尖踩住的",
+  "src": "苗振"
  },
  {
   "id": "2UX7HE7aB1A",
-  "s": 13,
-  "e": 35,
   "name": "坐姿划船",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 正確17-35 字幕：以肩胛內收為主→所以這樣的話"
+  "note": "中 無錯誤 正確17-35 字幕：以肩胛內收為主→所以這樣的話",
+  "src": "苗振"
  },
  {
   "id": "NAYUNgPGecY",
-  "s": 0,
-  "e": 28,
   "name": "肩胛評估",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 錯誤0-28 無完整循環 字幕：這是它的肩胛骨的下角→他的下角位置不對"
+  "note": "中 錯誤0-28 無完整循環 字幕：這是它的肩胛骨的下角→他的下角位置不對",
+  "src": "苗振"
  },
  {
   "id": "ckl7RjtDG7M",
-  "s": 5,
-  "e": 22,
   "name": "肩胛檢查",
   "equip": "",
   "part": "背-上背",
-  "note": "中 錯誤5-22 無完整循環 字幕：他是下角在上角的哪邊→那如果你在健身房"
+  "note": "中 錯誤5-22 無完整循環 字幕：他是下角在上角的哪邊→那如果你在健身房",
+  "src": "苗振"
  },
  {
   "id": "MkcRUuUyQHk",
-  "s": 2,
-  "e": 16,
   "name": "胸廓穩定",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 錯誤2-8 正確8-16 字幕：那不穩定的時候→側支撐也不是練胸廓的穩定"
- },
- {
-  "id": "rR2Db-0dNoA",
-  "s": 270,
-  "e": 315,
-  "name": "槓鈴划船",
-  "equip": "",
-  "part": "背-上背",
-  "note": "低 無錯誤 字幕：你試不要→然後你就拉起來之後呢"
- },
- {
-  "id": "tTtGdFFIgHo",
-  "s": 115,
-  "e": 155,
-  "name": "坐姿划船",
-  "equip": "",
-  "part": "背-上背",
-  "note": "低 無錯誤 字幕：你的呼吸是不可以吸到肚子裏的→同段呼吸講解"
- },
- {
-  "id": "9VNvPkF-898",
-  "s": 535,
-  "e": 600,
-  "name": "俯身啞鈴划船",
-  "equip": "",
-  "part": "背-上背",
-  "note": "中 錯誤535-560 正確560-600 字幕：啞鈴也不能這樣→最後一組"
- },
- {
-  "id": "spdHwOxeSt8",
-  "s": 150,
-  "e": 200,
-  "name": "坐姿划船",
-  "equip": "",
-  "part": "背-上背",
-  "note": "低 錯誤0-30隔開 字幕：你往前送→無清晰字幕"
- },
- {
-  "id": "XNMp7_MKSzo",
-  "s": 240,
-  "e": 290,
-  "name": "坐姿划船",
-  "equip": "",
-  "part": "背-上背",
-  "note": "中 無錯誤 字幕：全程扣著下巴做→這樣就拉開了"
- },
- {
-  "id": "4XuA53jeTJY",
-  "s": 105,
-  "e": 160,
-  "name": "俯臥呼吸復位",
-  "equip": "",
-  "part": "背-上背",
-  "note": "低 無錯誤 無清晰字幕"
- },
- {
-  "id": "-CZuLno_MDE",
-  "s": 255,
-  "e": 310,
-  "name": "俯身肩胛控制",
-  "equip": "",
-  "part": "背-上背",
-  "note": "低 錯誤255-285 正確285-310 字幕：她凸出來太直了→這是不太會練的"
- },
- {
-  "id": "a__-sU-mcPA",
-  "s": 90,
-  "e": 130,
-  "name": "肩胛穩定講解",
-  "equip": "",
-  "part": "其他",
-  "note": "低 無錯誤 無清晰字幕"
- },
- {
-  "id": "5iJXR3N-Se8",
-  "s": 110,
-  "e": 150,
-  "name": "上胸廓呼吸擴張",
-  "equip": "",
-  "part": "其他",
-  "note": "低 錯誤約195隔開 字幕：上胸廓擴張→胸椎伸展"
+  "note": "中 錯誤2-8 正確8-16 字幕：那不穩定的時候→側支撐也不是練胸廓的穩定",
+  "src": "苗振"
  },
  {
   "id": "yt94-7MvTQc",
-  "s": 60,
-  "e": 72,
   "name": "坐姿繩索彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "中 無錯誤 字幕：吸氣的時候收→呼氣的時候放"
+  "note": "中 無錯誤 字幕：吸氣的時候收→呼氣的時候放",
+  "src": "苗振"
  },
  {
   "id": "QzeazzDVGsw",
-  "s": 121,
-  "e": 138,
   "name": "托臂彎舉",
   "equip": "",
   "part": "臂-二頭短頭",
-  "note": "中 無錯誤 字幕：肘屈曲…手在前方→肌肉收縮…完全伸直"
+  "note": "中 無錯誤 字幕：肘屈曲…手在前方→肌肉收縮…完全伸直",
+  "src": "苗振"
  },
  {
   "id": "DLES-GTYLn0",
-  "s": 94,
-  "e": 116,
   "name": "捏二頭外拉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 錯誤94-100 正確100-116 字幕：你祇是表現→在這裏不舒服"
+  "note": "低 錯誤94-100 正確100-116 字幕：你祇是表現→在這裏不舒服",
+  "src": "苗振"
  },
  {
   "id": "SuC8ED_BWnM",
-  "s": 23,
-  "e": 40,
   "name": "槓鈴彎舉旋後",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：你拿着杠鈴→那說明你"
+  "note": "低 無錯誤 字幕：你拿着杠鈴→那說明你",
+  "src": "苗振"
  },
  {
   "id": "nVEwX16I8zw",
-  "s": 0,
-  "e": 11,
   "name": "高位繩索彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "中 無錯誤 字幕：練二頭肌很好的孤立的動作→二頭肌的訓練"
+  "note": "中 無錯誤 字幕：練二頭肌很好的孤立的動作→二頭肌的訓練",
+  "src": "苗振"
  },
  {
   "id": "fuIVjQ1msYM",
-  "s": 86,
-  "e": 114,
   "name": "八字握啞鈴彎舉",
   "equip": "",
   "part": "臂-肱肌",
-  "note": "中 錯誤38-48隔開 字幕：我說的意思是這樣的→而且這個酸"
+  "note": "中 錯誤38-48隔開 字幕：我說的意思是這樣的→而且這個酸",
+  "src": "苗振"
  },
  {
   "id": "qKZEOL4I88M",
-  "s": 52,
-  "e": 83,
   "name": "水平大剪刀",
   "equip": "",
   "part": "背-上背",
-  "note": "中 無錯誤 字幕：說一個要點→無字幕示範"
+  "note": "中 無錯誤 字幕：說一個要點→無字幕示範",
+  "src": "苗振"
  },
  {
   "id": "LilIinwrg58",
-  "s": 95,
-  "e": 128,
   "name": "蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：胸骨的兩側→無字幕示範"
+  "note": "中 無錯誤 字幕：胸骨的兩側→無字幕示範",
+  "src": "苗振"
  },
  {
   "id": "88O6cZIOLEw",
-  "s": 5,
-  "e": 15,
   "name": "脛骨前肌器二頭彎舉",
   "equip": "",
   "part": "臂-二頭長頭",
-  "note": "中 無錯誤 字幕：搞一個脛骨前肌訓練器→練二頭也嘎嘎酸"
+  "note": "中 無錯誤 字幕：搞一個脛骨前肌訓練器→練二頭也嘎嘎酸",
+  "src": "苗振"
  },
  {
   "id": "Qd1XiJ7igbw",
-  "s": 0,
-  "e": 10,
   "name": "憋氣屈臂展示",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：吸滿憋氣發力→手臂爆青筋"
+  "note": "低 無錯誤 字幕：吸滿憋氣發力→手臂爆青筋",
+  "src": "苗振"
  },
  {
   "id": "x8mlsG4zE38",
-  "s": 54,
-  "e": 64,
   "name": "借力彎舉腳踩實",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：如果你做對的時候→把腳踩實"
+  "note": "低 無錯誤 字幕：如果你做對的時候→把腳踩實",
+  "src": "苗振"
  },
  {
   "id": "iZxdW2r5Ix8",
-  "s": 65,
-  "e": 79,
   "name": "重心轉移二頭彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：我就不容易做脊柱後伸了→這是重心的轉移"
+  "note": "低 無錯誤 字幕：我就不容易做脊柱後伸了→這是重心的轉移",
+  "src": "苗振"
  },
  {
   "id": "pvS0WJ8F41U",
-  "s": 13,
-  "e": 28,
   "name": "小重量掛肉二頭彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 正確18-28 字幕：因為我們的肌肉→我們掛的肉就越多"
+  "note": "低 無錯誤 正確18-28 字幕：因為我們的肌肉→我們掛的肉就越多",
+  "src": "苗振"
  },
  {
   "id": "U3j2wb48RaA",
-  "s": 13,
-  "e": 23,
   "name": "徒手屈臂展示",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：因為這個時候→二頭肌就會一直長不起來"
+  "note": "低 無錯誤 字幕：因為這個時候→二頭肌就會一直長不起來",
+  "src": "苗振"
  },
  {
   "id": "W7j2fPNjlos",
-  "s": 11,
-  "e": 31,
   "name": "含胸錘式彎舉",
   "equip": "",
   "part": "臂-肱肌",
-  "note": "中 錯誤11-16 正確21-31 字幕：他不是這樣打開的→哎骨盆後傾"
+  "note": "中 錯誤11-16 正確21-31 字幕：他不是這樣打開的→哎骨盆後傾",
+  "src": "苗振"
  },
  {
   "id": "rGHJ-2zNr8k",
-  "s": 21,
-  "e": 46,
   "name": "托臂彎舉",
   "equip": "",
   "part": "臂-二頭短頭",
-  "note": "低 錯誤21-28 正確28-46 字幕：別晃→無字幕（正確段畫面）"
+  "note": "低 錯誤21-28 正確28-46 字幕：別晃→無字幕（正確段畫面）",
+  "src": "苗振"
  },
  {
   "id": "SOBpUTnOEGk",
-  "s": 45,
-  "e": 67,
   "name": "牧師凳半程彎舉",
   "equip": "",
   "part": "臂-二頭短頭",
-  "note": "中 無錯誤 正確55-67 字幕：所以做二頭彎舉的時候→再握緊"
+  "note": "中 無錯誤 正確55-67 字幕：所以做二頭彎舉的時候→再握緊",
+  "src": "苗振"
  },
  {
   "id": "5h8EF3lvUcQ",
-  "s": 50,
-  "e": 64,
   "name": "牧師凳托臂彎舉",
   "equip": "",
   "part": "臂-二頭短頭",
-  "note": "低 無錯誤 正確55-64 字幕：你只要在這卡住之後→因為你的腳不行"
+  "note": "低 無錯誤 正確55-64 字幕：你只要在這卡住之後→因為你的腳不行",
+  "src": "苗振"
  },
  {
   "id": "XF_whq8hJCg",
-  "s": 14,
-  "e": 37,
   "name": "手腕中立彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "中 錯誤14-18 正確25-37 字幕：你練成這樣→始終是這樣"
+  "note": "中 錯誤14-18 正確25-37 字幕：你練成這樣→始終是這樣",
+  "src": "苗振"
  },
  {
   "id": "GG1Qk39DLhE",
-  "s": 46,
-  "e": 62,
   "name": "頂峰收縮測試",
   "equip": "",
   "part": "臂-二頭",
-  "note": "中 錯誤64-70段外 正確46-56 字幕：不能往裏→這樣抬起來"
+  "note": "中 錯誤64-70段外 正確46-56 字幕：不能往裏→這樣抬起來",
+  "src": "苗振"
  },
  {
   "id": "9qNQiSF5h3s",
-  "s": 18,
-  "e": 35,
   "name": "站姿彎舉踩實",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 正確22-33 字幕：重心壓在哪→你要想讓你的"
+  "note": "低 無錯誤 正確22-33 字幕：重心壓在哪→你要想讓你的",
+  "src": "苗振"
  },
  {
   "id": "il6OqlWOy1g",
-  "s": 28,
-  "e": 50,
   "name": "肱肌展示",
   "equip": "",
   "part": "臂-肱肌",
-  "note": "低 無錯誤 正確36-50 字幕：它把你肱二頭肌→肱肌練得越大"
+  "note": "低 無錯誤 正確36-50 字幕：它把你肱二頭肌→肱肌練得越大",
+  "src": "苗振"
  },
  {
   "id": "jBD3m6Lgs4c",
-  "s": 25,
-  "e": 45,
   "name": "坐姿腿彎舉",
   "equip": "",
   "part": "其他",
-  "note": "中 無錯誤 正確36-45 字幕：就是光插到底→好準備開始"
+  "note": "中 無錯誤 正確36-45 字幕：就是光插到底→好準備開始",
+  "src": "苗振"
  },
  {
   "id": "bbH233C3K3E",
-  "s": 26,
-  "e": 46,
   "name": "牧師凳持鈴講解",
   "equip": "",
   "part": "臂-三頭",
-  "note": "低 無錯誤 正確29-46 字幕：我一次三頭沒練過→二頭帶不到"
+  "note": "低 無錯誤 正確29-46 字幕：我一次三頭沒練過→二頭帶不到",
+  "src": "苗振"
  },
  {
   "id": "ltAE1VjY6QM",
-  "s": 25,
-  "e": 55,
   "name": "手扶錘式彎舉",
   "equip": "",
   "part": "臂-肱肌",
-  "note": "中 錯誤25-32 正確33-55 字幕：用我豎脊肌驅動的話→你這樣發力的時候"
+  "note": "中 錯誤25-32 正確33-55 字幕：用我豎脊肌驅動的話→你這樣發力的時候",
+  "src": "苗振"
  },
  {
   "id": "3OPxgk5f6A8",
-  "s": 4,
-  "e": 17,
   "name": "二頭組前啟動",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 無錯誤 字幕：我說的一組頂→前所未有的泵感"
+  "note": "低 無錯誤 字幕：我說的一組頂→前所未有的泵感",
+  "src": "苗振"
  },
  {
   "id": "8Wd4TxK2gXo",
-  "s": 45,
-  "e": 68,
   "name": "繩索彎舉",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 錯誤28-36段外 正確49-68 字幕：你就要多做這個"
+  "note": "低 錯誤28-36段外 正確49-68 字幕：你就要多做這個",
+  "src": "苗振"
  },
  {
   "id": "cEqUHOAPsLU",
-  "s": 25,
-  "e": 62,
   "name": "粗把手腕彎舉",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 正確35-62 字幕：最上面的那個孔上→你掌心向前"
+  "note": "中 無錯誤 正確35-62 字幕：最上面的那個孔上→你掌心向前",
+  "src": "苗振"
  },
  {
   "id": "Q-fObu5R3bw",
-  "s": 15,
-  "e": 60,
   "name": "槓片橈偏錘式彎舉",
   "equip": "",
   "part": "臂-肱肌",
-  "note": "中 無錯誤 正確19-48 字幕：這個橈偏我用了→就練的這個"
+  "note": "中 無錯誤 正確19-48 字幕：這個橈偏我用了→就練的這個",
+  "src": "苗振"
  },
  {
   "id": "_OQRj2LmmM0",
-  "s": 50,
-  "e": 75,
   "name": "槓鈴彎舉穩腕",
   "equip": "",
   "part": "臂-二頭",
-  "note": "低 正確53-64 錯誤65-75 字幕：比如說→因為如果有這樣的彎路"
+  "note": "低 正確53-64 錯誤65-75 字幕：比如說→因為如果有這樣的彎路",
+  "src": "苗振"
  },
  {
   "id": "pXrRfwcs-0o",
-  "s": 8,
-  "e": 25,
   "name": "手指神經啟動",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 字幕：前面兩節"
+  "note": "低 無錯誤 字幕：前面兩節",
+  "src": "苗振"
  },
  {
   "id": "BAtJ6vBsy5w",
-  "s": 30,
-  "e": 58,
   "name": "手指按壓啟動",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 字幕：就要很有力→不是單純的手指"
+  "note": "低 無錯誤 字幕：就要很有力→不是單純的手指",
+  "src": "苗振"
  },
  {
   "id": "pOORnnIKZNQ",
-  "s": 0,
-  "e": 6,
   "name": "課程宣傳",
   "equip": "",
   "part": "臂-二頭",
-  "note": "高 無錯誤 無示範僅宣傳 字幕：精準訓練之肱二頭→線上課程正式發售"
+  "note": "高 無錯誤 無示範僅宣傳 字幕：精準訓練之肱二頭→線上課程正式發售",
+  "src": "苗振"
  },
  {
   "id": "pi19p5sCujU",
-  "s": 98,
-  "e": 118,
   "name": "繩索過頭伸展",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "低 無錯誤 正確103-118 字幕：比如說有肩屈60度的→那這些的區別是什麼呢"
+  "note": "低 無錯誤 正確103-118 字幕：比如說有肩屈60度的→那這些的區別是什麼呢",
+  "src": "苗振"
  },
  {
   "id": "XMdQ-kEvMBM",
-  "s": 53,
-  "e": 68,
   "name": "啞鈴頸後臂屈伸",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "低 無錯誤 字幕：比如說坐姿的→就啞鈴的臂屈伸"
+  "note": "低 無錯誤 字幕：比如說坐姿的→就啞鈴的臂屈伸",
+  "src": "苗振"
  },
  {
   "id": "mz5Mvx8kBvU",
-  "s": 60,
-  "e": 95,
   "name": "繩索下壓",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "中 錯誤60-70 正確75-95 字幕：手沒有壓下去→肩、肘、腕"
+  "note": "中 錯誤60-70 正確75-95 字幕：手沒有壓下去→肩、肘、腕",
+  "src": "苗振"
  },
  {
   "id": "ixzAAW24uCw",
-  "s": 55,
-  "e": 80,
   "name": "啞鈴頸後伸展",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "中低 錯誤55-65 正確65-80 字幕：起太高大臂想動→起"
+  "note": "中低 錯誤55-65 正確65-80 字幕：起太高大臂想動→起",
+  "src": "苗振"
  },
  {
   "id": "oswUevHprLQ",
-  "s": 106,
-  "e": 131,
   "name": "壺鈴頸後伸展",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "中低 無錯誤 字幕：這是練肱三頭肌長頭的"
+  "note": "中低 無錯誤 字幕：這是練肱三頭肌長頭的",
+  "src": "苗振"
  },
  {
   "id": "o-jUJhzXQwo",
-  "s": 61,
-  "e": 86,
   "name": "器械推胸",
   "equip": "",
   "part": "臂-三頭",
-  "note": "中低 無錯誤 字幕：手距"
+  "note": "中低 無錯誤 字幕：手距",
+  "src": "苗振"
  },
  {
   "id": "PLg6daHi8CM",
-  "s": 15,
-  "e": 43,
   "name": "單臂繩索頸後伸展",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "中 無錯誤 字幕：穩定住→你的大臂就被牢牢的貼在了"
+  "note": "中 無錯誤 字幕：穩定住→你的大臂就被牢牢的貼在了",
+  "src": "苗振"
  },
  {
   "id": "1GQ2uGPkG8g",
-  "s": 20,
-  "e": 32,
   "name": "器械上斜臥推",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 無錯誤 字幕：上斜卧推和上斜飞鸟→也可以这样做"
+  "note": "低 無錯誤 字幕：上斜卧推和上斜飞鸟→也可以这样做",
+  "src": "苗振"
  },
  {
   "id": "QFJpJTu6YCk",
-  "s": 54,
-  "e": 65,
   "name": "站姿腳趾張開",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 字幕：膝盖伸直但不锁死→脚趾张开"
+  "note": "低 無錯誤 字幕：膝盖伸直但不锁死→脚趾张开",
+  "src": "苗振"
  },
  {
   "id": "-sF0_l1qiSc",
-  "s": 30,
-  "e": 45,
   "name": "徒手八字後挑",
   "equip": "",
   "part": "臂-三頭",
-  "note": "中 無錯誤 正確36-45 字幕：手指扣紧→完全扣紧"
+  "note": "中 無錯誤 正確36-45 字幕：手指扣紧→完全扣紧",
+  "src": "苗振"
  },
  {
   "id": "Ltnw1TR4UzE",
-  "s": 0,
-  "e": 11,
   "name": "繩索下壓",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "低 無錯誤 字幕：女生练内侧头和长头"
+  "note": "低 無錯誤 字幕：女生练内侧头和长头",
+  "src": "苗振"
  },
  {
   "id": "mIJ4zVO19YU",
-  "s": 28,
-  "e": 50,
   "name": "繩索交替下壓",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "中 無錯誤 正確40-50 字幕：你要把胸椎顶出去→下壓示範（字幕被宣傳遮）"
+  "note": "中 無錯誤 正確40-50 字幕：你要把胸椎顶出去→下壓示範（字幕被宣傳遮）",
+  "src": "苗振"
  },
  {
   "id": "IWR_97Aa5gM",
-  "s": 32,
-  "e": 50,
   "name": "站姿手臂內旋",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "低 無錯誤 字幕：所以这个时候呢→內旋示範（字幕被宣傳遮）"
+  "note": "低 無錯誤 字幕：所以这个时候呢→內旋示範（字幕被宣傳遮）",
+  "src": "苗振"
  },
  {
   "id": "tSMFlO0dXOQ",
-  "s": 8,
-  "e": 20,
   "name": "手指用力控制",
   "equip": "",
   "part": "臂-三頭",
-  "note": "低 無錯誤 字幕：才能把它收紧→三头肌的长头"
+  "note": "低 無錯誤 字幕：才能把它收紧→三头肌的长头",
+  "src": "苗振"
  },
  {
   "id": "HuCX9AaOjO8",
-  "s": 8,
-  "e": 22,
   "name": "繩索內旋下壓",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "中 無錯誤 字幕：你的外侧头受力就大了→这种情况下达到最大"
+  "note": "中 無錯誤 字幕：你的外侧头受力就大了→这种情况下达到最大",
+  "src": "苗振"
  },
  {
   "id": "nzGwJr2bWYU",
-  "s": 19,
-  "e": 28,
   "name": "龍門架過頭伸展",
   "equip": "",
   "part": "臂-三頭長頭",
-  "note": "中 無錯誤 字幕：屈髖屈膝→拉伸長頭"
+  "note": "中 無錯誤 字幕：屈髖屈膝→拉伸長頭",
+  "src": "苗振"
  },
  {
   "id": "QkF9yM4HtQo",
-  "s": 13,
-  "e": 29,
   "name": "三頭手勢自測",
   "equip": "",
   "part": "臂-三頭",
-  "note": "中低 無錯誤 字幕：你讓他站起來→不要夾不要壓不要推"
+  "note": "中低 無錯誤 字幕：你讓他站起來→不要夾不要壓不要推",
+  "src": "苗振"
  },
  {
   "id": "3xvqEBwicME",
-  "s": 1,
-  "e": 13,
   "name": "繩索下拉尺偏",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "中 無錯誤 字幕：給大家演示→下拉的時候"
+  "note": "中 無錯誤 字幕：給大家演示→下拉的時候",
+  "src": "苗振"
  },
  {
   "id": "8tiXh5HPBeY",
-  "s": 0,
-  "e": 6,
   "name": "課程宣傳",
   "equip": "",
   "part": "臂-三頭",
-  "note": "高 無錯誤 無示範純宣傳 字幕：精準訓練之肱三頭→助您打造完美身材"
- },
- {
-  "id": "ETE4sU3tvG0",
-  "s": 348,
-  "e": 378,
-  "name": "繩索下壓",
-  "equip": "",
-  "part": "臂-三頭外側頭",
-  "note": "中低 錯誤355-362口述 正確363-378 字幕：你我可以這樣拉→你在伸肘的過程中"
- },
- {
-  "id": "zQObsvO3x-k",
-  "s": 400,
-  "e": 428,
-  "name": "繩索過頭伸展",
-  "equip": "",
-  "part": "臂-三頭長頭",
-  "note": "中低 錯誤400-410 正確411-428 字幕：那就不用這樣→你幹嘛讓長頭更多的參與呢"
- },
- {
-  "id": "OSmP0v9yUGc",
-  "s": 140,
-  "e": 162,
-  "name": "啞鈴頸後伸展",
-  "equip": "",
-  "part": "臂-三頭長頭",
-  "note": "中 正確140-155 錯誤156-162 字幕：我教你做什麼呢→不要這樣了"
- },
- {
-  "id": "aRY74kZBHkY",
-  "s": 50,
-  "e": 75,
-  "name": "繩索頸後伸展",
-  "equip": "",
-  "part": "臂-三頭長頭",
-  "note": "中 無錯誤 字幕：然後呢→手腕都不能動"
- },
- {
-  "id": "lgHTWU2Iseo",
-  "s": 35,
-  "e": 65,
-  "name": "俯身三頭後伸",
-  "equip": "",
-  "part": "臂-三頭",
-  "note": "中 錯誤38-45 正確50-65 字幕：先做這個動作→然後吸滿氣"
- },
- {
-  "id": "JJkEHZkOQWw",
-  "s": 208,
-  "e": 238,
-  "name": "器械雙槓下壓",
-  "equip": "",
-  "part": "臂-三頭外側頭",
-  "note": "低 錯誤105-120隔開 無字幕依畫面"
+  "note": "高 無錯誤 無示範純宣傳 字幕：精準訓練之肱三頭→助您打造完美身材",
+  "src": "苗振"
  },
  {
   "id": "nKszLVX29Ww",
-  "s": 20,
-  "e": 40,
   "name": "鸚鵡螺肘下拉",
   "equip": "",
   "part": "背-下背",
-  "note": "低 無錯誤 無字幕依畫面"
+  "note": "低 無錯誤 無字幕依畫面",
+  "src": "苗振"
  },
  {
   "id": "uRhZx0eDJsI",
-  "s": 5,
-  "e": 30,
   "name": "大拇指握拳發力",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 字幕：拇短屈肌和拇長屈肌→它是你看它"
+  "note": "中 無錯誤 字幕：拇短屈肌和拇長屈肌→它是你看它",
+  "src": "苗振"
  },
  {
   "id": "YlVrlKrm0kE",
-  "s": 15,
-  "e": 40,
   "name": "直肘腕伸展",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 錯誤15-25 正確28-40 字幕：OK式這樣去做→手臂彎了肱橈肌沒感覺"
+  "note": "中 錯誤15-25 正確28-40 字幕：OK式這樣去做→手臂彎了肱橈肌沒感覺",
+  "src": "苗振"
  },
  {
   "id": "uzNIjT8siZc",
-  "s": 3,
-  "e": 33,
   "name": "腕橈尺偏器械",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 字幕：這個是練橈偏尺偏的→反過來之後就變成這樣"
+  "note": "中 無錯誤 字幕：這個是練橈偏尺偏的→反過來之後就變成這樣",
+  "src": "苗振"
  },
  {
   "id": "GgHVC0sUub0",
-  "s": 65,
-  "e": 80,
   "name": "握力手部發力講解",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 無完整示範 字幕：只要你的手是好的"
+  "note": "低 無錯誤 無完整示範 字幕：只要你的手是好的",
+  "src": "苗振"
  },
  {
   "id": "fTwx5GPQPok",
-  "s": 35,
-  "e": 58,
   "name": "握拳抓握發力",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 錯誤15-25隔開 字幕：我怎麼樣抓→頭拔住了"
+  "note": "中 錯誤15-25隔開 字幕：我怎麼樣抓→頭拔住了",
+  "src": "苗振"
  },
  {
   "id": "q2-D8e6ElkY",
-  "s": 28,
-  "e": 40,
   "name": "槓鈴抓握手指發力",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 字幕：給你看看每一根手指→你的這個大…"
+  "note": "中 無錯誤 字幕：給你看看每一根手指→你的這個大…",
+  "src": "苗振"
  },
  {
   "id": "xtjt6kqq0zk",
-  "s": 0,
-  "e": 17,
   "name": "腕屈優先再腕伸",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 正確3-17 字幕：至於你先練腕伸→再去練腕伸"
+  "note": "中 無錯誤 正確3-17 字幕：至於你先練腕伸→再去練腕伸",
+  "src": "苗振"
  },
  {
   "id": "Djk_asJWqIw",
-  "s": 23,
-  "e": 35,
   "name": "三指手槍勾槓腕屈",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 無錯誤 字幕：就用這三個勾住它→下的時候後面別翹起來"
+  "note": "中 無錯誤 字幕：就用這三個勾住它→下的時候後面別翹起來",
+  "src": "苗振"
  },
  {
   "id": "kW5d7NIzPjc",
-  "s": 0,
-  "e": 14,
   "name": "繩索腕伸肌展示",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 字幕：這個練完之後看→在這裏"
+  "note": "低 無錯誤 字幕：這個練完之後看→在這裏",
+  "src": "苗振"
  },
  {
   "id": "fJPNImwDKnE",
-  "s": 33,
-  "e": 63,
   "name": "卷腕器卷上放下",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 正確38-63 字幕：就好了→做完這個是巨酸的"
+  "note": "低 無錯誤 正確38-63 字幕：就好了→做完這個是巨酸的",
+  "src": "苗振"
  },
  {
   "id": "DPZbhdlOID0",
-  "s": 35,
-  "e": 49,
   "name": "三指勾握",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 錯誤13-25隔開 字幕：或者屈腕的時候→就每邊各三個手指"
+  "note": "中 錯誤13-25隔開 字幕：或者屈腕的時候→就每邊各三個手指",
+  "src": "苗振"
  },
  {
   "id": "Zjk8R0_UvMw",
-  "s": 35,
-  "e": 45,
   "name": "扳手腕肩內旋示意",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 字幕：他扳手腕冠軍→加上他肩內旋的這個力"
+  "note": "低 無錯誤 字幕：他扳手腕冠軍→加上他肩內旋的這個力",
+  "src": "苗振"
  },
  {
   "id": "oIW4YfM9OKg",
-  "s": 18,
-  "e": 33,
   "name": "推拉握法穩定示意",
   "equip": "",
   "part": "臂-前臂",
-  "note": "低 無錯誤 字幕：然後來維持這個穩定→那更多的是考驗的"
+  "note": "低 無錯誤 字幕：然後來維持這個穩定→那更多的是考驗的",
+  "src": "苗振"
  },
  {
   "id": "xcoYITsYYws",
-  "s": 5,
-  "e": 15,
   "name": "後三指握法",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 正確5-13 錯誤14-15 字幕：這個取決於你的手→握不握不好"
+  "note": "中 正確5-13 錯誤14-15 字幕：這個取決於你的手→握不握不好",
+  "src": "苗振"
  },
  {
   "id": "CKnxPD4_-a8",
-  "s": 3,
-  "e": 15,
   "name": "前平舉握力測試",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 正確7-14 錯誤17-18隔開 字幕：我教你一個簡單的方法→或者完全頂到頭了"
+  "note": "中 正確7-14 錯誤17-18隔開 字幕：我教你一個簡單的方法→或者完全頂到頭了",
+  "src": "苗振"
  },
  {
   "id": "a62WuGrRVGI",
-  "s": 3,
-  "e": 23,
   "name": "握把手指握法",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 正確3-11 錯誤12-23 字幕：食指→三角肌受力不好"
+  "note": "中 正確3-11 錯誤12-23 字幕：食指→三角肌受力不好",
+  "src": "苗振"
  },
  {
   "id": "2apvOB4xv5I",
-  "s": 28,
-  "e": 58,
   "name": "手腕穩定握法",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 錯誤33-47 正確52-58 字幕：每一個動作→用手腕去控制它"
+  "note": "中 錯誤33-47 正確52-58 字幕：每一個動作→用手腕去控制它",
+  "src": "苗振"
  },
  {
   "id": "CBDBgCZ6y58",
-  "s": 121,
-  "e": 153,
   "name": "坐姿器械推肩",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 錯誤51-86隔開 正確126-153 字幕：不是在柱子的前方→然後再吸到這裏來"
+  "note": "中 錯誤51-86隔開 正確126-153 字幕：不是在柱子的前方→然後再吸到這裏來",
+  "src": "苗振"
  },
  {
   "id": "L5YjmRKkEtA",
-  "s": 3,
-  "e": 21,
   "name": "繩索肩伸拉伸",
   "equip": "",
   "part": "肩-前束",
-  "note": "中 正確3-15 錯誤16-21 字幕：推薦大家試一下這個動作→啟動時候身體過分往後仰"
+  "note": "中 正確3-15 錯誤16-21 字幕：推薦大家試一下這個動作→啟動時候身體過分往後仰",
+  "src": "苗振"
  },
  {
   "id": "YMUTlPZgxqw",
-  "s": 7,
-  "e": 27,
   "name": "V型把手繩索側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "高 錯誤7-12 正確15-27 字幕：無論翻腕還是勾腕→另一隻手抓住立柱更穩定"
+  "note": "高 錯誤7-12 正確15-27 字幕：無論翻腕還是勾腕→另一隻手抓住立柱更穩定",
+  "src": "苗振"
  },
  {
   "id": "ZkelEZGIeM0",
-  "s": 18,
-  "e": 54,
   "name": "坐姿推肩評估",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 正確18-35 錯誤40-54 字幕：坐着推有感覺→跪着推也沒感覺"
+  "note": "中 正確18-35 錯誤40-54 字幕：坐着推有感覺→跪着推也沒感覺",
+  "src": "苗振"
  },
  {
   "id": "tnAZAK2v8Kk",
-  "s": 0,
-  "e": 10,
   "name": "肩部次數選擇",
   "equip": "",
   "part": "肩-整體",
-  "note": "中 無錯誤 無完整示範 字幕：一般不建議做→我的極限的重量"
+  "note": "中 無錯誤 無完整示範 字幕：一般不建議做→我的極限的重量",
+  "src": "苗振"
  },
  {
   "id": "wamMorTx9gY",
-  "s": 55,
-  "e": 67,
   "name": "短力臂側平舉",
   "equip": "",
   "part": "肩-中束",
-  "note": "中 正確55-59 錯誤60-67 字幕：一般的情況下→和這種打開的"
+  "note": "中 正確55-59 錯誤60-67 字幕：一般的情況下→和這種打開的",
+  "src": "苗振"
  },
  {
   "id": "5UzzUuzM0z8",
-  "s": 0,
-  "e": 18,
   "name": "器械反向飛鳥",
   "equip": "",
   "part": "肩-後束",
-  "note": "高 錯誤0-3 正確12-18 字幕：你不能肘尖向下→這樣才在一個平面上"
+  "note": "高 錯誤0-3 正確12-18 字幕：你不能肘尖向下→這樣才在一個平面上",
+  "src": "苗振"
  },
  {
   "id": "7SX4bXEZkM4",
-  "s": 0,
-  "e": 16,
   "name": "器械反向飛鳥",
   "equip": "",
   "part": "肩-後束",
-  "note": "高 錯誤0-5 正確11-16 字幕：你那樣就練直了→這樣你更多的練到的後束"
+  "note": "高 錯誤0-5 正確11-16 字幕：你那樣就練直了→這樣你更多的練到的後束",
+  "src": "苗振"
  },
  {
   "id": "MfjxVwAXpQg",
-  "s": 0,
-  "e": 20,
   "name": "繩索後束下拉",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 錯誤0-9 正確10-20 字幕：沒有離心控制就放下→你憋滿氣"
+  "note": "中 錯誤0-9 正確10-20 字幕：沒有離心控制就放下→你憋滿氣",
+  "src": "苗振"
  },
  {
   "id": "KDshRZXDy-A",
-  "s": 14,
-  "e": 27,
   "name": "後仰繩索下拉",
   "equip": "",
   "part": "肩-後束",
-  "note": "中 無錯誤 正確20-27 字幕：那三角肌後束的可以上大重量的→一個是肩伸"
+  "note": "中 無錯誤 正確20-27 字幕：那三角肌後束的可以上大重量的→一個是肩伸",
+  "src": "苗振"
  },
  {
   "id": "qqRcej-HLms",
-  "s": 7,
-  "e": 14,
   "name": "坐姿器械推肩",
   "equip": "",
   "part": "肩-整體",
-  "note": "低 無錯誤 無字幕"
- },
- {
-  "id": "2S7yToHWSlw",
-  "s": 227,
-  "e": 247,
-  "name": "啞鈴側平舉",
-  "equip": "",
-  "part": "肩-中束",
-  "note": "中 無錯誤 正確232-242 字幕：那比如說→因為你的下巴抬著"
- },
- {
-  "id": "Z16-RRAlaOw",
-  "s": 405,
-  "e": 437,
-  "name": "頭頸定位",
-  "equip": "",
-  "part": "肩-整體",
-  "note": "低 錯誤360-365隔開 無完整訓練循環 字幕：腰椎伸展幅度→椎間盤最害怕的力就是剪切力"
- },
- {
-  "id": "TUuHJFj3Yrs",
-  "s": 40,
-  "e": 65,
-  "name": "器械推肩",
-  "equip": "",
-  "part": "肩-整體",
-  "note": "中 無錯誤 字幕：前臂一定要貼住→無字幕推起畫面"
+  "note": "低 無錯誤 無字幕",
+  "src": "苗振"
  },
  {
   "id": "nmiMlPxptOQ",
-  "s": 88,
-  "e": 111,
   "name": "臥推呼吸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤43-50隔開 未見完整臥推循環 字幕：氣壓支撐→不會擠壓你的腰椎"
+  "note": "低 錯誤43-50隔開 未見完整臥推循環 字幕：氣壓支撐→不會擠壓你的腰椎",
+  "src": "苗振"
  },
  {
   "id": "ZMYtlnHSOr0",
-  "s": 100,
-  "e": 140,
   "name": "坐姿夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤100-115 正確115-140 字幕：但是你看他坐的→伸展得更開"
+  "note": "中 錯誤100-115 正確115-140 字幕：但是你看他坐的→伸展得更開",
+  "src": "苗振"
  },
  {
   "id": "6U30weY1PiM",
-  "s": 60,
-  "e": 80,
   "name": "史密斯臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 無燒錄字幕"
+  "note": "低 無錯誤 無燒錄字幕",
+  "src": "苗振"
  },
  {
   "id": "4WH5qyaJgAI",
-  "s": 125,
-  "e": 150,
   "name": "繩索三頭下壓",
   "equip": "",
   "part": "臂-三頭外側頭",
-  "note": "中低 無錯誤 字幕：重量要插得比較輕→下壓循環畫面"
+  "note": "中低 無錯誤 字幕：重量要插得比較輕→下壓循環畫面",
+  "src": "苗振"
  },
  {
   "id": "pzG5tjJlTW4",
-  "s": 0,
-  "e": 22,
   "name": "啞鈴彎舉",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中低 無錯誤 字幕：二頭肌它就是→沒辦法維持住"
+  "note": "中低 無錯誤 字幕：二頭肌它就是→沒辦法維持住",
+  "src": "苗振"
  },
  {
   "id": "qJD8KmejlOQ",
-  "s": 55,
-  "e": 80,
   "name": "屈肘夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 字幕：手腕痛也能練大胸→無字幕夾合畫面"
+  "note": "中低 無錯誤 字幕：手腕痛也能練大胸→無字幕夾合畫面",
+  "src": "苗振"
  },
  {
   "id": "JfvCloEy80U",
-  "s": 33,
-  "e": 43,
   "name": "脖子左右側訓練",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 字幕：有些人需要練→我來練一下我的脖子"
+  "note": "低 無錯誤 字幕：有些人需要練→我來練一下我的脖子",
+  "src": "苗振"
  },
  {
   "id": "p5XK5_Sqr1A",
-  "s": 53,
-  "e": 65,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤13-27隔開 字幕：所以這樣加大重量呢→它是在乳頭的上方"
+  "note": "中 錯誤13-27隔開 字幕：所以這樣加大重量呢→它是在乳頭的上方",
+  "src": "苗振"
  },
  {
   "id": "uXg7aqCfG7s",
-  "s": 38,
-  "e": 55,
   "name": "跪姿繩索下壓夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "低 無錯誤 正確38-47 字幕：示範段無字幕→這是最重要的兩個東西"
+  "note": "低 無錯誤 正確38-47 字幕：示範段無字幕→這是最重要的兩個東西",
+  "src": "苗振"
  },
  {
   "id": "wfSNRGOLWGo",
-  "s": 115,
-  "e": 130,
   "name": "站姿繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：115無字幕→就是你阻力的方向"
+  "note": "中 無錯誤 字幕：115無字幕→就是你阻力的方向",
+  "src": "苗振"
  },
  {
   "id": "We03CTcdFTM",
-  "s": 108,
-  "e": 118,
   "name": "高位繩索下壓夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 字幕：手腕穩定很重要→118無字幕"
+  "note": "中 無錯誤 字幕：手腕穩定很重要→118無字幕",
+  "src": "苗振"
  },
  {
   "id": "vhvsdDBYsss",
-  "s": 80,
-  "e": 90,
   "name": "單臂繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你就去啟動你胸大肌的中束→這就是為什麼"
+  "note": "中 無錯誤 字幕：你就去啟動你胸大肌的中束→這就是為什麼",
+  "src": "苗振"
  },
  {
   "id": "Lt4Z6NleZaI",
-  "s": 79,
-  "e": 89,
   "name": "繩索下壓夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤28-38隔開 字幕：胸大肌的下沿跟外沿→右側胸大肌訓練的過程中"
+  "note": "中 錯誤28-38隔開 字幕：胸大肌的下沿跟外沿→右側胸大肌訓練的過程中",
+  "src": "苗振"
  },
  {
   "id": "AB5vEFT4Fzo",
-  "s": 39,
-  "e": 53,
   "name": "高位繩索下壓夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤14-24隔開 字幕：對這樣給你們看一下背→53無字幕"
+  "note": "中 錯誤14-24隔開 字幕：對這樣給你們看一下背→53無字幕",
+  "src": "苗振"
  },
  {
   "id": "ys1dpNTNBYA",
-  "s": 84,
-  "e": 100,
   "name": "握拳張指熱身",
   "equip": "",
   "part": "肩-整體",
-  "note": "中低 無錯誤 字幕：手指張開→三角肌前束中束"
+  "note": "中低 無錯誤 字幕：手指張開→三角肌前束中束",
+  "src": "苗振"
  },
  {
   "id": "8O3im-jVGYg",
-  "s": 128,
-  "e": 157,
   "name": "胸背都練",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整示範僅講述 字幕：做划船高位下拉→胸和背都練"
+  "note": "低 無錯誤 無完整示範僅講述 字幕：做划船高位下拉→胸和背都練",
+  "src": "苗振"
  },
  {
   "id": "UcA2cJPLymc",
-  "s": 78,
-  "e": 123,
   "name": "臥推手指握槓",
   "equip": "",
   "part": "臂-前臂",
-  "note": "中 錯誤78-90壓掌心 正確95-123 字幕：槓鈴不要壓在掌心→找手指的感覺"
+  "note": "中 錯誤78-90壓掌心 正確95-123 字幕：槓鈴不要壓在掌心→找手指的感覺",
+  "src": "苗振"
  },
  {
   "id": "3_37gpaFToQ",
-  "s": 12,
-  "e": 62,
   "name": "槓鈴臥推全握",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中高 錯誤12-25半握 正確32-62 字幕：手指扣緊→大拇指鎖緊"
+  "note": "中高 錯誤12-25半握 正確32-62 字幕：手指扣緊→大拇指鎖緊",
+  "src": "苗振"
  },
  {
   "id": "HTV17ez6jc8",
-  "s": 42,
-  "e": 92,
   "name": "槓鈴臥推握穩",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確65-92 字幕：接觸面積越大越穩→壓小豌豆骨"
+  "note": "中 無錯誤 正確65-92 字幕：接觸面積越大越穩→壓小豌豆骨",
+  "src": "苗振"
  },
  {
   "id": "SgFhjfkpyws",
-  "s": 88,
-  "e": 122,
   "name": "槓鈴臥推打開胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確95-122 字幕：再打開→這三個細節做好"
+  "note": "中 無錯誤 正確95-122 字幕：再打開→這三個細節做好",
+  "src": "苗振"
  },
  {
   "id": "vTRgtUXMB7w",
-  "s": 5,
-  "e": 28,
   "name": "槓鈴臥推呼吸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 錯誤5-10呼吸錯 正確10-28站姿比劃 字幕：推起來之後再呼氣→先憋住一口氣"
+  "note": "中低 錯誤5-10呼吸錯 正確10-28站姿比劃 字幕：推起來之後再呼氣→先憋住一口氣",
+  "src": "苗振"
  },
  {
   "id": "oayo0W8MLPw",
-  "s": 148,
-  "e": 170,
   "name": "槓鈴臥推極限",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 字幕：你是雙槓或夾胸做的比較多嗎→示範段無字幕"
+  "note": "中低 無錯誤 字幕：你是雙槓或夾胸做的比較多嗎→示範段無字幕",
+  "src": "苗振"
  },
  {
   "id": "ZdpTwZJ-9Hg",
-  "s": 5,
-  "e": 35,
   "name": "上斜單啞鈴推舉",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中 錯誤5-10 正確20-35 字幕：直上直下→胸放鬆"
+  "note": "中 錯誤5-10 正確20-35 字幕：直上直下→胸放鬆",
+  "src": "苗振"
  },
  {
   "id": "i3gG_7GJwiA",
-  "s": 32,
-  "e": 67,
   "name": "坐姿夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤12-27隔開 正確37-67 字幕：呼完氣→肘尖衝地"
+  "note": "中 錯誤12-27隔開 正確37-67 字幕：呼完氣→肘尖衝地",
+  "src": "苗振"
  },
  {
   "id": "qneUn2I1l30",
-  "s": 5,
-  "e": 34,
   "name": "坐姿推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤14-24 正確24-34 字幕：後面頂住→主動挺胸"
+  "note": "低 錯誤14-24 正確24-34 字幕：後面頂住→主動挺胸",
+  "src": "苗振"
  },
  {
   "id": "JoBd8-w56c4",
-  "s": 88,
-  "e": 108,
   "name": "坐姿夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤0-13隔開 字幕：握把→正的"
+  "note": "中 錯誤0-13隔開 字幕：握把→正的",
+  "src": "苗振"
  },
  {
   "id": "YOhAJeAc2Eg",
-  "s": 104,
-  "e": 134,
   "name": "坐姿夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤114-124 正確124-134 字幕：一根棍子→小拇指扣住"
+  "note": "低 錯誤114-124 正確124-134 字幕：一根棍子→小拇指扣住",
+  "src": "苗振"
  },
  {
   "id": "mb15GIHvbQI",
-  "s": 117,
-  "e": 152,
   "name": "坐姿夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤37-47隔開 正確122-152 字幕：輕的位置→與乳頭平齊"
+  "note": "中 錯誤37-47隔開 正確122-152 字幕：輕的位置→與乳頭平齊",
+  "src": "苗振"
  },
  {
   "id": "a-2Wi4dm8cw",
-  "s": 51,
-  "e": 76,
   "name": "胸式呼吸臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 正確51-71 字幕：狀態下吸氣→吸氣的時候"
+  "note": "低 無錯誤 正確51-71 字幕：狀態下吸氣→吸氣的時候",
+  "src": "苗振"
  },
  {
   "id": "j9nnGFUvO4g",
-  "s": 18,
-  "e": 43,
   "name": "坐姿推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 字幕：推胸的時候→聯動的代價"
+  "note": "低 無錯誤 字幕：推胸的時候→聯動的代價",
+  "src": "苗振"
  },
  {
   "id": "MLl13RS85h0",
-  "s": 5,
-  "e": 17,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你看我→拉的特別開"
+  "note": "中 無錯誤 字幕：你看我→拉的特別開",
+  "src": "苗振"
  },
  {
   "id": "k8IBlBi-Be0",
-  "s": 43,
-  "e": 56,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 正確46-56 字幕：外側和下緣受力較多→夾到這"
+  "note": "中 無錯誤 正確46-56 字幕：外側和下緣受力較多→夾到這",
+  "src": "苗振"
  },
  {
   "id": "8tLtPfdoVek",
-  "s": 4,
-  "e": 14,
   "name": "器械推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確9-14 字幕：上中下都可以練→它可以這樣"
+  "note": "中 無錯誤 正確9-14 字幕：上中下都可以練→它可以這樣",
+  "src": "苗振"
  },
  {
   "id": "jmkTGHKjzHo",
-  "s": 23,
-  "e": 28,
   "name": "臥推力量講解",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整示範 字幕：臥推手腕不舒服→直接做140公斤"
+  "note": "低 無錯誤 無完整示範 字幕：臥推手腕不舒服→直接做140公斤",
+  "src": "苗振"
  },
  {
   "id": "vntEUEmiJWQ",
-  "s": 7,
-  "e": 22,
   "name": "器械雙槓下壓",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 正確7-15 字幕：挺胸壓下去→就跑出去了"
+  "note": "中 無錯誤 正確7-15 字幕：挺胸壓下去→就跑出去了",
+  "src": "苗振"
  },
  {
   "id": "x_rVGZbTeCU",
-  "s": 10,
-  "e": 26,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 正確16-26 字幕：它就可以給你轉過來→這個時候呢"
+  "note": "中 無錯誤 正確16-26 字幕：它就可以給你轉過來→這個時候呢",
+  "src": "苗振"
  },
  {
   "id": "Hut-j6OMlkY",
-  "s": 17,
-  "e": 52,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確23-52 字幕：一般我是吸滿氣→無字幕（閉合）"
+  "note": "中 無錯誤 正確23-52 字幕：一般我是吸滿氣→無字幕（閉合）",
+  "src": "苗振"
  },
  {
   "id": "QAU-kijb8-w",
-  "s": 18,
-  "e": 32,
   "name": "器械雙槓下壓",
   "equip": "",
   "part": "胸-下胸",
-  "note": "低 無錯誤 正確23-28 字幕：那悍馬的→它是給高手用的"
+  "note": "低 無錯誤 正確23-28 字幕：那悍馬的→它是給高手用的",
+  "src": "苗振"
  },
  {
   "id": "8u5SjzzbjZk",
-  "s": 2,
-  "e": 40,
   "name": "前傾雙槓臂屈伸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤6-12 正確24-40 字幕：最難的是支撐的時候→你就從肌肉上跳到關節上了"
+  "note": "中 錯誤6-12 正確24-40 字幕：最難的是支撐的時候→你就從肌肉上跳到關節上了",
+  "src": "苗振"
  },
  {
   "id": "OeDyyPIXZ-E",
-  "s": 23,
-  "e": 32,
   "name": "雙槓臂屈伸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "低 錯誤0-5 正確25-32 字幕：往後代表你代償了→代表你這個角度夾了"
+  "note": "低 錯誤0-5 正確25-32 字幕：往後代表你代償了→代表你這個角度夾了",
+  "src": "苗振"
  },
  {
   "id": "qE5PpStArLc",
-  "s": 23,
-  "e": 40,
   "name": "雙槓機臂屈伸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤0-8 正確32-40 字幕：全部壓在小拇指這兒了→壓在前面"
+  "note": "中 錯誤0-8 正確32-40 字幕：全部壓在小拇指這兒了→壓在前面",
+  "src": "苗振"
  },
  {
   "id": "jgr3mh9xZgI",
-  "s": 21,
-  "e": 41,
   "name": "雙槓機臂屈伸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 正確28-41 字幕：基本上都是跟推有關係的→所以你推胸的時候"
+  "note": "中 無錯誤 正確28-41 字幕：基本上都是跟推有關係的→所以你推胸的時候",
+  "src": "苗振"
  },
  {
   "id": "w9mHZpe5n2w",
-  "s": 36,
-  "e": 53,
   "name": "寬握雙槓臂屈伸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "低 錯誤0-30 正確36-46 字幕：我背對著給你看→下緣和腹直肌"
+  "note": "低 錯誤0-30 正確36-46 字幕：我背對著給你看→下緣和腹直肌",
+  "src": "苗振"
  },
  {
   "id": "-hlEvfR4324",
-  "s": 68,
-  "e": 76,
   "name": "練手腳觀念",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整循環純講解 字幕：帶他練手和腳"
+  "note": "低 無錯誤 無完整循環純講解 字幕：帶他練手和腳",
+  "src": "苗振"
  },
  {
   "id": "quiaHRFR8pk",
-  "s": 15,
-  "e": 26,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確18-26 字幕：這條肌肉鏈連著背闊→這樣胸就要抽筋了"
+  "note": "中 無錯誤 正確18-26 字幕：這條肌肉鏈連著背闊→這樣胸就要抽筋了",
+  "src": "苗振"
  },
  {
   "id": "lLkRJt2V7ao",
-  "s": 34,
-  "e": 43,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 無重點字幕"
+  "note": "低 無錯誤 無重點字幕",
+  "src": "苗振"
  },
  {
   "id": "owG1k_c6-jU",
-  "s": 21,
-  "e": 33,
   "name": "上胸呼吸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中低 無錯誤 字幕：我要練上胸→是練不同的部位"
+  "note": "中低 無錯誤 字幕：我要練上胸→是練不同的部位",
+  "src": "苗振"
  },
  {
   "id": "RPsat_fd0nQ",
-  "s": 2,
-  "e": 18,
   "name": "器械推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確2-16 字幕：無論固定器械還是槓鈴→它的把手是死的"
+  "note": "中 無錯誤 正確2-16 字幕：無論固定器械還是槓鈴→它的把手是死的",
+  "src": "苗振"
  },
  {
   "id": "Bd63jz7_IDw",
-  "s": 34,
-  "e": 48,
   "name": "仰頭離心練脖",
   "equip": "",
   "part": "其他",
-  "note": "中低 無錯誤 字幕：有些人需要練仰頭的離心→有些人需要練左側"
+  "note": "中低 無錯誤 字幕：有些人需要練仰頭的離心→有些人需要練左側",
+  "src": "苗振"
  },
  {
   "id": "kczT17w7rw8",
-  "s": 10,
-  "e": 30,
   "name": "量臂展判天賦",
   "equip": "",
   "part": "其他",
-  "note": "中低 無錯誤 字幕：我要怎麼樣→我做硬拉"
+  "note": "中低 無錯誤 字幕：我要怎麼樣→我做硬拉",
+  "src": "苗振"
  },
  {
   "id": "V6PkgePsabU",
-  "s": 48,
-  "e": 65,
   "name": "跪姿繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 錯誤18-42隔開 字幕：再吸氣→站著練不好就練跪著的動作"
+  "note": "中低 錯誤18-42隔開 字幕：再吸氣→站著練不好就練跪著的動作",
+  "src": "苗振"
  },
  {
   "id": "33tjJadANFM",
-  "s": 2,
-  "e": 20,
   "name": "直臂夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你們看是練哪的→又是練哪裏的"
+  "note": "中 無錯誤 字幕：你們看是練哪的→又是練哪裏的",
+  "src": "苗振"
  },
  {
   "id": "_DjXoC5e7HE",
-  "s": 2,
-  "e": 24,
   "name": "坐姿夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中高 無錯誤 字幕：先自然狀態下呼氣→為什麼是握在後面的把手"
+  "note": "中高 無錯誤 字幕：先自然狀態下呼氣→為什麼是握在後面的把手",
+  "src": "苗振"
  },
  {
   "id": "ZNJqb4uWdPk",
-  "s": 18,
-  "e": 45,
   "name": "坐姿夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你在夾的時候→自然狀態下呼氣"
+  "note": "中 無錯誤 字幕：你在夾的時候→自然狀態下呼氣",
+  "src": "苗振"
  },
  {
   "id": "NZ8_dV_Dc9Q",
-  "s": 28,
-  "e": 46,
   "name": "器械胸推姿勢",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 講解無完整循環 字幕：它這個胸骨前面呢→如果你的胸曲越直"
+  "note": "低 無錯誤 講解無完整循環 字幕：它這個胸骨前面呢→如果你的胸曲越直",
+  "src": "苗振"
  },
  {
   "id": "bNDy6eCz_Sg",
-  "s": 14,
-  "e": 34,
   "name": "坐姿推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：自然坐姿下呼氣→憋住氣進行訓練"
+  "note": "中 無錯誤 字幕：自然坐姿下呼氣→憋住氣進行訓練",
+  "src": "苗振"
  },
  {
   "id": "cO3k1R_l5hY",
-  "s": 58,
-  "e": 80,
   "name": "大剪刀下拉",
   "equip": "",
   "part": "背-背闊",
-  "note": "低 無錯誤 握把示範無完整循環 字幕：尤其你抓的再往外一點的話→因為高位下拉它可以前後動"
+  "note": "低 無錯誤 握把示範無完整循環 字幕：尤其你抓的再往外一點的話→因為高位下拉它可以前後動",
+  "src": "苗振"
  },
  {
   "id": "TshtOXJ5z2E",
-  "s": 8,
-  "e": 28,
   "name": "器械上斜推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "中 無錯誤 字幕：但是這個挺胸呢→你的胸肌挺起來了"
+  "note": "中 無錯誤 字幕：但是這個挺胸呢→你的胸肌挺起來了",
+  "src": "苗振"
  },
  {
   "id": "B3uAQipit6g",
-  "s": 18,
-  "e": 32,
   "name": "坐姿推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 錯誤0-5口頭提醒 字幕：你是先呼完氣→都在跟上面去對抗"
+  "note": "中低 錯誤0-5口頭提醒 字幕：你是先呼完氣→都在跟上面去對抗",
+  "src": "苗振"
  },
  {
   "id": "uBZSgbpf_DQ",
-  "s": 0,
-  "e": 28,
   "name": "器械上斜推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 錯誤0-14 正確14-28講解 字幕：很多人在推的時候→但是你是用很大的重量"
+  "note": "低 錯誤0-14 正確14-28講解 字幕：很多人在推的時候→但是你是用很大的重量",
+  "src": "苗振"
  },
  {
   "id": "SWuS7E4niz0",
-  "s": 8,
-  "e": 24,
   "name": "器械上斜推胸",
   "equip": "",
   "part": "胸-上胸",
-  "note": "低 錯誤8-24 無正確循環 字幕：擼鐵它是一把雙刃劍→它有一個反作用力"
+  "note": "低 錯誤8-24 無正確循環 字幕：擼鐵它是一把雙刃劍→它有一個反作用力",
+  "src": "苗振"
  },
  {
   "id": "NR59DSGid1E",
-  "s": 10,
-  "e": 35,
   "name": "平板器械推胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：在推胸的時候→然後開始往上推"
+  "note": "中 無錯誤 字幕：在推胸的時候→然後開始往上推",
+  "src": "苗振"
  },
  {
   "id": "VHI__JSxYGc",
-  "s": 24,
-  "e": 51,
   "name": "固定器械訓練",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整示範 字幕：它有一個好處就是→所以我就沒有必要去往上去拼"
+  "note": "低 無錯誤 無完整示範 字幕：它有一個好處就是→所以我就沒有必要去往上去拼",
+  "src": "苗振"
  },
  {
   "id": "Mk8EIbFeIwU",
-  "s": 38,
-  "e": 57,
   "name": "固定器械訓練",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整示範 字幕：你的腳踝的穩定度→加上你的動作軌跡"
+  "note": "低 無錯誤 無完整示範 字幕：你的腳踝的穩定度→加上你的動作軌跡",
+  "src": "苗振"
  },
  {
   "id": "tXkBtk05_hs",
-  "s": 8,
-  "e": 28,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 正確8-20 錯誤20-28 字幕：馬上你就能感覺到→也沒有貼住靠墊"
+  "note": "中 正確8-20 錯誤20-28 字幕：馬上你就能感覺到→也沒有貼住靠墊",
+  "src": "苗振"
  },
  {
   "id": "jrjXYOciV-I",
-  "s": 9,
-  "e": 20,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你看你這樣夾進來→馬上不一樣了吧"
+  "note": "中 無錯誤 字幕：你看你這樣夾進來→馬上不一樣了吧",
+  "src": "苗振"
  },
  {
   "id": "l17GZIGp7co",
-  "s": 8,
-  "e": 26,
   "name": "水平器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤8-15 正確15-26 字幕：這樣手又握錯了→肘尖水平外展"
+  "note": "中 錯誤8-15 正確15-26 字幕：這樣手又握錯了→肘尖水平外展",
+  "src": "苗振"
  },
  {
   "id": "JrxXzIRFHdM",
-  "s": 12,
-  "e": 32,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤12-18 正確20-32 字幕：不要扣手腕→先握緊你就"
+  "note": "中 錯誤12-18 正確20-32 字幕：不要扣手腕→先握緊你就",
+  "src": "苗振"
  },
  {
   "id": "iu30V5yRJY8",
-  "s": 0,
-  "e": 19,
   "name": "坐姿呼吸調整",
   "equip": "",
   "part": "其他",
-  "note": "低 錯誤0-5 正確5-19 字幕：你的肺活量會更低→來我現在幫你去調整"
+  "note": "低 錯誤0-5 正確5-19 字幕：你的肺活量會更低→來我現在幫你去調整",
+  "src": "苗振"
  },
  {
   "id": "V0hbHVrZwBw",
-  "s": 0,
-  "e": 19,
   "name": "坐姿胸廓呼吸",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 字幕：你是主動的→你祇要上來"
+  "note": "低 無錯誤 字幕：你是主動的→你祇要上來",
+  "src": "苗振"
  },
  {
   "id": "fKGOkTHwcMw",
-  "s": 18,
-  "e": 28,
   "name": "器械夾胸胸充氣",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 講解無完整示範 字幕：我的胸還充起來的→豎脊肌多裂肌"
+  "note": "中低 無錯誤 講解無完整示範 字幕：我的胸還充起來的→豎脊肌多裂肌",
+  "src": "苗振"
  },
  {
   "id": "3ZFN-b223qU",
-  "s": 16,
-  "e": 26,
   "name": "器械夾胸後背貼緊",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 講解無完整示範 字幕：壓在他的胸椎上→什麼意思呢"
+  "note": "中低 無錯誤 講解無完整示範 字幕：壓在他的胸椎上→什麼意思呢",
+  "src": "苗振"
  },
  {
   "id": "O65zac3_c2w",
-  "s": 12,
-  "e": 22,
   "name": "器械夾胸主動挺胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 講解無完整示範 字幕：他們的肌肉沒那麼強壯→呼吸力量"
+  "note": "中低 無錯誤 講解無完整示範 字幕：他們的肌肉沒那麼強壯→呼吸力量",
+  "src": "苗振"
  },
  {
   "id": "94qsEJ6yZYY",
-  "s": 22,
-  "e": 32,
   "name": "器械夾胸呼吸伸展位",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 講解無完整示範 字幕：你把你的呼吸練差了→然後你在練胸的過程中"
+  "note": "中低 無錯誤 講解無完整示範 字幕：你把你的呼吸練差了→然後你在練胸的過程中",
+  "src": "苗振"
  },
  {
   "id": "iY4f_f5jdbA",
-  "s": 12,
-  "e": 22,
   "name": "器械夾胸肩胛上回旋",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 正確17-22姿勢示範 字幕：肩胛骨是要轉的→就要做上回旋了"
+  "note": "中低 無錯誤 正確17-22姿勢示範 字幕：肩胛骨是要轉的→就要做上回旋了",
+  "src": "苗振"
  },
  {
   "id": "XFtY9V_35KY",
-  "s": 8,
-  "e": 18,
   "name": "器械夾胸主動挺胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 正確10-16 字幕：不管男男女女→你不管多穩定的胸椎"
+  "note": "中低 無錯誤 正確10-16 字幕：不管男男女女→你不管多穩定的胸椎",
+  "src": "苗振"
  },
  {
   "id": "NFvWYvlTIwU",
-  "s": 14,
-  "e": 24,
   "name": "器械夾胸夾緊後頂",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 正確15-22 字幕：就可以收到這麼緊→你既要後面能頂住"
+  "note": "中低 無錯誤 正確15-22 字幕：就可以收到這麼緊→你既要後面能頂住",
+  "src": "苗振"
  },
  {
   "id": "qYc6aP4TI8w",
-  "s": 0,
-  "e": 13,
   "name": "器械夾胸吸氣夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 正確0-7 字幕：然後吸滿氣之後→取決於你的胸椎"
+  "note": "中低 無錯誤 正確0-7 字幕：然後吸滿氣之後→取決於你的胸椎",
+  "src": "苗振"
  },
  {
   "id": "8ZhzVuteCWc",
-  "s": 10,
-  "e": 33,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確15-33 字幕：我這邊是這樣握→往外推"
+  "note": "中 無錯誤 正確15-33 字幕：我這邊是這樣握→往外推",
+  "src": "苗振"
  },
  {
   "id": "9twOq7BzSwo",
-  "s": 10,
-  "e": 40,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤10-19 正確20-32 字幕：我先把你握上去→抓握是幫助你"
+  "note": "中 錯誤10-19 正確20-32 字幕：我先把你握上去→抓握是幫助你",
+  "src": "苗振"
  },
  {
   "id": "TgXWfg7sicY",
-  "s": 5,
-  "e": 36,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤5-15 正確15-36 字幕：不要扣腕→手腕內側"
+  "note": "中 錯誤5-15 正確15-36 字幕：不要扣腕→手腕內側",
+  "src": "苗振"
  },
  {
   "id": "GFP7jxUyZNk",
-  "s": 3,
-  "e": 32,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 僅握法無完整循環 字幕：我就握住你的手→把握把握到手裡面"
+  "note": "低 無錯誤 僅握法無完整循環 字幕：我就握住你的手→把握把握到手裡面",
+  "src": "苗振"
  },
  {
   "id": "r2LSH2XbdpY",
-  "s": 3,
-  "e": 26,
   "name": "器械夾胸豎直握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤3-12 無完整循環 字幕：就先疲勞了→他手腕就會"
+  "note": "中 錯誤3-12 無完整循環 字幕：就先疲勞了→他手腕就會",
+  "src": "苗振"
  },
  {
   "id": "o2p4xnz12mg",
-  "s": 5,
-  "e": 35,
   "name": "握法穩定性講解",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整循環 字幕：長一樣長就好了→他沒有穩定性"
+  "note": "低 無錯誤 無完整循環 字幕：長一樣長就好了→他沒有穩定性",
+  "src": "苗振"
  },
  {
   "id": "kRhpF5SXKyA",
-  "s": 8,
-  "e": 28,
   "name": "手腕握法講解",
   "equip": "",
   "part": "其他",
-  "note": "低 無錯誤 無完整循環 字幕：他手腕的骨頭→所以你是沒辦法"
+  "note": "低 無錯誤 無完整循環 字幕：他手腕的骨頭→所以你是沒辦法",
+  "src": "苗振"
  },
  {
   "id": "UyH11f6oZLE",
-  "s": 3,
-  "e": 27,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤3-22 無完整循環 字幕：他握把就是這樣握的→會這麼教"
+  "note": "中 錯誤3-22 無完整循環 字幕：他握把就是這樣握的→會這麼教",
+  "src": "苗振"
  },
  {
   "id": "gygXASe7ibo",
-  "s": 20,
-  "e": 32,
   "name": "單手蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 正確20-27 錯誤28-32 字幕：往裡走→你越容易用二頭了"
+  "note": "低 正確20-27 錯誤28-32 字幕：往裡走→你越容易用二頭了",
+  "src": "苗振"
  },
  {
   "id": "wsDaiYtgRcM",
-  "s": 8,
-  "e": 18,
   "name": "單手蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤8-12 正確12-18 字幕：不是上來就做→相對比較輕的位置"
+  "note": "低 錯誤8-12 正確12-18 字幕：不是上來就做→相對比較輕的位置",
+  "src": "苗振"
  },
  {
   "id": "29pBuvFuOTo",
-  "s": 0,
-  "e": 13,
   "name": "蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確0-7 字幕：一口氣做12到15個→這個呢是相對的"
+  "note": "中 無錯誤 正確0-7 字幕：一口氣做12到15個→這個呢是相對的",
+  "src": "苗振"
  },
  {
   "id": "9nfTXgPkask",
-  "s": 10,
-  "e": 24,
   "name": "蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤10-18 正確18-24 字幕：裏邊全是軟的→可是你夾到最裏面"
+  "note": "低 錯誤10-18 正確18-24 字幕：裏邊全是軟的→可是你夾到最裏面",
+  "src": "苗振"
  },
  {
   "id": "J9gYLc6uEK8",
-  "s": 10,
-  "e": 27,
   "name": "胸部呼吸姿勢",
   "equip": "",
   "part": "其他",
-  "note": "低 錯誤10-20 正確20-27 字幕：因為他這裏充不進去氣了→無法灌滿氣"
+  "note": "低 錯誤10-20 正確20-27 字幕：因為他這裏充不進去氣了→無法灌滿氣",
+  "src": "苗振"
  },
  {
   "id": "DOLC2cMJ5uc",
-  "s": 9,
-  "e": 24,
   "name": "蝴蝶機夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤9-15 正確17-24 字幕：都會像他這麼夾→為了防止小臂受力"
+  "note": "低 錯誤9-15 正確17-24 字幕：都會像他這麼夾→為了防止小臂受力",
+  "src": "苗振"
  },
  {
   "id": "lCr8_KKptfE",
-  "s": 25,
-  "e": 42,
   "name": "夾胸前臂姿勢",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤25-32 正確35-42 字幕：小臂做旋前動作→腹直肌頂住再壓到底"
+  "note": "低 錯誤25-32 正確35-42 字幕：小臂做旋前動作→腹直肌頂住再壓到底",
+  "src": "苗振"
  },
  {
   "id": "pj3CJ-Fp-N0",
-  "s": 25,
-  "e": 45,
   "name": "跪姿繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：身體要保持直立→他有支撐"
+  "note": "中 無錯誤 字幕：身體要保持直立→他有支撐",
+  "src": "苗振"
  },
  {
   "id": "vlJQDRR3uzc",
-  "s": 24,
-  "e": 40,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤12-22隔開 字幕：對我來講熱身都不夠→掌心向著自己的肚子／你知道為什麼嗎"
+  "note": "中 錯誤12-22隔開 字幕：對我來講熱身都不夠→掌心向著自己的肚子／你知道為什麼嗎",
+  "src": "苗振"
  },
  {
   "id": "GOUHKNfUzxY",
-  "s": 18,
-  "e": 36,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤0-16隔開 字幕：你的肘尖在這／你是練肩的→這樣你的骨盆才能後傾"
+  "note": "中 錯誤0-16隔開 字幕：你的肘尖在這／你是練肩的→這樣你的骨盆才能後傾",
+  "src": "苗振"
  },
  {
   "id": "2GyM4rK6X-I",
-  "s": 14,
-  "e": 40,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 錯誤0-8 正確20-40 字幕：兩腳平行的站立／是在這裏先吸氣→你的繩子在這你的肘尖"
+  "note": "中 錯誤0-8 正確20-40 字幕：兩腳平行的站立／是在這裏先吸氣→你的繩子在這你的肘尖",
+  "src": "苗振"
  },
  {
   "id": "C6ynZCZKGo8",
-  "s": 0,
-  "e": 24,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤0-14 正確14-24 字幕：你的腕子要穩定→再拉下來才可以／因為我用的重量"
+  "note": "中 錯誤0-14 正確14-24 字幕：你的腕子要穩定→再拉下來才可以／因為我用的重量",
+  "src": "苗振"
  },
  {
   "id": "8k9c74c1pJw",
-  "s": 24,
-  "e": 46,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤24-32 正確32-46 字幕：你就先不要做太多夾的→是往那個方向的"
+  "note": "中 錯誤24-32 正確32-46 字幕：你就先不要做太多夾的→是往那個方向的",
+  "src": "苗振"
  },
  {
   "id": "gkew3STYKiY",
-  "s": 38,
-  "e": 60,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤14-32隔開 字幕：右邊的骨盆／前鋸肌不穩定→然後呢哈完氣之後"
+  "note": "低 錯誤14-32隔開 字幕：右邊的骨盆／前鋸肌不穩定→然後呢哈完氣之後",
+  "src": "苗振"
  },
  {
   "id": "AG87oLMwsX0",
-  "s": 0,
-  "e": 28,
   "name": "單臂繩索夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "中 無錯誤 正確8-28 字幕：主要是練胸大肌的外側和下緣→所以這個一般是練下緣的"
+  "note": "中 無錯誤 正確8-28 字幕：主要是練胸大肌的外側和下緣→所以這個一般是練下緣的",
+  "src": "苗振"
  },
  {
   "id": "KdIOUVbGY8U",
-  "s": 12,
-  "e": 36,
   "name": "繩索夾胸",
   "equip": "",
   "part": "胸-下胸",
-  "note": "低 錯誤20-28 無完整正確循環 字幕：夾胸的時候→如果你是這樣夾也不太好／你就練錯了"
+  "note": "低 錯誤20-28 無完整正確循環 字幕：夾胸的時候→如果你是這樣夾也不太好／你就練錯了",
+  "src": "苗振"
  },
  {
   "id": "QwNUhgsFPC8",
-  "s": 14,
-  "e": 27,
   "name": "槓鈴臥推掌根握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤14-20 正確21-27 字幕：那為什麼很多人不喜歡這樣握呢→用掌根就能發上力"
+  "note": "中 錯誤14-20 正確21-27 字幕：那為什麼很多人不喜歡這樣握呢→用掌根就能發上力",
+  "src": "苗振"
  },
  {
   "id": "Od0Vfqp_5-I",
-  "s": 7,
-  "e": 14,
   "name": "槓鈴臥推握槓穩定",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤22-24段外 字幕：建議你啊→你才能把這裏穩定住"
+  "note": "低 錯誤22-24段外 字幕：建議你啊→你才能把這裏穩定住",
+  "src": "苗振"
  },
  {
   "id": "XUeLfAKZQUo",
-  "s": 15,
-  "e": 30,
   "name": "槓鈴臥推食中指扣槓",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤0-7段外 字幕：那你試一下這樣在推的過程中→因他們負責維持肘關節穩定"
+  "note": "中 錯誤0-7段外 字幕：那你試一下這樣在推的過程中→因他們負責維持肘關節穩定",
+  "src": "苗振"
  },
  {
   "id": "albMetQgKdA",
-  "s": 16,
-  "e": 25,
   "name": "槓鈴臥推四指壓槓",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤2-5段外 字幕：祇有外面四個手指壓緊→所以你肘關節不穩定"
+  "note": "中 錯誤2-5段外 字幕：祇有外面四個手指壓緊→所以你肘關節不穩定",
+  "src": "苗振"
  },
  {
   "id": "43Y-TJteU4g",
-  "s": 13,
-  "e": 22,
   "name": "槓鈴臥推出槓穩定肘",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤0-5段外 字幕：就是你出槓的一瞬間→這樣的話你的肘關節就穩了"
+  "note": "中 錯誤0-5段外 字幕：就是你出槓的一瞬間→這樣的話你的肘關節就穩了",
+  "src": "苗振"
  },
  {
   "id": "l0dd7Ryav7E",
-  "s": 17,
-  "e": 27,
   "name": "槓鈴臥推憋氣開腿",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤11-13段外 字幕：憋著氣再打開腿的時候呢→我看這樣好不好"
+  "note": "低 錯誤11-13段外 字幕：憋著氣再打開腿的時候呢→我看這樣好不好",
+  "src": "苗振"
  },
  {
   "id": "eUfN_cSvKRU",
-  "s": 0,
-  "e": 19,
   "name": "槓鈴臥推腿部擺位",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：你先把腿并上→整個的腳後跟"
+  "note": "中 無錯誤 字幕：你先把腿并上→整個的腳後跟",
+  "src": "苗振"
  },
  {
   "id": "J4DrxMn44I8",
-  "s": 18,
-  "e": 36,
   "name": "槓鈴臥推頭部位置",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤18-23 正確23-36 實際循環10-16段外 字幕：把頭放回去→胸鎖乳突肌"
+  "note": "低 錯誤18-23 正確23-36 實際循環10-16段外 字幕：把頭放回去→胸鎖乳突肌",
+  "src": "苗振"
  },
  {
   "id": "l6z6cUK6LBA",
-  "s": 16,
-  "e": 23,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤17-23 無完整循環僅16落點提示 字幕：你回去記住你的點→你上胸受力就少了"
+  "note": "低 錯誤17-23 無完整循環僅16落點提示 字幕：你回去記住你的點→你上胸受力就少了",
+  "src": "苗振"
  },
  {
   "id": "DbexGCaWdCg",
-  "s": 10,
-  "e": 28,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤10-14 正確15-28 字幕：你是用掌心直接頂上去的→這樣才可以"
+  "note": "中 錯誤10-14 正確15-28 字幕：你是用掌心直接頂上去的→這樣才可以",
+  "src": "苗振"
  },
  {
   "id": "3_u9la5Ifq0",
-  "s": 5,
-  "e": 20,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤5-7 正確8-20 字幕：不能立腕也不能倒腕→接觸面積是很大很穩的"
+  "note": "中 錯誤5-7 正確8-20 字幕：不能立腕也不能倒腕→接觸面積是很大很穩的",
+  "src": "苗振"
  },
  {
   "id": "U90_c9mxOmQ",
-  "s": 7,
-  "e": 17,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤21-28段外 字幕：吸滿氣然後握住→這個就沒問題了嘛"
+  "note": "中 錯誤21-28段外 字幕：吸滿氣然後握住→這個就沒問題了嘛",
+  "src": "苗振"
  },
  {
   "id": "rRM6qbZzD2c",
-  "s": 2,
-  "e": 13,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤2-5 正確5-13 字幕：落的時候落在乳頭上方→你的眼睛在上面"
+  "note": "中 錯誤2-5 正確5-13 字幕：落的時候落在乳頭上方→你的眼睛在上面",
+  "src": "苗振"
  },
  {
   "id": "Hs0ufLg2dg0",
-  "s": 1,
-  "e": 13,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 無完整循環僅握法準備 字幕：就是手握→那接下來呢"
+  "note": "低 無錯誤 無完整循環僅握法準備 字幕：就是手握→那接下來呢",
+  "src": "苗振"
  },
  {
   "id": "qIjFOFJm-tA",
-  "s": 2,
-  "e": 14,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤2-7 無完整循環僅腳掌準備 字幕：你不要一躺下之後→把你的前腳掌往回拉"
+  "note": "低 錯誤2-7 無完整循環僅腳掌準備 字幕：你不要一躺下之後→把你的前腳掌往回拉",
+  "src": "苗振"
  },
  {
   "id": "hl8bxZzMeCs",
-  "s": 0,
-  "e": 10,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤0-7 無完整循環僅躺位準備 字幕：躺的時候呢→杆的垂線衝著眼睛"
+  "note": "低 錯誤0-7 無完整循環僅躺位準備 字幕：躺的時候呢→杆的垂線衝著眼睛",
+  "src": "苗振"
  },
  {
   "id": "g3XR1QDzPzI",
-  "s": 0,
-  "e": 10,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 字幕：躺下吸滿氣→胸肌拉長"
+  "note": "中 無錯誤 字幕：躺下吸滿氣→胸肌拉長",
+  "src": "苗振"
  },
  {
   "id": "lTHrPfo7hfw",
-  "s": 4,
-  "e": 32,
   "name": "槓鈴臥推",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確4-14 字幕：躺下吸氣→出槓呼氣"
+  "note": "中 無錯誤 正確4-14 字幕：躺下吸氣→出槓呼氣",
+  "src": "苗振"
  },
  {
   "id": "iE0Hbbbs6EQ",
-  "s": 17,
-  "e": 35,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 正確17-30 錯誤31-35 字幕：大臂外旋→肘尖朝下"
+  "note": "中 正確17-30 錯誤31-35 字幕：大臂外旋→肘尖朝下",
+  "src": "苗振"
  },
  {
   "id": "U7zHlSPtDfw",
-  "s": 8,
-  "e": 18,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 錯誤32-40隔開 字幕：被動挺胸→沉肩"
+  "note": "中低 錯誤32-40隔開 字幕：被動挺胸→沉肩",
+  "src": "苗振"
  },
  {
   "id": "bBprquOdw8Q",
-  "s": 5,
-  "e": 24,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中低 無錯誤 字幕：氣在身體裡→夾胸收縮"
+  "note": "中低 無錯誤 字幕：氣在身體裡→夾胸收縮",
+  "src": "苗振"
  },
  {
   "id": "slQ8Kz6Vy18",
-  "s": 13,
-  "e": 28,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 字幕：胸往外頂→肩胛骨是鬆的"
+  "note": "低 無錯誤 字幕：胸往外頂→肩胛骨是鬆的",
+  "src": "苗振"
  },
  {
   "id": "Is1luUZQNv0",
-  "s": 13,
-  "e": 24,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 無錯誤 字幕：肩胛骨是鬆的→實際上不是"
+  "note": "低 無錯誤 字幕：肩胛骨是鬆的→實際上不是",
+  "src": "苗振"
  },
  {
   "id": "ZyqxLOZNWEo",
-  "s": 2,
-  "e": 24,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤2-12 正確12-24 字幕：主動挺胸→肩胛骨貼住"
+  "note": "中 錯誤2-12 正確12-24 字幕：主動挺胸→肩胛骨貼住",
+  "src": "苗振"
  },
  {
   "id": "mDVaGdbjrJI",
-  "s": 4,
-  "e": 11,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤13-23段外 正確4-9 字幕：只要你挺胸→就可以收到這麼緊"
+  "note": "中 錯誤13-23段外 正確4-9 字幕：只要你挺胸→就可以收到這麼緊",
+  "src": "苗振"
  },
  {
   "id": "7TFgZLy7x9c",
-  "s": 0,
-  "e": 10,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤25-32段外 正確0-9 字幕：兩邊都調整好之後→才開始吸氣"
+  "note": "中 錯誤25-32段外 正確0-9 字幕：兩邊都調整好之後→才開始吸氣",
+  "src": "苗振"
  },
  {
   "id": "HrCsrdx4Mcs",
-  "s": 8,
-  "e": 27,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 正確8-18 錯誤21-35 字幕：往下拉看能不能輕鬆拉下去→手指被撬開了"
+  "note": "中 正確8-18 錯誤21-35 字幕：往下拉看能不能輕鬆拉下去→手指被撬開了",
+  "src": "苗振"
  },
  {
   "id": "W_AYyVn2uEw",
-  "s": 8,
-  "e": 21,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 正確10-20 字幕：另外一邊手他自己握→摸硬度"
+  "note": "中 無錯誤 正確10-20 字幕：另外一邊手他自己握→摸硬度",
+  "src": "苗振"
  },
  {
   "id": "jUZ2YOfIKks",
-  "s": 8,
-  "e": 36,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤9-14 正確20-35 字幕：啪滑了→手裏邊每一寸肌膚"
+  "note": "中 錯誤9-14 正確20-35 字幕：啪滑了→手裏邊每一寸肌膚",
+  "src": "苗振"
  },
  {
   "id": "yrtjAsIz9G8",
-  "s": 0,
-  "e": 17,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤0-8 無正確循環 字幕：握的時候絕對垂直→三角軟骨損傷"
+  "note": "低 錯誤0-8 無正確循環 字幕：握的時候絕對垂直→三角軟骨損傷",
+  "src": "苗振"
  },
  {
   "id": "CM0W_XQFKYc",
-  "s": 2,
-  "e": 24,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤2-14 無正確循環 字幕：一定要握絕對正→看上去正反而是錯的"
+  "note": "低 錯誤2-14 無正確循環 字幕：一定要握絕對正→看上去正反而是錯的",
+  "src": "苗振"
  },
  {
   "id": "xFd6uH_0sEc",
-  "s": 4,
-  "e": 34,
   "name": "器械夾胸握法",
   "equip": "",
   "part": "胸-中胸",
-  "note": "低 錯誤4-12 無正確循環 字幕：無論其他的細節糾正→沒辦法握平行"
+  "note": "低 錯誤4-12 無正確循環 字幕：無論其他的細節糾正→沒辦法握平行",
+  "src": "苗振"
  },
  {
   "id": "_3AQAaFXafw",
-  "s": 9,
-  "e": 26,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 無錯誤 靜態對齊無完整循環 字幕：你要先調位置→就要把椅背先調整好"
+  "note": "中 無錯誤 靜態對齊無完整循環 字幕：你要先調位置→就要把椅背先調整好",
+  "src": "苗振"
  },
  {
   "id": "BCJVqnNZ3LE",
-  "s": 18,
-  "e": 39,
   "name": "器械夾胸",
   "equip": "",
   "part": "胸-中胸",
-  "note": "中 錯誤18-24 正確24-39 字幕：為了防止小臂受力→你的中縫應該收的最緊的時候"
+  "note": "中 錯誤18-24 正確24-39 字幕：為了防止小臂受力→你的中縫應該收的最緊的時候",
+  "src": "苗振"
  },
  {
-  "id": "a0qfd4JY_44",
-  "s": 105,
-  "e": 145,
-  "name": "夾胸防脖子代償",
+  "id": "xGMqmmn5Z7Q",
+  "name": "上斜角度找上胸｜Jeff",
   "equip": "",
-  "part": "胸-中胸",
-  "note": "中低 錯誤65-95隔開 正確105-145徒手模擬 字幕：把胸椎→而且呢"
- },
- {
-  "id": "iDFq1q_NlSw",
-  "s": 575,
-  "e": 605,
-  "name": "槓鈴臥推",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "中低 錯誤575-585 正確585-605 字幕：不要把大拇指包進去→對這樣馬上就有勁了"
- },
- {
-  "id": "wKF5NMmTM-I",
-  "s": 715,
-  "e": 755,
-  "name": "坐姿器械夾胸",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "低 錯誤280-310隔開 字幕：抬著下巴→無字幕，把手併攏後展開"
- },
- {
-  "id": "H2QDTZsi1Z8",
-  "s": 500,
-  "e": 560,
-  "name": "跪姿繩索夾胸",
-  "equip": "",
-  "part": "胸-下胸",
-  "note": "低 無錯誤抽查未見 無字幕"
- },
- {
-  "id": "s1LWdbQTe6Y",
-  "s": 290,
-  "e": 330,
-  "name": "槓鈴臥推",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "中 錯誤240-261隔開 正確290-327 字幕：整個肩胛骨和胸椎之間就分開了→手的位置是在他胸大肌肌腹正下方"
- },
- {
-  "id": "YpKYC1c3nsA",
-  "s": 440,
-  "e": 475,
-  "name": "槓鈴臥推",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "中 錯誤440-450 正確450-471 字幕：左邊先起來的→始終就感覺那一個平面是把他頂上去的"
- },
- {
-  "id": "6STyWTEGXYc",
-  "s": 395,
-  "e": 476,
-  "name": "器械夾胸",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "中低 錯誤395-430 正確430-476 字幕：他握的錯的太離譜了→這時候夾的時候還有一個問題就是"
- },
- {
-  "id": "EzdzVToh6PM",
-  "s": 320,
-  "e": 415,
-  "name": "槓鈴臥推",
-  "equip": "",
-  "part": "胸-中胸",
-  "note": "中 錯誤320-360 正確360-413 字幕：他先把肘伸直了→再來一次我再看"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-325",
-  "v": "SgyUoY0IZ7A",
-  "s": 325,
-  "e": 349,
-  "name": "啞鈴肩推｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-前束",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：推舉是前束長大的主力，Jeff 說前束靠推舉就夠，前平舉反而墊底。器材：可站可坐；坐著要椅子。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉5:25–5:49（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-311",
-  "v": "SgyUoY0IZ7A",
-  "s": 311,
-  "e": 325,
-  "name": "坐姿肩推｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-前束",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：坐著背靠椅，身體不晃，能推更重。器材：影片是槓鈴，用啞鈴同樣做；要椅子。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉5:11–5:25（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-230",
-  "v": "SgyUoY0IZ7A",
-  "s": 230,
-  "e": 311,
-  "name": "站姿肩推｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-前束",
-  "note": "Jeff Nippard 評價：B+ 級。為什麼選（增肌）：全身出力能上大重量，前束和三頭一起長。器材：影片是槓鈴，用啞鈴同樣做。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉3:50–5:11（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-477",
-  "v": "SgyUoY0IZ7A",
-  "s": 477,
-  "e": 533,
-  "name": "繩索側平舉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "肩-中束",
-  "note": "Jeff Nippard 評價：S 級（全影片最佳）。為什麼選（增肌）：繩索在手臂放下時還有阻力，拉長位置也練得到。器材：小飛鳥滑輪調最低、單手。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉7:57–8:53（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-533",
-  "v": "SgyUoY0IZ7A",
-  "s": 533,
-  "e": 546,
-  "name": "繩索 Y 字上舉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "肩-中束",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：兩條繩交叉往斜上舉，中束全程有阻力。器材：小飛鳥兩邊滑輪調最低。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉8:53–9:06（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-382",
-  "v": "SgyUoY0IZ7A",
-  "s": 382,
-  "e": 405,
-  "name": "側躺啞鈴側平舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-中束",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：側躺讓手臂在下方時就有阻力，補站姿側平舉練不到的拉長段。器材：要椅子或地板側躺。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉6:22–6:45（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-718",
-  "v": "SgyUoY0IZ7A",
-  "s": 718,
-  "e": 756,
-  "name": "反向繩索交叉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "肩-後束",
-  "note": "Jeff Nippard 評價：S 級（後束第一名）。為什麼選（增肌）：兩手交叉往外拉開，後束全程有阻力、能拉長。器材：小飛鳥兩邊滑輪調到肩高。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉11:58–12:36（英文講解）。秒數已依字幕核對並修正：原本播到 13:19，12:36 以後是全片總結和宣傳，改成 12:36 結束。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-661",
-  "v": "SgyUoY0IZ7A",
-  "s": 661,
-  "e": 696,
-  "name": "繩索面拉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "肩-後束",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：後束和中斜方一起練，好上重量。器材：小飛鳥＋繩索把手，滑輪調到臉高。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉11:01–11:36（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-696",
-  "v": "SgyUoY0IZ7A",
-  "s": 696,
-  "e": 718,
-  "name": "俯身啞鈴反向飛鳥｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-後束",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：只用啞鈴就能練後束；下放時慢一點。器材：不用椅子；趴在上斜椅上更穩。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉11:36–11:58（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-595",
-  "v": "SgyUoY0IZ7A",
-  "s": 595,
-  "e": 626,
-  "name": "直立划船｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-整體",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：中束加上斜方一起長，肩膀看起來更寬厚。器材：啞鈴或小飛鳥都可以；手肘不要高過肩。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉9:55–10:26（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-100",
-  "v": "SgyUoY0IZ7A",
-  "s": 100,
-  "e": 163,
-  "name": "站姿啞鈴側平舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-整體",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：最基本的中束動作，也講了好動作的判斷標準。器材：不用椅子。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉1:40–2:43（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-SgyUoY0IZ7A-193",
-  "v": "SgyUoY0IZ7A",
-  "s": 193,
-  "e": 230,
-  "name": "超大行程側平舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "肩-整體",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：手舉過頭的大行程，讓肩膀多一段受力。器材：不用椅子；重量要輕。出處：Jeff Nippard〈The Best And Worst Shoulder Exercises〉3:13–3:50（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-248",
-  "v": "jLvqKgW-_G8",
-  "s": 248,
-  "e": 278,
-  "name": "半跪單臂繩索下拉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "背-背闊",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：單手往下拉，背闊能拉到最長，左右各自練滿。器材：小飛鳥滑輪調最高、單手把手。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉4:08–4:38（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-446",
-  "v": "jLvqKgW-_G8",
-  "s": 446,
-  "e": 477,
-  "name": "單臂啞鈴划船｜Jeff",
-  "equip": "啞鈴",
-  "part": "背-背闊",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：能上大重量，背闊拉長又收縮。器材：要椅子撐一隻手。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉7:26–7:57（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-637",
-  "v": "jLvqKgW-_G8",
-  "s": 637,
-  "e": 674,
-  "name": "繩索直臂拉過頭｜Jeff",
-  "equip": "小飛鳥",
-  "part": "背-背闊",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：手臂打直往下拉，只剩背闊出力。器材：小飛鳥滑輪調最高。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉10:37–11:14（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-533",
-  "v": "jLvqKgW-_G8",
-  "s": 533,
-  "e": 562,
-  "name": "胸部支撐啞鈴划船｜Jeff",
-  "equip": "啞鈴",
-  "part": "背-上背",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：胸口靠著椅子，下背不出力，上背能拉更重。器材：要可調上斜椅。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉8:53–9:22（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-577",
-  "v": "jLvqKgW-_G8",
-  "s": 577,
-  "e": 590,
-  "name": "寬握繩索划船｜Jeff",
-  "equip": "小飛鳥",
-  "part": "背-上背",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：手肘往外拉，練中背、菱形肌和後束。器材：小飛鳥滑輪調最低、雙手。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉9:37–9:50（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-jLvqKgW-_G8-590",
-  "v": "jLvqKgW-_G8",
-  "s": 590,
-  "e": 637,
-  "name": "坐姿／躺姿面拉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "背-上背",
-  "note": "Jeff Nippard 評價：A 級（坐或躺比站著好）。為什麼選（增肌）：坐或躺著做身體不晃，上背收得更滿。器材：小飛鳥＋繩索把手。出處：Jeff Nippard〈The Best And Worst Back Exercises (Ranked By Science)〉9:50–10:37（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-S6rqpxVGKZ4-1060",
-  "v": "S6rqpxVGKZ4",
-  "s": 1060,
-  "e": 1109,
-  "name": "羅馬尼亞硬舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "背-下背",
-  "note": "Jeff Nippard 評價：Jeff 必練第 4 名。為什麼選（增肌）：豎脊肌、臀和大腿後側一起長。器材：影片是槓鈴，用啞鈴同樣做；不用椅子。出處：Jeff Nippard〈The Only 25 Exercises You Ever Need〉17:40–18:29（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-S6rqpxVGKZ4-444",
-  "v": "S6rqpxVGKZ4",
-  "s": 444,
-  "e": 506,
-  "name": "硬舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "背-下背",
-  "note": "Jeff Nippard 評價：Jeff 必練第 14 名。為什麼選（增肌）：全身後側一起出力，下背承重最多。器材：影片是槓鈴，用啞鈴同樣做；不用椅子。出處：Jeff Nippard〈The Only 25 Exercises You Ever Need〉7:24–8:26（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-628",
-  "v": "GNO4OtYoCYk",
-  "s": 628,
-  "e": 671,
-  "name": "背對式繩索彎舉（拜耳式）｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-二頭長頭",
-  "note": "Jeff Nippard 評價：S 級（全影片最佳）。為什麼選（增肌）：背對滑輪，手臂在身後，長頭被拉到最長還有阻力。器材：小飛鳥滑輪調最低、單手。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉10:28–11:11（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-320",
-  "v": "GNO4OtYoCYk",
-  "s": 320,
-  "e": 334,
-  "name": "上斜啞鈴彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭長頭",
-  "note": "Jeff Nippard 評價：A- 級。為什麼選（增肌）：躺在上斜椅上手垂在身後，長頭拉長。器材：要可調上斜椅。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉5:20–5:34（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-334",
-  "v": "GNO4OtYoCYk",
-  "s": 334,
-  "e": 368,
-  "name": "仰臥啞鈴彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭長頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：躺在平椅上手往下垂，長頭拉得比上斜更長。器材：要平椅。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉5:34–6:08（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-265",
-  "v": "GNO4OtYoCYk",
-  "s": 265,
-  "e": 320,
-  "name": "啞鈴牧師椅彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭短頭",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：手臂靠在前面，短頭在拉長位置受力最大。器材：要上斜椅椅背當牧師椅。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉4:25–5:20（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-612",
-  "v": "GNO4OtYoCYk",
-  "s": 612,
-  "e": 628,
-  "name": "繩索彎舉｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-二頭短頭",
-  "note": "Jeff Nippard 評價：A- 級。為什麼選（增肌）：繩索全程有阻力，頂端也練得到。器材：小飛鳥滑輪調最低。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉10:12–10:28（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-217",
-  "v": "GNO4OtYoCYk",
-  "s": 217,
-  "e": 265,
-  "name": "站姿啞鈴彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭短頭",
-  "note": "Jeff Nippard 評價：A- 級。為什麼選（增肌）：手掌往外轉到底，二頭整條都練到。器材：不用椅子。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉3:37–4:25（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-750",
-  "v": "GNO4OtYoCYk",
-  "s": 750,
-  "e": 786,
-  "name": "嚴格彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：背靠牆不借力，二頭獨自出力。器材：不用椅子；影片可能用槓。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉12:30–13:06（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-541",
-  "v": "GNO4OtYoCYk",
-  "s": 541,
-  "e": 612,
-  "name": "21 響（改良順序）｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-二頭",
-  "note": "Jeff Nippard 評價：A- 級。為什麼選（增肌）：先做下半程（拉長段）再做全程，增肌效果比舊順序好。器材：不用椅子。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉9:01–10:12（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-671",
-  "v": "GNO4OtYoCYk",
-  "s": 671,
-  "e": 705,
-  "name": "拜耳式繩索彎舉變化｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-二頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：拜耳式的其他做法，給沒地方背對站的人。器材：小飛鳥滑輪調最低。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉11:11–11:45（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-786",
-  "v": "GNO4OtYoCYk",
-  "s": 786,
-  "e": 855,
-  "name": "錘式彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-肱肌",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：掌心相對，肱肌和肱橈肌吃重，手臂看起來更粗。器材：不用椅子。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉13:06–14:15（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-855",
-  "v": "GNO4OtYoCYk",
-  "s": 855,
-  "e": 865,
-  "name": "牧師椅錘式彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-肱肌",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：手臂靠著做錘式，拉長位置也有阻力。器材：要上斜椅椅背當牧師椅。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉14:15–14:25（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-GNO4OtYoCYk-865",
-  "v": "GNO4OtYoCYk",
-  "s": 865,
-  "e": 906,
-  "name": "反向佐特曼彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-肱肌",
-  "note": "Jeff Nippard 評價：A+ 級。為什麼選（增肌）：錘式舉上、反握放下，肱肌和前臂都練到。器材：不用椅子。出處：Jeff Nippard〈The Best And Worst Biceps Exercises〉14:25–15:06（英文講解）。⚠ 秒數照影片章節抓的，還沒實看核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-193",
-  "v": "OpRMRhr0Ycc",
-  "s": 193,
-  "e": 275,
-  "name": "繩索過頭三頭伸展｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭長頭",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：手舉過頭，長頭拉到最長，三個頭都長。器材：小飛鳥滑輪調低或中、背對。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉3:13–4:35（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-390",
-  "v": "OpRMRhr0Ycc",
-  "s": 390,
-  "e": 410,
-  "name": "單臂啞鈴過頭伸展｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-三頭長頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：只用啞鈴就能把長頭拉長。器材：可站可坐。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉6:30–6:50（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-453",
-  "v": "OpRMRhr0Ycc",
-  "s": 453,
-  "e": 478,
-  "name": "啞鈴碎顱｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-三頭長頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：躺著往頭後放，長頭拉長。器材：要平椅。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉7:33–7:58（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-129",
-  "v": "OpRMRhr0Ycc",
-  "s": 129,
-  "e": 161,
-  "name": "直桿下壓｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭外側頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：比繩索下壓能上更重，外側頭和內側頭吃重。器材：小飛鳥滑輪調最高，要直桿或 V 把。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉2:09–2:41（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-60",
-  "v": "OpRMRhr0Ycc",
-  "s": 60,
-  "e": 129,
-  "name": "繩索下壓｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭外側頭",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：最常見的三頭動作，外側頭為主。器材：小飛鳥滑輪調最高、繩索把手。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉1:00–2:09（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-728",
-  "v": "OpRMRhr0Ycc",
-  "s": 728,
-  "e": 779,
-  "name": "窄握臥推｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-三頭外側頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：推的動作能上大重量，外側和內側頭長得快。器材：影片是槓鈴，用啞鈴同樣做；要平椅。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉12:08–12:59（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-275",
-  "v": "OpRMRhr0Ycc",
-  "s": 275,
-  "e": 295,
-  "name": "繩索過頭伸展（繩）｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：用繩索把手做過頭伸展，三頭拉長。器材：小飛鳥＋繩索把手。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉4:35–4:55（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-545",
-  "v": "OpRMRhr0Ycc",
-  "s": 545,
-  "e": 600,
-  "name": "繩索三頭後踢｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：繩索在收縮位置也有阻力，比啞鈴後踢好很多。器材：小飛鳥滑輪調低。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉9:05–10:00（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-OpRMRhr0Ycc-295",
-  "v": "OpRMRhr0Ycc",
-  "s": 295,
-  "e": 348,
-  "name": "武士刀式繩索伸展｜Jeff",
-  "equip": "小飛鳥",
-  "part": "臂-三頭",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：單手斜往上伸展，長頭拉長又好發力。器材：小飛鳥滑輪調最低、單手。出處：Jeff Nippard〈The Best & Worst TRICEPS Exercises (Ranked Using Science)〉4:55–5:48（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-MfMxT_jXcPE-74",
-  "v": "MfMxT_jXcPE",
-  "s": 74,
-  "e": 138,
-  "name": "反握彎舉｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-前臂",
-  "note": "Jeff Nippard 評價：Jeff 前臂第 1 名。為什麼選（增肌）：手背朝上彎舉，前臂上側和肱肌長最快。器材：影片是 EZ 槓，用啞鈴或小飛鳥直桿同樣做。出處：Jeff Nippard〈How To Build Huge Forearms: Optimal Training Explained (5 Best Exercises!)〉1:14–2:18（英文講解）。秒數已依字幕核對並修正：2:18 以後開始講上半程做法，改成 2:18 結束。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-S6rqpxVGKZ4-125",
-  "v": "S6rqpxVGKZ4",
-  "s": 125,
-  "e": 172,
-  "name": "啞鈴腕彎舉與腕伸｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-前臂",
-  "note": "Jeff Nippard 評價：Jeff 必練第 22 名。為什麼選（增肌）：前臂兩側的屈肌、伸肌直接練。器材：手臂靠在椅子或大腿上。出處：Jeff Nippard〈The Only 25 Exercises You Ever Need〉2:05–2:52（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-MfMxT_jXcPE-144",
-  "v": "MfMxT_jXcPE",
-  "s": 138,
-  "e": 157,
-  "name": "反握彎舉：上半程做法和常見錯誤｜Jeff",
-  "equip": "啞鈴",
-  "part": "臂-前臂",
-  "note": "Jeff Nippard 前臂第 1 名動作「反握彎舉」的後半段：2:18–2:24 講做完全程再接上半程延長一組，2:24–2:37 講最常見的錯誤是讓槓靠在手掌上休息，前臂就少出力。為什麼選（增肌）：做對握法、做到力竭，前臂才吃得到重量。器材：接在反握彎舉後面做，用啞鈴或小飛鳥直桿。出處：Jeff Nippard〈How To Build Huge Forearms: Optimal Training Explained (5 Best Exercises!)〉2:18–2:37（英文講解）。秒數已依字幕核對並修正：原本的 2:24–2:37 其實是在講常見錯誤，往前接上講上半程的 6 秒。",
-  "src": "Jeff Nippard"
- },
- {
-  "id": "jn-fGm-ef-4PVk-256",
-  "v": "fGm-ef-4PVk",
-  "s": 256,
-  "e": 265,
-  "name": "上斜啞鈴臥推｜Jeff",
-  "equip": "啞鈴",
   "part": "胸-上胸",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：上斜角度讓上胸和前束吃重。器材：要可調上斜椅。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉4:16–4:25（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：I Found The Best Incline For The Upper Chest"
  },
  {
-  "id": "jn-S6rqpxVGKZ4-1109",
-  "v": "S6rqpxVGKZ4",
-  "s": 1109,
-  "e": 1172,
-  "name": "上斜臥推（Jeff 必練第 3 名）｜Jeff",
-  "equip": "啞鈴",
+  "id": "B_2meD6SSNA",
+  "name": "平板 vs 上斜臥推｜Jeff",
+  "equip": "",
   "part": "胸-上胸",
-  "note": "Jeff Nippard 評價：Jeff 必練第 3 名。為什麼選（增肌）：上胸最主要的長大動作，講了角度怎麼選。器材：影片是槓鈴，他說啞鈴也可以；要可調上斜椅。出處：Jeff Nippard〈The Only 25 Exercises You Ever Need〉18:29–19:32（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Flat Vs Incline (Which Is Better?)"
  },
  {
-  "id": "jn-fGm-ef-4PVk-215",
-  "v": "fGm-ef-4PVk",
-  "s": 215,
-  "e": 256,
-  "name": "平板啞鈴臥推｜Jeff",
-  "equip": "啞鈴",
+  "id": "3TN4otAxzZk",
+  "name": "4 個被忽略的練胸動作｜Jeff",
+  "equip": "",
   "part": "胸-中胸",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：啞鈴能放得比槓更低，胸拉得更長。器材：要平椅。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉3:35–4:16（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：4 Amazing Chest Builders You’re Missing Out On"
  },
  {
-  "id": "jn-fGm-ef-4PVk-649",
-  "v": "fGm-ef-4PVk",
-  "s": 649,
-  "e": 669,
-  "name": "坐姿繩索夾胸｜Jeff",
-  "equip": "小飛鳥",
+  "id": "qg3B1Uu6dto",
+  "name": "整合式半程強迫胸肌生長｜Jeff",
+  "equip": "",
   "part": "胸-中胸",
-  "note": "Jeff Nippard 評價：S 級。為什麼選（增肌）：繩索在手打開時阻力最大，胸拉到最長。器材：小飛鳥滑輪調到胸高；坐椅子或跪姿。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉10:49–11:09（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：How To Force New Chest Growth (Using Integrated Partials)"
  },
  {
-  "id": "jn-fGm-ef-4PVk-692",
-  "v": "fGm-ef-4PVk",
-  "s": 692,
-  "e": 733,
-  "name": "啞鈴飛鳥｜Jeff",
-  "equip": "啞鈴",
+  "id": "hWbUlkb5Ms4",
+  "name": "臥推標準動作 5 步｜Jeff",
+  "equip": "",
   "part": "胸-中胸",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：手打開往下放，胸在拉長位置受力。器材：要平椅。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉11:32–12:13（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：How To Bench Press With Perfect Technique (5 Steps)"
  },
  {
-  "id": "jn-fGm-ef-4PVk-614",
-  "v": "fGm-ef-4PVk",
-  "s": 614,
-  "e": 649,
-  "name": "繩索交叉夾胸｜Jeff",
-  "equip": "小飛鳥",
-  "part": "胸-下胸",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：滑輪調高往下夾，練下胸。器材：小飛鳥兩邊滑輪調最高。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉10:14–10:49（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "id": "aO3YYe1hHgE",
+  "name": "臥推最煩人的錯誤｜Jeff",
+  "equip": "",
+  "part": "胸-中胸",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：The Most Annoying Bench Press Mistakes!"
  },
  {
-  "id": "jn-fGm-ef-4PVk-733",
-  "v": "fGm-ef-4PVk",
-  "s": 733,
-  "e": 763,
-  "name": "繩索環繞推｜Jeff",
-  "equip": "小飛鳥",
-  "part": "胸-下胸",
-  "note": "Jeff Nippard 評價：A 級。為什麼選（增肌）：往前推再往中間合，胸收縮到最滿。器材：小飛鳥滑輪調到胸高。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉12:13–12:43（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "id": "ShLYJkzxP3A",
+  "name": "肩部訓練常見誤解｜Jeff",
+  "equip": "",
+  "part": "肩-整體",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Everyone Is Confused About Shoulder Training"
  },
  {
-  "id": "jn-fGm-ef-4PVk-265",
-  "v": "fGm-ef-4PVk",
-  "s": 265,
-  "e": 276,
-  "name": "下斜啞鈴臥推｜Jeff",
-  "equip": "啞鈴",
-  "part": "胸-下胸",
-  "note": "Jeff Nippard 評價：B 級。為什麼選（增肌）：頭低腳高推，下胸吃重。器材：要能調下斜的椅子；沒有就用繩索交叉。出處：Jeff Nippard〈The Best And Worst Chest Exercises (Ranked By Science)〉4:25–4:36（英文講解）。秒數已依字幕核對。",
-  "src": "Jeff Nippard"
+  "id": "wLZMSqa6wEE",
+  "name": "最佳肩部器械｜Jeff",
+  "equip": "",
+  "part": "肩-整體",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：This Is The Best Shoulder Machine"
+ },
+ {
+  "id": "OWAfHGmOf0A",
+  "name": "最佳中束動作｜Jeff",
+  "equip": "",
+  "part": "肩-中束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：What Is The Best Side Delt Exercise?"
+ },
+ {
+  "id": "jy8L7l-3hRI",
+  "name": "側平舉小指要不要朝上｜Jeff",
+  "equip": "",
+  "part": "肩-中束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Should You Go \"Pinkies Up\" On Lateral Raises?"
+ },
+ {
+  "id": "HeovYNoZDRg",
+  "name": "更好的側平舉做法｜Jeff",
+  "equip": "",
+  "part": "肩-中束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：A Better Way To Do Lateral Raises"
+ },
+ {
+  "id": "f_OGBg2KxgY",
+  "name": "側平舉別再做錯｜Jeff",
+  "equip": "",
+  "part": "肩-中束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Stop Messing Up Lateral Raises (Easy Fix)"
+ },
+ {
+  "id": "zEuseRjS7vg",
+  "name": "最佳後束動作｜Jeff",
+  "equip": "",
+  "part": "肩-後束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：What Is The Best Rear Delt Exercise?"
+ },
+ {
+  "id": "P5CXx_jgTDE",
+  "name": "更好的後束練法｜Jeff",
+  "equip": "",
+  "part": "肩-後束",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：A Better Way To Train Rear Delts"
+ },
+ {
+  "id": "lf8cleyFDYM",
+  "name": "4 個被忽略的背闊動作｜Jeff",
+  "equip": "",
+  "part": "背-背闊",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：4 Amazing Lat Exercises You’re Missing Out On"
+ },
+ {
+  "id": "SqQxuEpXnF4",
+  "name": "你的高位下拉標準嗎｜Jeff",
+  "equip": "",
+  "part": "背-背闊",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Do You Have A Perfect Lat Pulldown? (Find Out)"
+ },
+ {
+  "id": "hnSqbBk15tw",
+  "name": "高位下拉別再做錯｜Jeff",
+  "equip": "",
+  "part": "背-背闊",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Stop Messing Up Your Lat Pulldowns"
+ },
+ {
+  "id": "1mGXae-LCiM",
+  "name": "沒人知道的最佳背部動作｜Jeff",
+  "equip": "",
+  "part": "背-背闊",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：The Best Back Exercise No One Knows"
+ },
+ {
+  "id": "fgSyNdEsqlM",
+  "name": "更好的划船做法｜Jeff",
+  "equip": "",
+  "part": "背-上背",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：A Better Way To Do Rows"
+ },
+ {
+  "id": "r74q9EF_ni4",
+  "name": "更好的斜方肌練法｜Jeff",
+  "equip": "",
+  "part": "背-上背",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：A Better Way To Grow Traps"
+ },
+ {
+  "id": "gj_p-xaG7sw",
+  "name": "3 個沒試過的背部技巧｜Jeff",
+  "equip": "",
+  "part": "背-上背",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：3 Back Training Tips You’ve Never Tried"
+ },
+ {
+  "id": "_GziHDdJY10",
+  "name": "3 個不能跳過的二頭動作｜Jeff",
+  "equip": "",
+  "part": "臂-二頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Don’t Skip These 3 Biceps Exercises"
+ },
+ {
+  "id": "j5f_0rNkPwU",
+  "name": "Top 4 二頭動作（拉伸）｜Jeff",
+  "equip": "",
+  "part": "臂-二頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Top 4 BICEPS Exercises (Brutal Stretch!)"
+ },
+ {
+  "id": "qMtkSRpNrZE",
+  "name": "30 天二頭實驗結果｜Jeff",
+  "equip": "",
+  "part": "臂-二頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：What Really Happened In My 30 Day Biceps Case Study?"
+ },
+ {
+  "id": "sah-sHCZDS0",
+  "name": "最佳三頭動作｜Jeff",
+  "equip": "",
+  "part": "臂-三頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：The BEST Exercises For Bigger Triceps"
+ },
+ {
+  "id": "CywhB_MNJ6o",
+  "name": "人人都在犯的三頭錯誤｜Jeff",
+  "equip": "",
+  "part": "臂-三頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：The Worst Triceps Mistake Everyone Is Making"
+ },
+ {
+  "id": "qOe5uDVSqnE",
+  "name": "前臂動作最佳與最差｜Jeff",
+  "equip": "",
+  "part": "臂-前臂",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：The Best & Worst Forearms Exercises"
+ },
+ {
+  "id": "LV9OeFhQpRI",
+  "name": "45 分鐘練大手臂｜Jeff",
+  "equip": "",
+  "part": "臂-二頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Build Bigger Arms In 45 Mins (Scientifically)"
+ },
+ {
+  "id": "fZPeULMIZDw",
+  "name": "科學手臂日（二頭三頭前臂）｜Jeff",
+  "equip": "",
+  "part": "臂-二頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Best Scientific Arm Day (Biceps, Triceps, Forearms)"
+ },
+ {
+  "id": "bvwg4D9UWGI",
+  "name": "最佳推日（胸肩三頭）｜Jeff",
+  "equip": "",
+  "part": "胸-中胸",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Best Push Workout (Chest, Shoulders & Triceps)"
+ },
+ {
+  "id": "KV4D8MQrdhw",
+  "name": "最佳拉日（背二頭後束）｜Jeff",
+  "equip": "",
+  "part": "背-背闊",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Best Scientific Pull Workout (Back, Biceps, Rear Delts)"
+ },
+ {
+  "id": "cZkyHQ8wyJE",
+  "name": "低量上半身課表｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Low Volume Upper Body Workout (Science-Based)"
+ },
+ {
+  "id": "9IBteJ8DGew",
+  "name": "奇怪健身動作排名｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：I Ranked Weird Gym Exercises (One Is S-Tier!)"
+ },
+ {
+  "id": "IvlVVPAZ3r4",
+  "name": "4 個被低估的動作｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：4 Underrated Exercises Most People Skip"
+ },
+ {
+  "id": "pZlr90LUDcU",
+  "name": "Top 4 被高估動作（改做這些）｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Top 4 OVERRATED Exercises (Do These Instead!)"
+ },
+ {
+  "id": "f1jxDS-kr1g",
+  "name": "3 個新動作試試｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：3 New Exercises You Should Try"
+ },
+ {
+  "id": "QvKlBefnr8w",
+  "name": "我用半程的動作｜Jeff",
+  "equip": "",
+  "part": "其他",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：These Are The Exercises I Use Partial Reps On"
+ },
+ {
+  "id": "5YaWrGPtIIE",
+  "name": "三頭訓練常見誤解｜Jeff",
+  "equip": "",
+  "part": "臂-三頭",
+  "src": "Jeff Nippard",
+  "note": "Jeff Nippard Shorts（英文）：Everyone Is Still Confused About Triceps Training"
  }
 ];
-var APP_VERSION = "苗振動作庫 V2.3.1（苗振 469 支＋Jeff Nippard 52 段，版面照 X 分類 V3.24）";
-/* 增肌推薦：啞鈴、小飛鳥能做，每個細節部位 3 個動作。Jeff 的 52 段全部，加上苗振同動作的這幾支 */
-var RECO_TAG = "增肌推薦";
-var RECO_MZ = ["nGlnqJ_Pag8", "YjboDn535ek", "6oYDj_d8S7g", "4sgCpKCGZQg", "I7shKRMdBOE", "2ViUktdU1P8", "lqPwhKURXhQ", "JiLIL26WGzg", "QzeazzDVGsw", "8Wd4TxK2gXo", "h2HGQv7fiUQ", "ltAE1VjY6QM", "PLg6daHi8CM", "lu5moIBl4RU", "mz5Mvx8kBvU", "HuCX9AaOjO8", "Y-GJz7L914U", "DSrqEIR_PHw", "ZdpTwZJ-9Hg", "tP6IBdQ5sPg", "We03CTcdFTM", "1giDSksNxrU", "5F12_iVimL4"];
+var APP_VERSION = "苗振動作庫 V4（457 支 Shorts：苗振 419＋Jeff Nippard 38，整支播）";
+var SRCS = ["苗振","Jeff Nippard"];
 var PARTS = ["肩-前束","肩-中束","肩-後束","肩-整體","背-背闊","背-上背","背-下背","臂-二頭長頭","臂-二頭短頭","臂-肱肌","臂-二頭","臂-三頭長頭","臂-三頭外側頭","臂-三頭","臂-前臂","胸-上胸","胸-中胸","胸-下胸","其他"];
 var EQUIPS = ["小飛鳥","龍門架","繩索","啞鈴","引體向上","雙槓臂屈伸","其他"];
 var KEY = "miaozhen.data", PREV_KEY = "miaozhen.data.prev";   // 跟 X 分類同一個網域，鍵名不能撞
@@ -5116,12 +3960,9 @@ function esc(s){
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
   });
 }
-function ms(n){ n = Math.max(0, Math.round(n)); return Math.floor(n/60)+":"+String(n%60).padStart(2,"0"); }
-function lenText(n){ return n < 60 ? n+" 秒" : ms(n); }
-function clipLen(d){ return Math.max(1, d.e - d.s); }
-/* YouTube 影片代碼：同一支影片切好幾段的（Jeff Nippard），用 v 欄位；苗振的 id 就是影片代碼 */
-function vid(d){ return d.v || d.id; }
-function ytWatch(d){ return "https://www.youtube.com/watch?v="+encodeURIComponent(vid(d))+"&t="+d.s+"s"; }
+function ytWatch(d){ return "https://www.youtube.com/shorts/"+encodeURIComponent(d.id); }
+/* 播放器網址：只帶 playsinline、rel；不帶 autoplay、start、end、mute */
+function ytEmbed(d){ return "https://www.youtube.com/embed/"+encodeURIComponent(d.id)+"?playsinline=1&rel=0"; }
 function ytThumb(id, q){ return "https://i.ytimg.com/vi/"+encodeURIComponent(id)+"/"+(q||"hqdefault")+".jpg"; }
 function num(x, lo, hi, dflt){ return (typeof x==="number" && isFinite(x)) ? Math.min(hi, Math.max(lo, x)) : dflt; }
 function clamp(x, lo, hi){ return Math.min(hi, Math.max(lo, x)); }
@@ -5139,7 +3980,7 @@ function cleanTags(list){
   return out;
 }
 
-/* ---------- 資料：每支＝{id, tags, addedAt, stats, archivedAt, bad}；動作名、秒數、note 永遠從 DATA 讀 ---------- */
+/* ---------- 資料：每支＝{id, tags, addedAt, stats, archivedAt}；動作名、分類、note 永遠從 DATA 讀 ---------- */
 var HISTORY = 8;
 function cleanStats(s){
   if(!s || typeof s!=="object") return null;
@@ -5157,14 +3998,20 @@ function cleanPost(p){
   var out = {id:p.id, tags:cleanTags(p.tags), addedAt:(typeof p.addedAt==="number" && isFinite(p.addedAt)) ? p.addedAt : 0};
   var st = cleanStats(p.stats); if(st) out.stats = st;
   if(typeof p.archivedAt==="number" && isFinite(p.archivedAt) && p.archivedAt>0) out.archivedAt = p.archivedAt;
-  var b = p.bad;
-  if(b && typeof b.at==="number" && isFinite(b.at)) out.bad = {why:String(b.why||"").slice(0,120), at:b.at, n:Math.max(1, Math.min(99, Number(b.n)||1))};
+  return out;
+}
+/* 舊版有、這版沒有的影片（長片、Jeff 長片段）：不顯示，但紀錄原樣留著，不刪 */
+function cleanOrphan(p){
+  if(!p || typeof p!=="object" || typeof p.id!=="string" || !p.id || p.id.length>60) return null;
+  var out = {id:p.id, tags:cleanTags(p.tags), addedAt:(typeof p.addedAt==="number" && isFinite(p.addedAt)) ? p.addedAt : 0};
+  var st = cleanStats(p.stats); if(st) out.stats = st;
+  if(typeof p.archivedAt==="number" && isFinite(p.archivedAt) && p.archivedAt>0) out.archivedAt = p.archivedAt;
   return out;
 }
 function cleanWatching(w){
   if(!w || typeof w!=="object" || !BYID[w.id]) return null;
   return {id:w.id, t:num(w.t,0,1e14,0), secs:num(w.secs,0,1e6,0), duration:num(w.duration,0,36000,0),
-    loops:Math.round(num(w.loops,0,1e4,0)), sound:!!w.sound, tag:!!w.tag, open:!!w.open};
+    loops:0, sound:false, tag:!!w.tag, open:!!w.open};
 }
 function findPost(st, id){ for(var i=0;i<st.posts.length;i++) if(st.posts[i].id===id) return st.posts[i]; return null; }
 function ensureTagIn(st, name){
@@ -5176,13 +4023,14 @@ function ensureTagIn(st, name){
   return t;
 }
 function normalizeState(raw){
-  if(raw==null) return {posts:[], tags:[], seeded:[], reco:[]};
+  if(raw==null) return {posts:[], tags:[], seeded:[], orphans:[]};
   if(typeof raw!=="object" || Array.isArray(raw)) throw new Error("資料格式不對");
   if(!Array.isArray(raw.posts)) throw new Error("資料裡沒有 posts 清單");
-  var st = {posts:[], tags:[], seeded:[], reco:[]}, index = {};
+  var st = {posts:[], tags:[], seeded:[], orphans:[]}, index = {}, oindex = {};
+  function keepOrphan(p){ var o = cleanOrphan(p); if(o && !BYID[o.id] && !oindex[o.id]){ oindex[o.id] = 1; st.orphans.push(o); } }
   raw.posts.forEach(function(p){
     var c = cleanPost(p);
-    if(!c) return;
+    if(!c){ keepOrphan(p); return; }
     if(index[c.id]){ c.tags.forEach(function(t){ if(!hasTag(index[c.id],t)) index[c.id].tags.push(t); }); return; }
     index[c.id] = c; st.posts.push(c);
   });
@@ -5193,33 +4041,23 @@ function normalizeState(raw){
   });
   st.posts.forEach(function(p){ p.tags.forEach(function(t){ ensureTagIn(st,t); }); });
   (Array.isArray(raw.seeded)?raw.seeded:[]).forEach(function(id){ if(BYID[id] && st.seeded.indexOf(id)<0) st.seeded.push(id); });
-  (Array.isArray(raw.reco)?raw.reco:[]).forEach(function(id){ if(BYID[id] && st.reco.indexOf(id)<0) st.reco.push(id); });
+  (Array.isArray(raw.orphans)?raw.orphans:[]).forEach(keepOrphan);
   var w = cleanWatching(raw.watching);
   if(w && index[w.id]) st.watching = w;
   return st;
 }
-/* 113 支第一次放進來時先掛器材標籤；刪掉的不會再長回來（seeded 記著放過哪些） */
+/* 第一次放進來時先掛部位或器材標籤；刪掉的不會再長回來（seeded 記著放過哪些） */
 function seed(st){
   var now = Date.now(), n = 0;
-  var order = EQUIPS.concat(PARTS.filter(function(x){ return EQUIPS.indexOf(x)<0; }));
   // 部位、器材標籤照固定順序排（部位在前）；自己點過的（時間戳很大）不動
-  order = PARTS.concat(EQUIPS.filter(function(x){ return PARTS.indexOf(x)<0; }));
+  var order = PARTS.concat(EQUIPS.filter(function(x){ return PARTS.indexOf(x)<0; }));
   order.forEach(function(c, i){ var t = ensureTagIn(st, c); if(t && (t.lastUsed||0) < 1000) t.lastUsed = order.length - i; });
   DATA.forEach(function(d, i){
     if(st.seeded.indexOf(d.id)>=0) return;
     st.seeded.push(d.id);
     if(findPost(st, d.id)) return;
-    st.posts.push({id:d.id, tags:d.src ? [catOf(d), RECO_TAG] : [catOf(d)], addedAt:now - i});
-    if(d.src){ var rt = ensureTagIn(st, RECO_TAG); if(rt && !rt.lastUsed) rt.lastUsed = now; if(st.reco.indexOf(d.id)<0) st.reco.push(d.id); }
+    st.posts.push({id:d.id, tags:[catOf(d)], addedAt:now - i});
     n++;
-  });
-  // 苗振原本的推薦動作：只掛一次「增肌推薦」；之後自己拿掉不會再長回來（reco 記著掛過哪些）
-  if(!st.reco) st.reco = [];
-  RECO_MZ.forEach(function(id){
-    if(!BYID[id] || st.reco.indexOf(id)>=0) return;
-    st.reco.push(id);
-    var p = findPost(st, id);
-    if(p && !hasTag(p, RECO_TAG)){ p.tags.push(RECO_TAG); var rt2 = ensureTagIn(st, RECO_TAG); if(rt2 && !rt2.lastUsed) rt2.lastUsed = now; n++; }
   });
   return n;
 }
@@ -5244,12 +4082,12 @@ function mergeBackup(st, data){
   incoming.tags.forEach(function(t){ var tag = ensureTagIn(st, t.name); if(tag) tag.lastUsed = Math.max(tag.lastUsed||0, t.lastUsed||0); });
   st.posts.forEach(function(p){ p.tags.forEach(function(t){ ensureTagIn(st,t); }); });
   incoming.seeded.forEach(function(id){ if(st.seeded.indexOf(id)<0) st.seeded.push(id); });
-  if(!st.reco) st.reco = [];
-  incoming.reco.forEach(function(id){ if(st.reco.indexOf(id)<0) st.reco.push(id); });
+  if(!st.orphans) st.orphans = [];
+  incoming.orphans.forEach(function(o){ if(!st.orphans.some(function(x){ return x.id===o.id; })) st.orphans.push(o); });
   st.posts.sort(function(a,b){ return (b.addedAt||0)-(a.addedAt||0); });
   return {added:added, merged:merged};
 }
-function isPlayable(post, now){ var b = post && post.bad; return !b || (now||Date.now()) - b.at >= BAD_RETRY; }
+function isPlayable(post){ return !!post; }
 
 /* ---------- 推薦：照 X 分類 V3.24，依觀看行為調整每支出現的頻率，全部在手機本機算 ---------- */
 var REC = {
@@ -5311,49 +4149,38 @@ function scoreAll(st){
   return out;
 }
 function displayScore(total){ return Math.round(100/(1+Math.exp(-total))); }
-function feedBatch(st, recent, count, rng, scores, onlyTags){
+/* 主頁清單：指定的排最前；還沒分類的接著（選了只播某些分類時照篩選）；其餘依推薦分數抽順序，不重複 */
+function rankAll(st, onlyTags, exclude, rng){
   rng = rng || Math.random;
-  scores = scores || scoreAll(st);
-  var now = Date.now();
-  var only = (onlyTags||[]).filter(Boolean);
-  var ids = st.posts.filter(function(p){
-    if(p.archivedAt || !isPlayable(p, now)) return false;
-    return !only.length || only.some(function(k){ return keyMatch(p, k); });   // 選了分類：有其中任一個就播
+  var scores = scoreAll(st), only = (onlyTags||[]).filter(Boolean), skip = {};
+  (exclude||[]).forEach(function(id){ skip[id] = 1; });
+  var pool = st.posts.filter(function(p){
+    if(p.archivedAt || skip[p.id]) return false;
+    return !only.length || only.some(function(k){ return keyMatch(p, k); });
   }).map(function(p){ return p.id; });
-  if(!ids.length) return [];
-  var recentList = (recent||[]).slice();
-  var gap = ids.length < 2 ? 0 : Math.min(Math.max(1, Math.floor(ids.length/4)), ids.length-1, 10);
   var out = [];
-  for(var k=0;k<count;k++){
-    var block = {};
-    recentList.slice(recentList.length-gap).forEach(function(id){ block[id] = 1; });
-    var cand = gap ? ids.filter(function(id){ return !block[id]; }) : ids;
-    if(!cand.length) cand = ids;
-    var pick;
-    if(rng() < REC.explore){
-      pick = cand[Math.min(cand.length-1, Math.floor(rng()*cand.length))];
-    }else{
-      var weights = cand.map(function(id){ return Math.exp(REC.sharpness*(scores[id] ? scores[id].total : 0)); });
-      var sum = weights.reduce(function(a,b){return a+b;}, 0), x = rng()*sum;
-      pick = cand[cand.length-1];
-      for(var i=0;i<cand.length;i++){ x -= weights[i]; if(x<0){ pick = cand[i]; break; } }
+  while(pool.length){
+    var i;
+    if(rng() < REC.explore) i = Math.min(pool.length-1, Math.floor(rng()*pool.length));
+    else{
+      var w = pool.map(function(id){ return Math.exp(REC.sharpness*(scores[id] ? scores[id].total : 0)); });
+      var sum = w.reduce(function(x,y){ return x+y; }, 0), x = rng()*sum;
+      i = pool.length-1;
+      for(var k=0;k<pool.length;k++){ x -= w[k]; if(x<0){ i = k; break; } }
     }
-    out.push(pick);
-    recentList.push(pick);
+    out.push(pool[i]); pool.splice(i,1);
   }
   return out;
 }
-/* 主頁開頭：指定的先播；還沒分類的排前面（選了只播某些分類時照篩選），後面接推薦 */
-function homeStart(st, firstIds, count, onlyTags){
+function homeStart(st, firstIds, onlyTags){
   var first = [];
   (firstIds||[]).forEach(function(id){ if(findPost(st, id) && first.indexOf(id)===-1) first.push(id); });
   if(!(onlyTags||[]).filter(Boolean).length){
-    var now = Date.now();
-    st.posts.filter(function(p){ return !(p.tags && p.tags.length) && !p.archivedAt && isPlayable(p, now) && first.indexOf(p.id)===-1; })
+    st.posts.filter(function(p){ return !(p.tags && p.tags.length) && !p.archivedAt && first.indexOf(p.id)===-1; })
       .sort(function(a,b){ return (b.addedAt||0)-(a.addedAt||0); })
       .forEach(function(p){ first.push(p.id); });
   }
-  return first.concat(feedBatch(st, first, count, null, null, onlyTags).filter(function(id){ return first.indexOf(id)===-1; }));
+  return first.concat(rankAll(st, onlyTags, first));
 }
 
 /* ---------- 存檔（localStorage） ---------- */
@@ -5362,20 +4189,20 @@ var store = null;
 try{ store = window.localStorage; store.setItem("miaozhen.test", "1"); store.removeItem("miaozhen.test"); }
 catch(e){ store = null; notices.push("這個瀏覽器不讓網頁存資料（可能是無痕模式），關掉後標籤會不見。請用一般模式打開。"); }
 function loadState(){
-  if(!store) return {posts:[], tags:[], seeded:[], reco:[]};
+  if(!store) return {posts:[], tags:[], seeded:[], orphans:[]};
   var raw = store.getItem(KEY);
-  if(raw==null || raw==="") return {posts:[], tags:[], seeded:[], reco:[]};
+  if(raw==null || raw==="") return {posts:[], tags:[], seeded:[], orphans:[]};
   try{ return normalizeState(JSON.parse(raw)); }
   catch(e){
     try{ store.setItem("miaozhen.broken."+Date.now(), raw); }catch(e2){}
     notices.push("存的資料讀不到，原資料已另外留著；可以用「備份匯出／匯入」救回之前匯出的備份。");
-    return {posts:[], tags:[], seeded:[], reco:[]};
+    return {posts:[], tags:[], seeded:[], orphans:[]};
   }
 }
 var wroteOnce = false, stale = false, saveTimer = null;
 function writeState(){
   if(!store) return;
-  var doc = {app:"miao-zhen", version:2, savedAt:Date.now(), posts:state.posts, tags:state.tags, seeded:state.seeded, reco:state.reco};
+  var doc = {app:"miao-zhen", version:4, savedAt:Date.now(), posts:state.posts, tags:state.tags, seeded:state.seeded, orphans:state.orphans};
   if(state.watching) doc.watching = state.watching;
   var old = store.getItem(KEY);
   store.setItem(KEY, JSON.stringify(doc));
@@ -5399,12 +4226,12 @@ if(state.watching){ var w0 = state.watching; delete state.watching; bootFolded =
 if(seededNow || bootFolded!==null) flushSave();
 
 /* ---------- 畫面狀態 ---------- */
-var FEED_BATCH = 12;
-var filter = "all", fPart = "all", fEquip = "all";
+var HOME_BATCH = 40;
+var filter = "all", fPart = "all", fEquip = "all", fSrc = "all";
 var view = "home";
 var homeTags = [];          // 主頁只播這些分類（不記住：每次打開都從全部開始）
 var homeDirty = false;
-var homeOrder = homeStart(state, [], FEED_BATCH, homeTags);
+var homeOrder = homeStart(state, [], homeTags);
 var query = "";
 var armedDelete = null, armedTagDelete = null, armedReset = false, armedOvDelete = null;
 var ARCHIVED = " archived";   // 標籤名稱前後空白會被去掉，所以不會跟任何標籤撞名
@@ -5416,42 +4243,33 @@ function toast(msg, ms2){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ t.classList.remove("show"); }, ms2 || 2600);
 }
-function flash(text, hold){
-  var f = document.getElementById("flash");
-  f.textContent = text;
-  f.classList.remove("show"); f.classList.toggle("hold", !!hold);
-  if(!hold){ void f.offsetWidth; f.classList.add("show"); }
-}
 
 function goHome(firstIds){
   endView();
-  homeOrder = homeStart(state, firstIds || [], FEED_BATCH, homeTags);
+  homeOrder = homeStart(state, firstIds || [], homeTags);
+  homeDirty = false;
   view = "home";
   render();
-  document.getElementById("feed").scrollTop = 0;
-  settleSoon(0);
+  if(homeOrder.length) loadClip(homeOrder[0]); else showNow(null);
 }
 function playPost(id){
-  var p = findPost(state, id);
-  if(!p) return;
-  if(p.bad){ delete p.bad; save(); }   // 從清單點：再試一次
+  if(!findPost(state, id)) return;
   goHome([id]);
 }
 function switchView(next){
+  var was = view;
   view = next;
   applyView();
-  if(next!=="home"){ endView(); pausePlayer(); current = null; layerOff(true); }
+  if(next!=="home" && was==="home"){ endView(); stopPlayer(); }
   if(next==="classify"){ renderPlayPick(); renderFilters(); renderClassifyList(); renderTagMgmt(); renderNotices(); }
-  else if(next==="home" && homeDirty){ homeDirty = false; renderHome(); }
-  else if(next==="home") settleSoon(0);
+  else if(next==="home" && homeDirty){ goHome([]); }
+  else if(next==="home" && was!=="home"){ if(nowId && findPost(state, nowId)) startView(nowId); else if(homeOrder.length) loadClip(homeOrder[0]); }
 }
 function applyView(){
   document.getElementById("view-home").hidden = view!=="home";
   document.getElementById("view-classify").hidden = view!=="classify";
   document.getElementById("tab-home").classList.toggle("on", view==="home");
   document.getElementById("tab-classify").classList.toggle("on", view==="classify");
-  document.querySelector("nav.bottom").hidden = view==="home";
-  if(view!=="home") hideUi();
 }
 
 /* ---------- 標籤 ---------- */
@@ -5532,7 +4350,6 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-close]"), function
 document.getElementById("backup-scrim").addEventListener("click", function(e){ if(e.target===this) closeSheet("backup-scrim"); });
 document.getElementById("tab-home").addEventListener("click", function(){ switchView("home"); });
 document.getElementById("tab-classify").addEventListener("click", function(){ switchView("classify"); });
-document.getElementById("to-classify").addEventListener("click", function(){ switchView("classify"); });
 Array.prototype.forEach.call(document.querySelectorAll("details.fold"), function(d){
   d.addEventListener("toggle", function(){
     if(!d.open) return;
@@ -5545,6 +4362,7 @@ document.getElementById("btn-reset-rec").addEventListener("click", function(){
     armedReset = false;
     endView();
     state.posts.forEach(function(p){ delete p.stats; });
+    if(nowId && view==="home") startView(nowId);
     delete state.watching;
     save(); renderClassifyList();
     btn.textContent = "重置推薦"; btn.classList.remove("armed");
@@ -5571,7 +4389,7 @@ document.getElementById("btn-backup").addEventListener("click", function(){
 });
 document.getElementById("btn-export").addEventListener("click", function(){
   var name = "苗振動作庫備份-"+stamp(new Date())+".json";
-  var json = JSON.stringify({app:"miao-zhen", version:2, exportedAt:new Date().toISOString(), posts:state.posts, tags:state.tags, seeded:state.seeded, reco:state.reco}, null, 2);
+  var json = JSON.stringify({app:"miao-zhen", version:4, exportedAt:new Date().toISOString(), posts:state.posts, tags:state.tags, seeded:state.seeded, orphans:state.orphans}, null, 2);
   var nav = window.navigator;
   function download(){
     try{
@@ -5601,7 +4419,7 @@ function importBackupText(text){
   try{ data = JSON.parse(String(text)); }catch(e){ toast("匯入失敗：不是有效的備份檔"); return null; }
   var r;
   try{ r = mergeBackup(state, data); }catch(e){ toast("匯入失敗：不是有效的備份檔"); return null; }
-  save(); endView(); homeOrder = homeStart(state, [], FEED_BATCH, homeTags); render(); closeSheet("backup-scrim");
+  save(); closeSheet("backup-scrim"); goHome([]); if(view!=="home") switchView(view);
   toast("匯入完成：新增 "+r.added+" 支、合併 "+r.merged+" 支");
   return r;
 }
@@ -5624,18 +4442,19 @@ function keyMatch(p, key){
   var d = BYID[p.id];
   if(key.indexOf("p:")===0) return d.part===key.slice(2);
   if(key.indexOf("e:")===0) return d.equip===key.slice(2);
+  if(key.indexOf("s:")===0) return d.src===key.slice(2);
   if(key.indexOf("t:")===0) return hasTag(p, key.slice(2));
   return false;
 }
 function keyLabel(key){ return key.indexOf("t:")===0 ? "#"+key.slice(2) : key.slice(2); }
 function fieldCount(field, val){ var n=0; activePosts().forEach(function(p){ if(BYID[p.id][field]===val) n++; }); return n; }
 /* 自己加的標籤：不是部位、器材名稱的那些 */
+function srcLabel(d){ return d.src==="Jeff Nippard" ? "Jeff Nippard" : "苗振"; }
 function customTags(){ return sortedTags().filter(function(t){ return PARTS.indexOf(t.name)<0 && EQUIPS.indexOf(t.name)<0; }); }
 
 /* 主頁只播選的分類：可複選，有其中任一個就播 */
 function setHomeTags(list){
   homeTags = list.filter(function(t, i){ return t && list.indexOf(t)===i; });
-  homeOrder = homeStart(state, [], FEED_BATCH, homeTags);
   homeDirty = true;
 }
 function pickChip(key, label, n){
@@ -5654,6 +4473,8 @@ function renderPlayPick(){
     PARTS.map(function(v){ return pickChip("p:"+v, v, fieldCount("part", v)); }).join("")+'</div>';
   html += '<div class="pick-label row-label">器材</div><div class="play-chips">'+
     EQUIPS.map(function(v){ return pickChip("e:"+v, v, fieldCount("equip", v)); }).join("")+'</div>';
+  html += '<div class="pick-label row-label">來源</div><div class="play-chips">'+
+    SRCS.map(function(v){ return pickChip("s:"+v, v, fieldCount("src", v)); }).join("")+'</div>';
   var ct = customTags();
   if(ct.length) html += '<div class="pick-label row-label">自己加的標籤</div><div class="play-chips">'+
     ct.map(function(t){ return pickChip("t:"+t.name, "#"+t.name, tagCount(t.name)); }).join("")+'</div>';
@@ -5683,6 +4504,9 @@ function renderFilters(){
   document.getElementById("filters-equip").innerHTML = '<span class="row-label">器材</span>'+
     chip("data-equip", "all", fEquip, "全部", act)+
     EQUIPS.map(function(v){ return chip("data-equip", v, fEquip, v, fieldCount("equip", v)); }).join("");
+  document.getElementById("filters-src").innerHTML = '<span class="row-label">來源</span>'+
+    chip("data-src", "all", fSrc, "全部", act)+
+    SRCS.map(function(v){ return chip("data-src", v, fSrc, v, fieldCount("src", v)); }).join("");
   document.getElementById("filters").innerHTML = '<span class="row-label">標籤</span>'+
     chip("data-filter", "all", filter, "全部", act)+
     chip("data-filter", "untagged", filter, "待分類", un, " untagged")+
@@ -5695,10 +4519,11 @@ function renderFilters(){
   if(view==="classify") renderClassifyList();
 }
 document.getElementById("view-classify").addEventListener("click", function(e){
-  var b = e.target && e.target.closest ? e.target.closest("[data-part],[data-equip],[data-filter]") : null;
+  var b = e.target && e.target.closest ? e.target.closest("[data-part],[data-equip],[data-src],[data-filter]") : null;
   if(!b || !b.classList.contains("chip")) return;
   if(b.hasAttribute("data-part")) fPart = b.getAttribute("data-part");
   else if(b.hasAttribute("data-equip")) fEquip = b.getAttribute("data-equip");
+  else if(b.hasAttribute("data-src")) fSrc = b.getAttribute("data-src");
   else filter = b.getAttribute("data-filter");
   renderFilters();
 });
@@ -5710,18 +4535,18 @@ function visiblePosts(){
     else if(p.archivedAt) return false;
     if(fPart!=="all" && d.part!==fPart) return false;
     if(fEquip!=="all" && d.equip!==fEquip) return false;
+    if(fSrc!=="all" && d.src!==fSrc) return false;
     if(filter==="untagged" && p.tags && p.tags.length) return false;
     if(filter!=="all" && filter!=="untagged" && filter!==ARCHIVED && !hasTag(p, filter)) return false;
     if(q){
-      var hay = (d.name+" "+d.note+" "+catOf(d)+" "+(p.tags||[]).join(" ")).toLowerCase();
+      var hay = (d.name+" "+d.note+" "+catOf(d)+" "+d.src+" "+(p.tags||[]).join(" ")).toLowerCase();
       if(hay.indexOf(q)===-1) return false;
     }
     return true;
   });
 }
 function fmtDate(ts){ if(!ts) return ""; var d = new Date(ts); return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate(); }
-function badText(p){ return "播不了："+p.bad.why+"。點這張卡片可以馬上再試，或按「YouTube」在 YouTube 開"; }
-/* 清單分批畫：先畫 40 張，捲到快底再接下一批，469 支也不卡 */
+/* 清單分批畫：先畫 40 張，捲到快底再接下一批，457 支也不卡 */
 var LIST_BATCH = 40, listPosts = [], listShown = 0, listScores = null;
 function itemHTML(p){
   var d = BYID[p.id], sc = listScores[p.id];
@@ -5729,16 +4554,15 @@ function itemHTML(p){
     ? p.tags.map(function(t){return '<span class="tagpill">#'+esc(t)+'</span>';}).join("")
     : '<span class="tagpill none">待分類</span>';
   return '<div class="list-item" data-id="'+esc(p.id)+'">'+
-    '<button class="list-main" type="button" data-act="play"><span class="thumb"><img src="'+esc(ytThumb(vid(d),"mqdefault"))+'" alt="" loading="lazy"></span><span class="list-text">'+
+    '<button class="list-main" type="button" data-act="play"><span class="thumb"><img src="'+esc(ytThumb(d.id))+'" alt="" loading="lazy"></span><span class="list-text">'+
     '<span class="who">'+esc(d.name)+'</span>'+
-    '<div class="meta">'+esc(catOf(d))+' · 精華 '+ms(d.s)+'–'+ms(d.e)+' · 共 '+lenText(clipLen(d))+' · 點此回主頁播這支</div>'+
+    '<div class="meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+' · 點這裡回主頁放進播放器</div>'+
     '<div class="note">'+esc(d.note)+'</div>'+
     '<div class="score-line">推薦分數 '+displayScore(sc?sc.total:0)+
       ((p.stats&&p.stats.v)?'（看過 '+p.stats.v+' 次）':'（還沒看過）')+'</div>'+
     (p.archivedAt ? '<div class="score-line">手動封存於 '+fmtDate(p.archivedAt)+'</div>' : '')+
-    (p.bad ? '<div class="bad-line">'+esc(badText(p))+'</div>' : '')+
     '<div class="ltags">'+tags+'</div></span></button>'+
-    '<div class="item-btns">'+(p.bad ? '<a class="yt-link" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">YouTube</a>' : '')+
+    '<div class="item-btns">'+
     '<button class="arc-btn" type="button" data-act="arc">'+(p.archivedAt?"移回":"封存")+'</button>'+
     '<button class="del-btn" type="button" data-act="del">刪除</button></div></div>';
 }
@@ -5757,6 +4581,7 @@ function renderClassifyList(){
   var bits = [];
   if(fPart!=="all") bits.push(fPart);
   if(fEquip!=="all") bits.push(fEquip);
+  if(fSrc!=="all") bits.push(fSrc);
   if(filter==="untagged") bits.push("待分類");
   else if(filter===ARCHIVED) bits.push("封存");
   else if(filter!=="all") bits.push("#"+filter);
@@ -5796,6 +4621,7 @@ document.getElementById("classify-list").addEventListener("click", function(e){
       state.posts = state.posts.filter(function(p){return p.id!==id;});
       homeOrder = homeOrder.filter(function(x){return x!==id;});
       homeDirty = true;
+      if(nowId===id){ endView(); nowId = null; }
       armedDelete = null; save(); renderFilters(); renderPlayPick(); renderTagMgmt(); toast("已刪除");
     }else{
       armedDelete = id;
@@ -5808,7 +4634,7 @@ document.getElementById("classify-list").addEventListener("click", function(e){
 function renderTagMgmt(){
   var wrap = document.getElementById("tag-mgmt");
   var tags = sortedTags();
-  if(!tags.length){ wrap.innerHTML = '<p class="setup-note">還沒有標籤：在主頁長按影片，點最下面一列的「＋」建立。</p>'; return; }
+  if(!tags.length){ wrap.innerHTML = '<p class="setup-note">還沒有標籤：在主頁播放器下面那支的標籤列，點「＋」建立。</p>'; return; }
   wrap.innerHTML = tags.map(function(t){
     return '<div class="tagmgmt-row" data-tag="'+esc(t.name)+'">'+
       '<input type="text" value="'+esc(t.name)+'" aria-label="標籤名稱">'+
@@ -5853,211 +4679,168 @@ function render(){
   renderPlayPick(); renderFilters(); renderHome(); renderClassifyList(); renderTagMgmt(); renderNotices(); applyView();
 }
 
-/* ---------- 主頁：一次一支，上下滑換下一支 ---------- */
-function sectionHTML(p){
-  var d = BYID[p.id];
-  return '<section class="post" data-id="'+esc(p.id)+'">'+
-    '<div class="embed-wrap" data-embed="'+esc(p.id)+'"><img class="post-photo" src="'+esc(ytThumb(vid(d)))+'" alt="" loading="lazy" draggable="false"></div>'+
-    '<div class="ov">'+
-    '<div class="ov-info"><b>'+esc(d.name)+'</b>　'+esc(catOf(d))+' · '+ms(d.s)+'–'+ms(d.e)+'（'+lenText(clipLen(d))+'，播完從頭重播）<div class="ov-note">'+esc(d.note)+'</div></div>'+
-    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
-    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>'+
-    '<div class="ov-row ov-line"><div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div>'+
-    '<a class="ov-btn" data-act="ov-yt" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">在 YouTube 開啟</a>'+
-    '<button class="ov-btn" type="button" data-act="ov-del">刪除這支</button></div>'+
-    '</div></section>';
+/* ---------- 主頁：上面播放器，下面是這支的資料和接下來的清單 ---------- */
+var nowId = null, homeShown = 0;
+function homeItemHTML(id){
+  var p = findPost(state, id), d = BYID[id];
+  if(!p || !d) return "";
+  var tags = (p.tags&&p.tags.length)
+    ? p.tags.map(function(t){return '<span class="tagpill">#'+esc(t)+'</span>';}).join("")
+    : '<span class="tagpill none">待分類</span>';
+  return '<div class="list-item'+(id===nowId?" playing":"")+'" data-id="'+esc(id)+'">'+
+    '<button class="list-main" type="button" data-act="load"><span class="thumb"><img src="'+esc(ytThumb(d.id))+'" alt="" loading="lazy"></span><span class="list-text">'+
+    '<span class="who">'+esc(d.name)+'</span>'+
+    '<div class="meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+'</div>'+
+    '<div class="ltags">'+tags+'</div></span></button></div>';
 }
-function mountSections(feed, ids){
-  var holder = document.createElement("div");
-  holder.innerHTML = ids.map(function(id){ return findPost(state, id); }).filter(Boolean).map(sectionHTML).join("");
-  var added = Array.prototype.slice.call(holder.children);
-  added.forEach(function(sec){
-    feed.appendChild(sec);
-    var post = findPost(state, sec.getAttribute("data-id"));
-    bindTagRow(sec, post);
-    sec.dataset.tagsig = tagSig(post);
-    bindLongPress(sec);
-    bindOvActs(sec, post);
-  });
-  return added;
-}
-function appendMore(){
-  var feed = document.getElementById("feed");
-  if(!state.posts.length || !feed.querySelector(".post")) return;
-  var ids = feedBatch(state, homeOrder, FEED_BATCH, null, null, homeTags);
-  homeOrder = homeOrder.concat(ids);
-  mountSections(feed, ids);
-}
-function clearFeed(feed){
-  Array.prototype.slice.call(feed.children).forEach(function(n){ if(n.id!=="player-layer") n.remove(); });
+function moreHome(){
+  if(homeShown >= homeOrder.length) return;
+  var next = homeOrder.slice(homeShown, homeShown + HOME_BATCH);
+  homeShown += next.length;
+  document.getElementById("home-list").insertAdjacentHTML("beforeend", next.map(homeItemHTML).join(""));
 }
 function renderHome(){
-  var feed = document.getElementById("feed");
-  endView();
-  current = null;
-  var homeView = document.getElementById("view-home");
-  homeView.classList.add("bare");
-  layerOff(true);
-  pausePlayer();
-  clearFeed(feed);
-  function empty(h1, p, btn){
-    var div = document.createElement("div");
-    div.className = "empty";
-    div.innerHTML = '<div class="big">苗振</div><h1>'+h1+'</h1><p>'+p+'</p>'+(btn||"");
-    feed.appendChild(div);
-  }
-  if(!state.posts.length){
-    empty("動作都刪掉了", "可以用分類頁的「備份匯出／匯入」把之前的備份匯回來。");
+  homeOrder = homeOrder.filter(function(id){ var p = findPost(state, id); return p && !p.archivedAt; });
+  var list = document.getElementById("home-list");
+  homeShown = 0;
+  list.innerHTML = "";
+  var pick = homeTags.length ? "（只放："+homeTags.map(keyLabel).join("、")+"）" : "";
+  document.getElementById("next-title").textContent = "清單 "+homeOrder.length+" 支"+pick+"：點一張放進播放器";
+  if(!homeOrder.length){
+    list.innerHTML = '<div class="no-result">'+(state.posts.length ? "選的分類沒有影片，到「分類」頁換一個。" : "沒有影片。可以到「分類」頁用「備份匯出／匯入」把之前的備份匯回來。")+'</div>';
     return;
   }
-  homeOrder = homeOrder.filter(function(id){ var p = findPost(state, id); return !!p && isPlayable(p); });
-  if(homeOrder.length < FEED_BATCH) homeOrder = homeOrder.concat(feedBatch(state, homeOrder, FEED_BATCH, null, null, homeTags));
-  if(homeTags.length && !homeOrder.length){
-    empty("選的分類裡目前沒有能播的影片", homeTags.map(function(k){ return esc(keyLabel(k)); }).join("、"),
-      '<div class="row"><button class="btn primary" id="empty-all" type="button">改回播全部</button></div>');
-    document.getElementById("empty-all").addEventListener("click", function(){ setHomeTags([]); homeDirty = false; renderHome(); });
-    return;
-  }
-  if(!activePosts().length && !homeOrder.length){ empty("影片都在封存裡", "到「分類」頁點「封存」篩選，可以把想看的移回來。"); return; }
-  if(!homeOrder.length){ empty("目前沒有播得了的影片", "到「分類」頁看每支的原因，可以點一下再試。"); return; }
-  homeView.classList.remove("bare");
-  mountSections(feed, homeOrder);
-  settleSoon(0);
+  moreHome();
+  if(nowId) showNow(nowId);
 }
-
-/* ---------- 滑動：滑的時候播放器先藏起來（看到縮圖跟著動），停下來才在這支播 ---------- */
-var settleTimer = null;
-function settleSoon(ms2){ clearTimeout(settleTimer); settleTimer = setTimeout(settle, ms2==null ? 160 : ms2); }
-function secAtScroll(){
-  var feed = document.getElementById("feed");
-  var idx = Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
-  var secs = feed.querySelectorAll(".post");
-  return secs[Math.min(secs.length-1, idx)] || null;
-}
-function settle(){
-  if(view!=="home") return;
-  var sec = secAtScroll();
-  if(!sec) return;
-  var feed = document.getElementById("feed");
-  if(Math.abs(sec.offsetTop - feed.scrollTop) > 4){ settleSoon(); return; }   // 還沒對齊（慣性還在滑）
-  activate(sec);
-}
-var lastScrollTop = 0;
-document.getElementById("feed").addEventListener("scroll", function(){
-  var feed = this;
-  lastScrollTop = feed.scrollTop;
-  if(feed.scrollTop + feed.clientHeight*3 >= feed.scrollHeight) appendMore();
-  if(uiShownTop!==null){
-    var typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
-    if(!typing && Math.abs(feed.scrollTop - uiShownTop) > 40) hideUi();
-  }
-  settleSoon();
+document.getElementById("home-scroll").addEventListener("scroll", function(){
+  if(this.scrollTop + this.clientHeight*2 >= this.scrollHeight) moreHome();
 }, {passive:true});
-window.addEventListener("resize", function(){ if(current) placeLayer(current.sec); settleSoon(); });
-
-/* ---------- 長按 0.7 秒叫出標籤列和按鈕；點一下暫停／繼續 ---------- */
-var longPressAt = 0;
-function bindLongPress(sec){
-  var wrap = sec.querySelector("[data-embed]");
-  var timer = null, sx = 0, sy = 0;
-  function cancel(){ clearTimeout(timer); timer = null; }
-  wrap.addEventListener("touchstart", function(e){
-    var t = e.touches && e.touches[0];
-    sx = t ? t.clientX : 0; sy = t ? t.clientY : 0;
-    cancel();
-    if(e.touches && e.touches.length > 1) return;
-    timer = setTimeout(function(){ timer = null; longPressAt = Date.now(); showUi(); }, 700);
-  }, {passive:true});
-  wrap.addEventListener("touchmove", function(e){
-    var t = e.touches && e.touches[0];
-    if(t && (Math.abs(t.clientX-sx) > 10 || Math.abs(t.clientY-sy) > 10)) cancel();
-  }, {passive:true});
-  wrap.addEventListener("touchend", cancel);
-  wrap.addEventListener("touchcancel", cancel);
-  wrap.addEventListener("contextmenu", function(e){ e.preventDefault(); longPressAt = Date.now(); showUi(); });
-}
-var uiShownTop = null, uiShownAt = 0;
-function showUi(){
-  document.getElementById("view-home").classList.add("show-ui");
-  uiShownTop = document.getElementById("feed").scrollTop;
-  uiShownAt = Date.now();
-}
-function hideUi(){
-  document.getElementById("view-home").classList.remove("show-ui");
-  uiShownTop = null;
-  if(armedOvDelete){
-    var b = document.querySelector('#feed .post[data-id="'+armedOvDelete+'"] [data-act="ov-del"]');
-    if(b){ b.textContent = "刪除這支"; b.classList.remove("armed"); }
-    armedOvDelete = null;
-  }
-}
-function uiShown(){ return document.getElementById("view-home").classList.contains("show-ui"); }
-document.getElementById("feed").addEventListener("click", function(e){
-  var t = e.target;
-  if(t && t.closest && t.closest(".ov, button, a, input")) return;
-  if(Date.now() - longPressAt < 700) return;   // 長按放開時的那一下不算
-  if(uiShown()){ if(Date.now() - uiShownAt >= 600) hideUi(); return; }
-  var sec = t && t.closest ? t.closest(".post") : null;
-  if(sec && current && current.sec===sec) togglePause();
+document.getElementById("home-list").addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target.closest('[data-act="load"]') : null;
+  if(!t) return;
+  var item = t.closest(".list-item");
+  if(item) loadClip(item.getAttribute("data-id"));
 });
-function bindOvActs(sec, post){
-  var yt = sec.querySelector('[data-act="ov-yt"]');
-  yt.addEventListener("click", function(){ markStrong(sec, "open"); pausePlayer(); });
-  var del = sec.querySelector('[data-act="ov-del"]');
-  del.addEventListener("click", function(){
-    var id = post.id;
-    if(armedOvDelete===id){
-      armedOvDelete = null;
-      if(current && current.id===id){ current.tag = true; endView(); current = null; }
-      state.posts = state.posts.filter(function(p){ return p.id!==id; });
-      homeOrder = homeOrder.filter(function(x){ return x!==id; });
-      hideUi();
-      removeSections(id);
-      save(); renderFilters();
-      toast("已刪除");
-    }else{
-      armedOvDelete = id;
-      del.textContent = "再按一次刪除";
-      del.classList.add("armed");
-      setTimeout(function(){ if(armedOvDelete===id){ armedOvDelete = null; del.textContent = "刪除這支"; del.classList.remove("armed"); } }, 3500);
-    }
-  });
+
+/* 點卡片：只把這支放進播放器（一般的 YouTube 嵌入），不自動播；使用者自己點播放鍵，才會有聲音、整支播完 */
+function setPlayer(id){
+  var box = document.getElementById("player-frame");
+  box.innerHTML = "";
+  if(!id) return;
+  var d = BYID[id];
+  var f = document.createElement("iframe");
+  f.src = ytEmbed(d);
+  f.title = d.name;
+  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  f.setAttribute("allow", "encrypted-media; picture-in-picture");
+  f.setAttribute("allowfullscreen", "");
+  box.appendChild(f);
 }
-/* 主頁一直輪播，同一支可能出現好幾次：全部拿掉，接著播停住的那一格 */
-function removeSections(id){
-  var feed = document.getElementById("feed");
-  var top = feed.scrollTop;
-  Array.prototype.forEach.call(feed.querySelectorAll('.post[data-id="'+id+'"]'), function(s2){
-    if(current && current.sec===s2){ endView(); current = null; }
-    s2.remove();
+/* 離開主頁或畫面被收起來：重新放一次同一支，聲音就停（不用 YouTube 的控制程式） */
+function stopPlayer(){ if(nowId) setPlayer(nowId); }
+function loadClip(id){
+  if(!findPost(state, id)) return;
+  endView();
+  nowId = id;
+  setPlayer(id);
+  showNow(id);
+  Array.prototype.forEach.call(document.querySelectorAll("#home-list .list-item"), function(el){
+    el.classList.toggle("playing", el.getAttribute("data-id")===id);
   });
-  if(!feed.querySelector(".post")){ renderHome(); return; }
-  if(feed.querySelectorAll(".post").length < 3) appendMore();
-  var h = feed.clientHeight || 1;
-  feed.scrollTop = Math.round(top / h) * h;
-  settleSoon(0);
+  document.getElementById("home-scroll").scrollTop = 0;
+  startView(id);
+}
+function showNow(id){
+  var sec = document.getElementById("now");
+  var p = id ? findPost(state, id) : null;
+  if(!p){ sec.hidden = true; sec.setAttribute("data-id", ""); return; }
+  var d = BYID[id];
+  sec.hidden = false;
+  sec.setAttribute("data-id", id);
+  sec.innerHTML =
+    '<div class="now-name">'+esc(d.name)+'</div>'+
+    '<div class="now-meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+' · 整支播，點播放器的播放鍵開始</div>'+
+    (d.note ? '<div class="now-note">'+esc(d.note)+'</div>' : '')+
+    '<div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div>'+
+    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
+    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>'+
+    '<div class="now-btns">'+
+    '<a class="yt-link" data-act="now-yt" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">在 YouTube 開啟</a>'+
+    '<button class="arc-btn" type="button" data-act="now-arc">封存</button>'+
+    '<button class="del-btn" type="button" data-act="now-del">刪除這支</button></div>';
+  delete sec.dataset.bound;
+  bindTagRow(sec, p);
+  sec.dataset.tagsig = tagSig(p);
+}
+var armedNowDelete = null;
+document.getElementById("now").addEventListener("click", function(e){
+  var sec = this, id = sec.getAttribute("data-id");
+  var t = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
+  if(!t || !id) return;
+  var act = t.getAttribute("data-act");
+  if(act==="now-yt"){ if(current && current.id===id) current.open = true; return; }
+  if(act==="now-arc"){
+    var post = findPost(state, id);
+    if(!post) return;
+    endView();
+    post.archivedAt = Date.now();
+    save(); toast("已封存，不會在主頁出現；到分類頁「封存」可以移回");
+    nextAfter(id);
+    return;
+  }
+  if(act==="now-del"){
+    if(armedNowDelete===id){
+      armedNowDelete = null;
+      endView();
+      state.posts = state.posts.filter(function(p){ return p.id!==id; });
+      save(); toast("已刪除");
+      nextAfter(id);
+    }else{
+      armedNowDelete = id;
+      t.textContent = "確定？"; t.classList.add("armed");
+      setTimeout(function(){ if(armedNowDelete===id){ armedNowDelete = null; t.textContent = "刪除這支"; t.classList.remove("armed"); } }, 3500);
+    }
+    return;
+  }
+  // 加或拿掉標籤後，清單上這張的標籤跟著改
+  if(t.classList.contains("tagchip") || act==="submit-tag"){
+    setTimeout(function(){
+      var el = document.querySelector('#home-list .list-item[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
+      if(el){ var h = document.createElement("div"); h.innerHTML = homeItemHTML(id); if(h.firstChild) el.replaceWith(h.firstChild); }
+    }, 0);
+  }
+});
+/* 封存或刪除目前這支：放下一支（不自動播） */
+function nextAfter(id){
+  var i = homeOrder.indexOf(id);
+  homeOrder = homeOrder.filter(function(x){ return x!==id; });
+  nowId = null;
+  renderFilters();
+  renderHome();
+  var nextId = homeOrder[Math.max(0, Math.min(i, homeOrder.length-1))];
+  if(nextId) loadClip(nextId); else { setPlayer(null); showNow(null); }
 }
 
-/* ---------- 觀看紀錄 ---------- */
+/* ---------- 觀看紀錄：網頁看不到 YouTube 播到哪，只記這支在播放器裡停了多久 ---------- */
 var current = null;
 var MAX_DWELL = 600;
-/* 還沒分類的：播的時候底部標籤列一直亮著，不用長按就能分類 */
-function pinFresh(sec){ var post = findPost(state, sec.getAttribute("data-id")); if(post && !(post.tags && post.tags.length)) sec.classList.add("pin-ui"); }
-function unpinFresh(sec){ if(sec) sec.classList.remove("pin-ui"); }
-function markStrong(sec, kind){ if(current && current.sec===sec) current[kind] = true; }
+function markStrong(sec, kind){ if(current && current.id===sec.getAttribute("data-id")) current[kind] = true; }
+function startView(id){
+  endView();
+  current = {id:id, start:Date.now(), shownAt:Date.now(), played:0, loops:0, sound:false, tag:false, open:false};
+}
 function viewEvent(c, now){
   var post = findPost(state, c.id);
   if(!post) return null;
-  var strong = c.sound || c.tag || c.open;
-  if(!c.shownAt && !strong) return null;
-  var dwell = c.shownAt ? Math.min(MAX_DWELL, Math.max(0, (now - c.shownAt)/1000)) : 0;
-  return {id:c.id, t:c.start, secs:c.played>0 ? Math.min(MAX_DWELL, c.played) : dwell,
-    duration:clipLen(BYID[c.id]), loops:c.loops, sound:c.sound, tag:c.tag, open:c.open};
+  var dwell = Math.min(MAX_DWELL, Math.max(0, (now - c.shownAt)/1000));
+  return {id:c.id, t:c.start, secs:dwell, duration:0, loops:0, sound:false, tag:c.tag, open:c.open};
 }
 function endView(){
   if(!current || current.ended) return;
   var c = current;
   c.ended = true;
+  current = null;
   var hadWatching = !!state.watching;
   delete state.watching;
   var ev = viewEvent(c, Date.now());
@@ -6073,186 +4856,13 @@ setInterval(function(){
   save();
 }, 4000);
 document.addEventListener("visibilitychange", function(){
-  if(document.hidden){ endView(); flushSave(); pausePlayer(); }
-  else if(view==="home"){ if(current) current = null; settleSoon(0); }
+  if(document.hidden){ endView(); flushSave(); }
+  else if(view==="home" && nowId && findPost(state, nowId)) startView(nowId);
 });
 window.addEventListener("pagehide", function(){ endView(); flushSave(); });
 
-/* ---------- YouTube 播放器：整頁只有一個，換支時 loadVideoById，只播 s–e，播完從 s 重播 ---------- */
-var player = null, playerReady = false, apiState = "idle", pending = null;
-var soundOn = false, soundCheck = null;
-function layerOff(){
-  document.getElementById("player-layer").classList.add("off");
-  Array.prototype.forEach.call(document.querySelectorAll("#feed .post.live"), function(s){ s.classList.remove("live"); });
-}
-function layerOn(){
-  if(view!=="home" || !current) return;
-  document.getElementById("player-layer").classList.remove("off");
-  current.sec.classList.add("live");
-}
-/* 把播放器移到這張卡片正下面（只改位置，不搬動元素，YouTube 不會重新載入） */
-function placeLayer(sec){
-  var l = document.getElementById("player-layer"), feed = document.getElementById("feed");
-  l.style.top = sec.offsetTop + "px";
-  l.style.height = (feed.clientHeight || sec.offsetHeight) + "px";
-}
-function loadApi(){
-  if(apiState!=="idle") return;
-  apiState = "loading";
-  window.onYouTubeIframeAPIReady = makePlayer;
-  var s = document.createElement("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  s.async = true;
-  s.onerror = function(){ apiFailed("連不到 YouTube，檢查網路後重新打開"); };
-  document.head.appendChild(s);
-  setTimeout(function(){ if(apiState==="loading") apiFailed("YouTube 播放器 20 秒都沒載入，檢查網路後重新打開"); }, 20000);
-}
-function apiFailed(msg){
-  apiState = "failed";
-  toast(msg+"；長按影片可以在 YouTube 開", 8000);
-}
-function makePlayer(){
-  if(player) return;
-  var d = pending ? BYID[pending.id] : DATA[0];
-  player = new YT.Player("yt-player", {
-    width:"100%", height:"100%", videoId:vid(d), host:"https://www.youtube.com",
-    playerVars:{autoplay:1, mute:1, playsinline:1, start:d.s, end:d.e, rel:0, controls:0, disablekb:1, fs:0, iv_load_policy:3, modestbranding:1, origin:location.origin},
-    events:{onReady:onReady, onStateChange:onState, onError:onYtError}
-  });
-  apiState = "ready";
-  var f = document.querySelector("#player-layer iframe");
-  if(f){
-    f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-    f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
-    f.setAttribute("allowfullscreen", "");
-  }
-}
-function onReady(){
-  playerReady = true;
-  var f = player.getIframe && player.getIframe();
-  if(f){ f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin"); f.style.pointerEvents = "none"; }
-  player.mute();
-  if(pending){ var c = pending; pending = null; if(current===c) loadInto(c, true); }
-}
-function loadInto(c, first){
-  var d = BYID[c.id];
-  c.loadedAt = Date.now();
-  if(first && player.getVideoData && player.getVideoData().video_id===vid(d)){ player.seekTo(d.s, true); player.playVideo(); }
-  else player.loadVideoById({videoId:vid(d), startSeconds:d.s, endSeconds:d.e});
-  if(soundOn){ player.unMute(); player.setVolume(100); } else player.mute();
-  clearTimeout(soundCheck);
-  // 有聲音時 iPhone 可能不讓它自己播：2.5 秒還沒開始播，就改回靜音播，右上角再出現「開聲音」
-  soundCheck = setTimeout(function(){
-    if(current!==c || !playerReady) return;
-    var st = player.getPlayerState();
-    if(st!==1 && st!==3 && !c.userPaused){
-      if(soundOn){ soundOn = false; player.mute(); }
-      player.playVideo();
-    }
-  }, 2500);
-}
-function activate(sec){
-  if(current && current.sec===sec && !current.ended){
-    if(playerReady && current.shownAt){ layerOn(); if(!current.userPaused) player.playVideo(); }
-    return;
-  }
-  if(current) unpinFresh(current.sec);
-  document.getElementById("flash").classList.remove("hold","show");
-  endView();
-  hideUi();
-  pinFresh(sec);
-  var id = sec.getAttribute("data-id");
-  var post = findPost(state, id);
-  if(!post) return;
-  current = {sec:sec, id:id, start:Date.now(), shownAt:0, played:0, lastT:null, loops:0, lastLoopAt:0, sound:false, tag:false, open:false, userPaused:false};
-  if(sec.dataset.tagsig!==tagSig(post) && sec.querySelector(".newtag-row").hidden){
-    sec.querySelector(".tagrow").innerHTML = tagRowHTML(post);
-    bindTagRow(sec, post);
-    sec.dataset.tagsig = tagSig(post);
-  }
-  layerOff();
-  placeLayer(sec);
-  if(apiState==="failed") return;
-  if(!playerReady){ pending = current; loadApi(); return; }
-  loadInto(current, false);
-}
-function pausePlayer(){ if(playerReady){ try{ player.pauseVideo(); }catch(e){} } }
-function togglePause(){
-  if(!playerReady || !current) return;
-  var st = player.getPlayerState();
-  if(st===1 || st===3){ current.userPaused = true; player.pauseVideo(); flash("暫停", true); }
-  else{ current.userPaused = false; player.playVideo(); flash("▶"); }
-}
-function loopBack(c){
-  var d = BYID[c.id];
-  if(Date.now() - c.lastLoopAt > 800){ c.loops++; c.lastLoopAt = Date.now(); }
-  c.lastT = d.s;
-  player.seekTo(d.s, true);
-  player.playVideo();
-}
-function onState(e){
-  var c = current;
-  if(!c || c.ended) return;
-  var vd = player.getVideoData ? player.getVideoData() : null;
-  if(vd && vd.video_id && vd.video_id!==vid(BYID[c.id])) return;   // 還是上一支的事件
-  if(e.data===1 || e.data===2 || e.data===3 || e.data===5) layerOn();   // 這支已經在播放器裡（播放、暫停、緩衝、待播）：蓋上播放器，不再只看縮圖
-  if(e.data===1){
-    if(!c.shownAt) c.shownAt = Date.now();
-    if(!c.userPaused) document.getElementById("flash").classList.remove("hold");
-  }else if(e.data===0){
-    loopBack(c);
-  }
-}
-/* 量實際播了幾秒；播到 e 就回 s（endSeconds 有時不準，所以自己也盯著） */
-setInterval(function(){
-  var c = current;
-  if(!playerReady || !c || c.ended || view!=="home") return;
-  if(player.getPlayerState()!==1) return;
-  var vd = player.getVideoData ? player.getVideoData() : null;
-  if(vd && vd.video_id && vd.video_id!==vid(BYID[c.id])) return;
-  var d = BYID[c.id], t = player.getCurrentTime();
-  if(t >= d.e - 0.15){ if(c.lastT!=null && t > c.lastT && t - c.lastT < 1.5) c.played += t - c.lastT; loopBack(c); return; }
-  if(t < d.s - 1.5){ player.seekTo(d.s, true); c.lastT = d.s; return; }
-  if(c.lastT!=null){ var dt = t - c.lastT; if(dt>0 && dt<1.5) c.played += dt; }
-  c.lastT = t;
-}, 250);
-var YT_ERR = {2:"影片代碼不對", 5:"播放器出錯", 100:"影片不存在或被設成私人", 101:"影片作者不允許在別的網頁播", 150:"影片作者不允許在別的網頁播", 153:"播放器設定錯誤（153）"};
-function onYtError(e){
-  var c = current;
-  if(!c || c.ended) return;
-  var post = findPost(state, c.id);
-  var code = Number(e && e.data);
-  if(post){
-    var n = (post.bad && post.bad.n ? post.bad.n : 0) + 1;
-    post.bad = {why:(YT_ERR[code] || "播不了（代碼 "+code+"）")+(n>1?"，已試 "+n+" 次":"")+"，每次打開和每 10 分鐘自動再試", at:Date.now(), n:n};
-    save();
-  }
-  var id = c.id;
-  endView(); current = null;
-  homeOrder = homeOrder.filter(function(x){ return x!==id; });
-  toast("這支播不了，已跳過；原因寫在分類頁", 4000);
-  removeSections(id);
-  if(view==="classify") renderClassifyList();
-}
-/* 沒有「開聲音」鈕：iPhone 規定一開始只能靜音自動播，所以碰一下畫面（點、滑、長按都算）就打開聲音，之後換支也保持有聲 */
-function soundUp(){
-  soundOn = true;
-  if(!playerReady) return;
-  try{
-    if(!player.isMuted()) return;
-    player.unMute(); player.setVolume(100);
-    var c = current;
-    // iPhone 若因為開聲音把影片停掉：改回靜音繼續播，下次碰畫面再試
-    setTimeout(function(){
-      if(!c || c!==current || c.userPaused) return;
-      var st = player.getPlayerState();
-      if(st===2){ soundOn = false; player.mute(); player.playVideo(); }
-    }, 1200);
-  }catch(e){}
-}
-["touchend","click"].forEach(function(n){ document.addEventListener(n, soundUp, true); });
-
 render();
+if(homeOrder.length) loadClip(homeOrder[0]); else showNow(null);
 })();
 </script>
 </body>
