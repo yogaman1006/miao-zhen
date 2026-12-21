@@ -197,15 +197,16 @@ nav.bottom .badge{
 .player-frame{height:min(60dvh,calc((100vw - 24px)*16/9));aspect-ratio:9/16;max-width:100%;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .player-frame iframe{display:block;width:100%;height:100%;border:0}
 #home-scroll{flex:1;min-height:0;overflow-y:auto;padding:4px 16px 24px;overscroll-behavior:contain}
-.now{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:12px}
-.now .now-name{font-size:21px;font-weight:800;line-height:1.35}
+.now{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px 12px;margin-bottom:10px}
+.now .now-name{font-size:20px;font-weight:800;line-height:1.3}
 .now .now-meta{color:var(--muted);font-size:16px;margin-top:2px}
-.now .now-note{font-size:17px;margin-top:4px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.now .tagrow{margin-top:8px}
+.now .now-note{font-size:17px;margin-top:2px;word-break:break-word;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.now .now-line{display:flex;gap:8px;align-items:center;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;margin-top:8px}
+.now .now-line::-webkit-scrollbar{display:none}
+.now .now-line>a,.now .now-line>button{flex:none}
+.now .tagrow{flex:none;overflow:visible;padding:0}
 .now .tagchip{min-height:44px;padding:6px 14px;font-size:17px}
-.now .now-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.now .now-btns a,.now .now-btns button{min-height:44px}
-.next-title{font-size:20px;margin:6px 0 10px}
+.next-title{font-size:18px;margin:4px 0 8px}
 .list-item.playing .list-main{border:2px solid var(--accent)}
 @media (min-width:720px){#home-scroll{max-width:640px;margin:0 auto;width:100%}}
 </style>
@@ -4761,15 +4762,15 @@ function showNow(id){
   sec.setAttribute("data-id", id);
   sec.innerHTML =
     '<div class="now-name">'+esc(d.name)+'</div>'+
-    '<div class="now-meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+' · 整支播，點播放器的播放鍵開始</div>'+
+    '<div class="now-meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+' · 點播放鍵開始</div>'+
     (d.note ? '<div class="now-note">'+esc(d.note)+'</div>' : '')+
-    '<div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div>'+
-    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
-    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>'+
-    '<div class="now-btns">'+
+    '<div class="now-line">'+
     '<a class="yt-link" data-act="now-yt" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">在 YouTube 開啟</a>'+
     '<button class="arc-btn" type="button" data-act="now-arc">封存</button>'+
-    '<button class="del-btn" type="button" data-act="now-del">刪除這支</button></div>';
+    '<button class="del-btn" type="button" data-act="now-del">刪除這支</button>'+
+    '<div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div></div>'+
+    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
+    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>';
   delete sec.dataset.bound;
   bindTagRow(sec, p);
   sec.dataset.tagsig = tagSig(p);
