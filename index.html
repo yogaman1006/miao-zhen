@@ -146,6 +146,12 @@ nav.bottom .badge{
   max-width:92vw;text-align:center;
 }
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* 刪除後的「復原」列：一鍵刪、8 秒內可以復原 */
+#undo-bar{position:fixed;left:12px;right:12px;bottom:calc(92px + var(--bottom-pad));z-index:61;display:flex;align-items:center;gap:12px;
+  background:var(--text);color:var(--bg);border-radius:16px;padding:8px 8px 8px 16px;font-size:17px;font-weight:700;max-width:616px;margin:0 auto}
+#undo-bar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#undo-bar button{flex:none;min-height:48px;padding:8px 20px;border-radius:12px;background:var(--bg);color:var(--text);font-size:18px;font-weight:800}
+#home-list .item-btns{justify-content:center}
 @media (min-width:720px){
   .filters,.searchbar,header{max-width:640px;margin:0 auto;width:100%}
   nav.bottom{max-width:640px;margin:0 auto;width:100%}
@@ -260,6 +266,7 @@ nav.bottom .badge{
   <div class="foot-notes">
     <p>只收 YouTube Shorts（短影片），沒有剪，整支播。</p>
     <p>點清單的卡片只會換播放器，要再點播放鍵才開始播，這樣才有聲音。</p>
+    <p>刪除按一下就刪，8 秒內可以按「復原」救回來。</p>
     <p>9 支會員專屬影片沒有放。</p>
     <p>標題沒寫器材或部位的動作，分類可能還有漏。</p>
   </div>
@@ -283,6 +290,7 @@ nav.bottom .badge{
   </div>
 </div>
 
+<div id="undo-bar" role="status" hidden><span id="undo-text"></span><button id="undo-btn" type="button">復原</button></div>
 <div id="toast" role="status"></div>
 <script>
 /* 苗振動作庫 V4：只收 Shorts，整支播；播放器是一般的 YouTube 嵌入，不自動播、不靜音、不剪，點播放鍵才播（才有聲音）。
@@ -3947,7 +3955,7 @@ var DATA = [
   "note": "Jeff Nippard Shorts（英文）：Everyone Is Still Confused About Triceps Training"
  }
 ];
-var APP_VERSION = "苗振動作庫 V4（457 支 Shorts：苗振 419＋Jeff Nippard 38，整支播）";
+var APP_VERSION = "苗振動作庫 V4.1（457 支 Shorts：苗振 419＋Jeff Nippard 38，整支播）";
 var SRCS = ["苗振","Jeff Nippard"];
 var PARTS = ["肩-前束","肩-中束","肩-後束","肩-整體","背-背闊","背-上背","背-下背","臂-二頭長頭","臂-二頭短頭","臂-肱肌","臂-二頭","臂-三頭長頭","臂-三頭外側頭","臂-三頭","臂-前臂","胸-上胸","胸-中胸","胸-下胸","其他"];
 var EQUIPS = ["小飛鳥","龍門架","繩索","啞鈴","引體向上","雙槓臂屈伸","其他"];
@@ -4618,20 +4626,7 @@ document.getElementById("classify-list").addEventListener("click", function(e){
     save(); renderFilters(); renderPlayPick();
     return;
   }
-  if(act==="del"){
-    if(armedDelete===id){
-      state.posts = state.posts.filter(function(p){return p.id!==id;});
-      homeOrder = homeOrder.filter(function(x){return x!==id;});
-      homeDirty = true;
-      if(nowId===id){ endView(); nowId = null; }
-      armedDelete = null; save(); renderFilters(); renderPlayPick(); renderTagMgmt(); toast("已刪除");
-    }else{
-      armedDelete = id;
-      t.textContent = "確定？";
-      t.classList.add("armed");
-      setTimeout(function(){ if(armedDelete===id){ armedDelete=null; t.textContent="刪除"; t.classList.remove("armed"); } }, 3500);
-    }
-  }
+  if(act==="del"){ deletePost(id); }
 });
 function renderTagMgmt(){
   var wrap = document.getElementById("tag-mgmt");
@@ -4693,7 +4688,8 @@ function homeItemHTML(id){
     '<button class="list-main" type="button" data-act="load"><span class="thumb"><img src="'+esc(ytThumb(d.id))+'" alt="" loading="lazy"></span><span class="list-text">'+
     '<span class="who">'+esc(d.name)+'</span>'+
     '<div class="meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+'</div>'+
-    '<div class="ltags">'+tags+'</div></span></button></div>';
+    '<div class="ltags">'+tags+'</div></span></button>'+
+    '<div class="item-btns"><button class="del-btn" type="button" data-act="hdel" aria-label="刪除 '+esc(d.name)+'">刪除</button></div></div>';
 }
 function moreHome(){
   if(homeShown >= homeOrder.length) return;
@@ -4719,10 +4715,56 @@ document.getElementById("home-scroll").addEventListener("scroll", function(){
   if(this.scrollTop + this.clientHeight*2 >= this.scrollHeight) moreHome();
 }, {passive:true});
 document.getElementById("home-list").addEventListener("click", function(e){
-  var t = e.target && e.target.closest ? e.target.closest('[data-act="load"]') : null;
+  var t = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
   if(!t) return;
   var item = t.closest(".list-item");
-  if(item) loadClip(item.getAttribute("data-id"));
+  if(!item) return;
+  var id = item.getAttribute("data-id");
+  if(t.getAttribute("data-act")==="hdel") deletePost(id);
+  else loadClip(id);
+});
+
+/* ---------- 一鍵刪除：不用再按確定，刪完 8 秒內可以按「復原」 ---------- */
+var lastDel = null, undoTimer = null;
+function deletePost(id){
+  var idx = -1;
+  state.posts.forEach(function(p, i){ if(p.id===id) idx = i; });
+  if(idx<0) return;
+  var post = state.posts[idx], wasNow = nowId===id, homeIdx = homeOrder.indexOf(id);
+  if(wasNow) endView();
+  state.posts.splice(idx, 1);
+  lastDel = {post:post, idx:idx, homeIdx:homeIdx, wasNow:wasNow && view==="home"};
+  if(wasNow && view==="home"){ save(); nextAfter(id); }
+  else{
+    if(wasNow){ nowId = null; setPlayer(null); showNow(null); }
+    if(homeIdx>=0){
+      homeOrder.splice(homeIdx, 1);
+      var el = document.querySelector('#home-list .list-item[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
+      if(el){ el.remove(); homeShown = Math.max(0, homeShown-1); }
+      document.getElementById("next-title").textContent = "清單 "+homeOrder.length+" 支"+(homeTags.length ? "（只放："+homeTags.map(keyLabel).join("、")+"）" : "")+"：點一張放進播放器";
+    }
+    save(); renderFilters();
+    if(view==="classify"){ renderPlayPick(); renderTagMgmt(); }
+  }
+  var d = BYID[id];
+  document.getElementById("undo-text").textContent = "已刪除："+(d ? d.name : "");
+  document.getElementById("undo-bar").hidden = false;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(function(){ document.getElementById("undo-bar").hidden = true; lastDel = null; }, 8000);
+}
+document.getElementById("undo-btn").addEventListener("click", function(){
+  clearTimeout(undoTimer);
+  document.getElementById("undo-bar").hidden = true;
+  var u = lastDel; lastDel = null;
+  if(!u || findPost(state, u.post.id)) return;
+  state.posts.splice(Math.min(u.idx, state.posts.length), 0, u.post);
+  if(u.homeIdx>=0 && homeOrder.indexOf(u.post.id)<0) homeOrder.splice(Math.min(u.homeIdx, homeOrder.length), 0, u.post.id);
+  save();
+  renderFilters();
+  if(view==="classify"){ renderPlayPick(); renderTagMgmt(); }
+  if(u.wasNow){ renderHome(); loadClip(u.post.id); }
+  else if(u.homeIdx>=0) renderHome();
+  toast("已復原");
 });
 
 /* 點卡片：只把這支放進播放器（一般的 YouTube 嵌入），不自動播；使用者自己點播放鍵，才會有聲音、整支播完 */
@@ -4775,7 +4817,6 @@ function showNow(id){
   bindTagRow(sec, p);
   sec.dataset.tagsig = tagSig(p);
 }
-var armedNowDelete = null;
 document.getElementById("now").addEventListener("click", function(e){
   var sec = this, id = sec.getAttribute("data-id");
   var t = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
@@ -4791,20 +4832,7 @@ document.getElementById("now").addEventListener("click", function(e){
     nextAfter(id);
     return;
   }
-  if(act==="now-del"){
-    if(armedNowDelete===id){
-      armedNowDelete = null;
-      endView();
-      state.posts = state.posts.filter(function(p){ return p.id!==id; });
-      save(); toast("已刪除");
-      nextAfter(id);
-    }else{
-      armedNowDelete = id;
-      t.textContent = "確定？"; t.classList.add("armed");
-      setTimeout(function(){ if(armedNowDelete===id){ armedNowDelete = null; t.textContent = "刪除這支"; t.classList.remove("armed"); } }, 3500);
-    }
-    return;
-  }
+  if(act==="now-del"){ deletePost(id); return; }
   // 加或拿掉標籤後，清單上這張的標籤跟著改
   if(t.classList.contains("tagchip") || act==="submit-tag"){
     setTimeout(function(){
