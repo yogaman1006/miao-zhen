@@ -197,37 +197,61 @@ nav.bottom .badge{
 .version-line{color:var(--muted);font-size:16px;padding:18px 16px 0}
 .foot-notes{color:var(--muted);font-size:17px;padding:6px 16px 0}
 .foot-notes p{margin:4px 0}
-/* 看影片：全螢幕一次一支，上下滑換支（scroll-snap）。影片上蓋四塊透明板接手指，只留正中間的播放鍵給 YouTube */
-#view-home{flex:1;min-height:0;position:relative;background:#000}
-#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#feed .post{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}
-#feed .empty{background:var(--bg);height:100%}
-.vframe{position:absolute;inset:0}
-.vframe .post-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:#000;-webkit-touch-callout:none;pointer-events:none}
-.yt-slot{position:absolute;inset:0;z-index:1}
-.yt-slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.catch{position:absolute;z-index:2;background:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-.c-top{left:0;right:0;top:0;height:calc(50% - 75px)}
-.c-bottom{left:0;right:0;bottom:0;height:calc(50% - 75px)}
-.c-left{left:0;top:calc(50% - 75px);height:150px;width:calc(50% - 75px)}
-.c-right{right:0;top:calc(50% - 75px);height:150px;width:calc(50% - 75px)}
-#feed .info{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 22px;z-index:3;color:#fff;pointer-events:none;text-shadow:0 1px 3px #000;line-height:1.4;background:linear-gradient(to bottom,rgba(0,0,0,.82),rgba(0,0,0,.55) 65%,rgba(0,0,0,0))}
-#feed .info b{display:block;font-size:20px}
-#feed .info span{font-size:16px;opacity:.9}
-#feed .side{position:absolute;right:10px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3;display:flex;flex-direction:column;gap:10px}
-.side-btn{min-width:72px;min-height:52px;border-radius:16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.4);color:#fff;font-size:17px;font-weight:800;padding:6px 10px}
-.side-btn.del{background:rgba(198,40,40,.88);border-color:rgba(198,40,40,.88)}
-#feed .panel{position:absolute;left:0;right:0;bottom:0;z-index:4;max-height:62%;overflow-y:auto;background:rgba(243,242,239,.98);color:var(--text);
-  border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:8px}
-#feed .panel .p-name{font-size:20px;font-weight:800}
-#feed .panel .p-meta{color:var(--muted);font-size:16px}
-#feed .panel .p-note{font-size:17px;word-break:break-word}
-#feed .panel .p-btns{display:flex;flex-wrap:wrap;gap:8px}
-#feed .panel .tagrow{flex-wrap:wrap;overflow:visible}
+/* 看影片畫面：影片撐滿；長按才出現的標籤列和按鈕疊在底部 */
+#view-home .post{position:relative;padding:0;gap:0;display:block;max-width:none;margin:0}
+#view-home .embed-wrap{position:absolute;inset:0;z-index:2;border:0;border-radius:0;background:#000;overflow:hidden;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#view-home .post.live .embed-wrap{background:transparent}
+#view-home .post.live .post-photo{opacity:0}
+/* YouTube 播放器只有一個，放在捲動區裡、壓在目前這支卡片的正下面，跟著卡片一起滑；
+   手指碰到的永遠是上面那層透明的卡片，所以上下滑、長按、點一下都歸這個網頁，不會被 YouTube 吃掉 */
+#player-layer{position:absolute;left:0;right:0;top:0;height:100%;z-index:1;pointer-events:none;background:#000;opacity:1;transition:opacity .15s}
+/* 換支時不把播放器變透明（iPhone 可能把看不見的影片當成不用播），改由上面那張卡片的縮圖蓋住，開始播才把卡片變透明 */
+#player-layer iframe,#yt-player{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+.ov{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:24px 10px calc(10px + env(safe-area-inset-bottom)) 10px;
+  background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,0));display:flex;flex-direction:column;gap:8px}
+.ov-row{display:flex;align-items:center;gap:8px}
+.ov .ov-info{color:#fff;font-size:17px;line-height:1.45;text-shadow:0 1px 2px #000}
+.ov .ov-info b{font-size:20px}
+.ov .ov-note{font-size:17px;word-break:break-word}
+.ov .ov-line{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ov .ov-line::-webkit-scrollbar{display:none}
+.ov .tagrow{flex:none;overflow:visible;padding:0}
+.ov .tagchip{min-height:44px;padding:6px 14px;font-size:17px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff}
+.ov .tagchip.on{background:rgba(255,255,255,.92);border-color:transparent;color:#1C1B19}
+.ov .tagchip.add{min-width:44px;padding:6px 0;border-style:dashed;color:#fff}
+.ov .newtag-row input{background:rgba(0,0,0,.6);border-color:rgba(255,255,255,.35)}
+.to-classify{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;width:44px;height:44px;border-radius:50%;
+  background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;font-size:22px;line-height:1}
+#view-home .ov,#view-home .to-classify{transition:opacity .25s}
+#view-home:not(.show-ui) .ov,#view-home:not(.show-ui) .to-classify{opacity:0;pointer-events:none}
+#view-home.bare .to-classify{opacity:1;pointer-events:auto;bottom:auto;top:calc(10px + env(safe-area-inset-top))}
+#view-home.bare #player-layer{visibility:hidden}
+.ov .ov-btn{min-height:44px;padding:6px 14px;border-radius:999px;font-size:16px;font-weight:800;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#fff;flex:none;text-decoration:none;display:inline-flex;align-items:center}
+.ov .ov-btn.armed{background:var(--danger);border-color:var(--danger)}
+.skip-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 20px;background:rgba(0,0,0,.5);color:#fff;font-size:20px;font-weight:800;opacity:0;pointer-events:none;
+  border-radius:16px;white-space:nowrap}
+.skip-flash.show{animation:skipflash 1.2s ease-out}
+.skip-flash.hold{opacity:1;animation:none}
+#view-home .post.pin-ui .ov{opacity:1;pointer-events:auto}
+@keyframes skipflash{0%{opacity:1}75%{opacity:1}100%{opacity:0}}
+#feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;position:relative}
+#feed .post{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+#feed .empty{background:var(--bg)}
+.ov .ov-btn.del{background:rgba(198,40,40,.9);border-color:rgba(198,40,40,.9)}
+.ov .tagrow{display:flex;gap:8px}
+/* 被 iPhone 停住聲音時：這一下讓手指直接點到 YouTube 播放器 */
+#player-layer.pass,#player-layer.pass iframe{pointer-events:auto}
+#view-home .post.pass .embed-wrap{pointer-events:none}
+.hint{position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:6;background:rgba(0,0,0,.62);color:#fff;border-radius:14px;padding:10px 14px;font-size:17px;font-weight:700;pointer-events:none;text-align:center}
+.mute-tip{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:5;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;pointer-events:none;white-space:nowrap}
+#view-home.show-ui .mute-tip{display:none}
 </style>
 </head>
 <body>
-<main id="view-home"><div id="feed" aria-live="polite"></div></main>
+<main id="view-home"><div id="feed" aria-live="polite"><div id="player-layer" class="off" aria-hidden="true"><div id="yt-player"></div></div></div>
+  <div class="skip-flash" id="flash"></div>
+  <div class="mute-tip" id="mute-tip" hidden>靜音播放中，點一下畫面開聲音</div>
+  <div class="hint" id="hint" hidden>長按畫面 0.7 秒，叫出刪除、標籤、分類</div></main>
 <section id="view-classify" hidden aria-label="分類頁">
   <header>
     <div class="logo">苗振 <span>動作庫</span></div>
@@ -251,7 +275,7 @@ nav.bottom .badge{
         <h2>標籤管理</h2>
         <div id="tag-mgmt"></div>
         <h2>推薦</h2>
-        <p class="setup-note">主頁依你的觀看排順序：很快滑掉的往後排，停留久的、加標籤的、點開 YouTube 的往前排，同標籤的跟著變，另外留兩成隨機。網頁看不到影片有沒有播完，所以只看停留時間。分數和觀看紀錄存在這支手機的瀏覽器，會跟備份一起匯出。</p>
+        <p class="setup-note">主頁依你的觀看排順序：很快滑掉的往後排，看完、重播、開聲音、加標籤、點開 YouTube 的往前排，同標籤的跟著變，另外留兩成隨機。分數和觀看紀錄存在這支手機的瀏覽器，會跟備份一起匯出。</p>
         <div class="row"><button class="btn danger" id="btn-reset-rec" type="button">重置推薦</button></div>
       </div>
     </details>
@@ -267,8 +291,8 @@ nav.bottom .badge{
   </div>
   <div class="foot-notes">
     <p>只收 YouTube Shorts（短影片），沒有剪，整支播。</p>
-    <p>主頁上下滑換一支；影片不會自己播，點畫面正中間的播放鍵才開始播，這樣才有聲音。</p>
-    <p>手指從影片正中間（播放鍵那一塊）往上滑會滑不動，從上半部、下半部或兩邊滑就好。</p>
+    <p>主頁上下滑換一支，滑到就播（手機規定先靜音），點一下畫面開聲音；有聲音後點一下是暫停／繼續。</p>
+    <p>長按畫面 0.7 秒叫出功能：刪除、標籤、分類、封存、在 YouTube 開啟。</p>
     <p>刪除按一下就刪，8 秒內可以按「復原」救回來。</p>
     <p>9 支會員專屬影片沒有放。</p>
     <p>標題沒寫器材或部位的動作，分類可能還有漏。</p>
@@ -296,7 +320,7 @@ nav.bottom .badge{
 <div id="undo-bar" role="status" hidden><span id="undo-text"></span><button id="undo-btn" type="button">復原</button></div>
 <div id="toast" role="status"></div>
 <script>
-/* 苗振動作庫 V4：只收 Shorts，整支播；播放器是一般的 YouTube 嵌入，不自動播、不靜音、不剪，點播放鍵才播（才有聲音）。
+/* 苗振動作庫 V4.3：只收 Shorts，整支播不剪；全螢幕上下滑，滑到就（先靜音）播，點一下開聲音，長按叫出功能。
    資料（標籤、封存、觀看紀錄）只存在這支手機的瀏覽器（localStorage），不上傳到任何地方。 */
 (function(){
 "use strict";
@@ -3958,7 +3982,7 @@ var DATA = [
   "note": "Jeff Nippard Shorts（英文）：Everyone Is Still Confused About Triceps Training"
  }
 ];
-var APP_VERSION = "苗振動作庫 V4.2（457 支 Shorts：苗振 419＋Jeff Nippard 38，整支播）";
+var APP_VERSION = "苗振動作庫 V4.3（457 支 Shorts：苗振 419＋Jeff Nippard 38，整支播）";
 var SRCS = ["苗振","Jeff Nippard"];
 var PARTS = ["肩-前束","肩-中束","肩-後束","肩-整體","背-背闊","背-上背","背-下背","臂-二頭長頭","臂-二頭短頭","臂-肱肌","臂-二頭","臂-三頭長頭","臂-三頭外側頭","臂-三頭","臂-前臂","胸-上胸","胸-中胸","胸-下胸","其他"];
 var EQUIPS = ["小飛鳥","龍門架","繩索","啞鈴","引體向上","雙槓臂屈伸","其他"];
@@ -4273,10 +4297,9 @@ function switchView(next){
   view = next;
   applyView();
   if(next!=="home" && was==="home"){ endView(); stopPlayer(); }
-  if(next==="home") closePanels();
   if(next==="classify"){ renderPlayPick(); renderFilters(); renderClassifyList(); renderTagMgmt(); renderNotices(); }
   else if(next==="home" && homeDirty){ goHome([]); }
-  else if(next==="home" && was!=="home"){ nowSec = null; settleSoon(0); }
+  else if(next==="home" && was!=="home"){ current = null; settleSoon(0); }
 }
 function applyView(){
   document.getElementById("view-home").hidden = view!=="home";
@@ -4376,7 +4399,7 @@ document.getElementById("btn-reset-rec").addEventListener("click", function(){
     armedReset = false;
     endView();
     state.posts.forEach(function(p){ delete p.stats; });
-    if(nowId && view==="home") startView(nowId);
+    if(view==="home"){ current = null; settleSoon(0); }
     delete state.watching;
     save(); renderClassifyList();
     btn.textContent = "重置推薦"; btn.classList.remove("armed");
@@ -4635,7 +4658,7 @@ document.getElementById("classify-list").addEventListener("click", function(e){
 function renderTagMgmt(){
   var wrap = document.getElementById("tag-mgmt");
   var tags = sortedTags();
-  if(!tags.length){ wrap.innerHTML = '<p class="setup-note">還沒有標籤：在主頁按右邊「標籤」，點「＋」建立。</p>'; return; }
+  if(!tags.length){ wrap.innerHTML = '<p class="setup-note">還沒有標籤：在主頁長按影片，點標籤列最前面的「＋」建立。</p>'; return; }
   wrap.innerHTML = tags.map(function(t){
     return '<div class="tagmgmt-row" data-tag="'+esc(t.name)+'">'+
       '<input type="text" value="'+esc(t.name)+'" aria-label="標籤名稱">'+
@@ -4680,55 +4703,87 @@ function render(){
   renderPlayPick(); renderFilters(); renderHome(); renderClassifyList(); renderTagMgmt(); renderNotices(); applyView();
 }
 
-/* ---------- 主頁：全螢幕一次一支，上下滑換下一支 ----------
-   影片是一般的 YouTube 嵌入（不自動播、不靜音），只放在停下來的那一支。
-   YouTube 的畫面會吃掉手指，所以影片上面蓋四塊透明板（上、下、左、右）接手指滑動，
-   只留正中間一個方塊沒蓋：那裡是 YouTube 的播放鍵，手指點下去是真的點到 YouTube，才會有聲音。 */
+/* ---------- 主頁：全螢幕一次一支，上下滑換下一支，滑到就播（整支、從頭播，播完重播） ----------
+   整頁只有一個 YouTube 播放器，放在目前這張卡片的正下面；手指碰到的永遠是上面那張透明卡片，
+   所以整個畫面都滑得動。功能鈕平常不出現，長按 0.7 秒才跳出來。 */
 var FEED_FIRST = 12, FEED_MORE = 10;
-var nowId = null, feedShown = 0, nowSec = null;
-function postSecHTML(id){
+function flash(text, hold){
+  var f = document.getElementById("flash");
+  f.textContent = text;
+  f.classList.remove("show"); f.classList.toggle("hold", !!hold);
+  if(!hold){ void f.offsetWidth; f.classList.add("show"); }
+}
+var feedShown = 0;
+function sectionHTML(id){
   var p = findPost(state, id), d = BYID[id];
   if(!p || !d) return "";
   return '<section class="post" data-id="'+esc(id)+'">'+
-    '<div class="vframe"><img class="post-photo" src="'+esc(ytThumb(d.id))+'" alt="" loading="lazy" draggable="false"><div class="yt-slot"></div></div>'+
-    '<div class="catch c-top"></div><div class="catch c-bottom"></div><div class="catch c-left"></div><div class="catch c-right"></div>'+
-    '<div class="info"><b>'+esc(d.name)+'</b><span>'+esc(srcLabel(d))+' · '+esc(catOf(d))+'</span></div>'+
-    '<div class="side">'+
-      '<button type="button" class="side-btn del" data-act="fdel">刪除</button>'+
-      '<button type="button" class="side-btn" data-act="ftag">標籤</button>'+
-      '<button type="button" class="side-btn" data-act="fmenu">分類</button>'+
-    '</div>'+
-    '<div class="panel" hidden></div>'+
-  '</section>';
+    '<div class="embed-wrap" data-embed="'+esc(id)+'"><img class="post-photo" src="'+esc(ytThumb(d.id))+'" alt="" loading="lazy" draggable="false"></div>'+
+    '<div class="ov">'+
+    '<div class="ov-info"><b>'+esc(d.name)+'</b>　'+esc(srcLabel(d))+' · '+esc(catOf(d))+(d.note ? '<div class="ov-note">'+esc(d.note)+'</div>' : '')+'</div>'+
+    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
+    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>'+
+    '<div class="ov-row ov-line">'+
+    '<button class="ov-btn del" type="button" data-act="ov-del">刪除</button>'+
+    '<button class="ov-btn" type="button" data-act="ov-menu">分類</button>'+
+    '<button class="ov-btn" type="button" data-act="ov-arc">封存</button>'+
+    '<a class="ov-btn" data-act="ov-yt" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">在 YouTube 開啟</a>'+
+    '<div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div></div>'+
+    '</div></section>';
 }
 function feedEl(){ return document.getElementById("feed"); }
-function feedSecs(){ return Array.prototype.slice.call(feedEl().querySelectorAll(".post")); }
+function feedSecs(){ return Array.prototype.slice.call(feedEl().querySelectorAll(":scope > .post")); }
+function mountHTML(html){
+  var holder = document.createElement("div");
+  holder.innerHTML = html;
+  var added = Array.prototype.slice.call(holder.children);
+  added.forEach(function(sec){ feedEl().appendChild(sec); bindSec(sec); });
+  return added;
+}
+function bindSec(sec){
+  var post = findPost(state, sec.getAttribute("data-id"));
+  if(!post) return;
+  bindTagRow(sec, post);
+  sec.dataset.tagsig = tagSig(post);
+  bindLongPress(sec);
+}
 function moreFeed(n){
   if(feedShown >= homeOrder.length) return;
   var next = homeOrder.slice(feedShown, feedShown + n);
   feedShown += next.length;
-  feedEl().insertAdjacentHTML("beforeend", next.map(postSecHTML).join(""));
+  mountHTML(next.map(sectionHTML).join(""));
+}
+function clearFeed(){
+  Array.prototype.slice.call(feedEl().children).forEach(function(n){ if(n.id!=="player-layer") n.parentNode.removeChild(n); });
 }
 function renderHome(){
   homeOrder = homeOrder.filter(function(id){ var p = findPost(state, id); return p && !p.archivedAt; });
-  unmountPlayer();
-  var feed = feedEl();
-  feed.innerHTML = "";
-  feedShown = 0; nowSec = null;
+  endView(); current = null;
+  hideUi(); layerOff(); pausePlayer();
+  clearFeed();
+  feedShown = 0;
+  var homeView = document.getElementById("view-home");
   if(!homeOrder.length){
-    feed.innerHTML = '<div class="empty"><div class="big">💪</div><h1>沒有影片</h1><p>'+
-      (state.posts.length ? "選的分類沒有影片，到「分類」頁換一個。" : "可以到「分類」頁用「備份匯出／匯入」把之前的備份匯回來。")+'</p></div>';
+    homeView.classList.add("bare");
+    var div = document.createElement("div");
+    div.className = "empty";
+    div.innerHTML = '<div class="big">💪</div><h1>沒有影片</h1><p>'+(state.posts.length ? "選的分類沒有影片，到「分類」頁換一個。" : "可以到「分類」頁用「備份匯出／匯入」把之前的備份匯回來。")+'</p>'+
+      '<div class="row"><button class="btn primary" type="button" id="empty-menu">到分類頁</button></div>';
+    feedEl().appendChild(div);
+    document.getElementById("empty-menu").addEventListener("click", function(){ switchView("classify"); });
     return;
   }
+  homeView.classList.remove("bare");
   moreFeed(FEED_FIRST);
 }
 function feedTo(index){
   var feed = feedEl();
   feed.scrollTop = index * Math.max(1, feed.clientHeight);
+  current = null;
   settleSoon(0);
 }
 
-/* 停下來才在這支放播放器；滑走的那支把播放器拿掉（聲音就停） */
+/* ---------- 滑動：停下來才在這支播 ---------- */
 var settleTimer = null;
 function settleSoon(ms2){ clearTimeout(settleTimer); settleTimer = setTimeout(settle, ms2==null ? 160 : ms2); }
 function secAtScroll(){
@@ -4741,91 +4796,112 @@ function settle(){
   if(view!=="home") return;
   var sec = secAtScroll();
   if(!sec) return;
+  if(Math.abs(sec.offsetTop - feedEl().scrollTop) > 4){ settleSoon(); return; }   // 還沒對齊（慣性還在滑）
   var secs = feedSecs();
   if(secs.indexOf(sec) >= secs.length - 3) moreFeed(FEED_MORE);
-  if(sec===nowSec && sec.querySelector("iframe")) return;
   activate(sec);
 }
-function activate(sec){
-  unmountPlayer();
-  closePanels();
-  nowSec = sec;
-  nowId = sec.getAttribute("data-id");
-  var d = BYID[nowId];
-  var f = document.createElement("iframe");
-  f.src = ytEmbed(d);
-  f.title = d.name;
-  f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-  f.setAttribute("allow", "encrypted-media; picture-in-picture");
-  f.setAttribute("allowfullscreen", "");
-  sec.querySelector(".yt-slot").appendChild(f);
-  sec.classList.add("live");
-  startView(nowId);
-}
-function unmountPlayer(){
-  endView();
-  Array.prototype.forEach.call(document.querySelectorAll("#feed .yt-slot iframe"), function(f){ f.parentNode.removeChild(f); });
-  Array.prototype.forEach.call(document.querySelectorAll("#feed .post.live"), function(s){ s.classList.remove("live"); });
-}
-function stopPlayer(){ unmountPlayer(); }
-feedEl().addEventListener("scroll", function(){ settleSoon(); }, {passive:true});
-window.addEventListener("resize", function(){ if(view==="home") settleSoon(); });
+feedEl().addEventListener("scroll", function(){
+  var feed = this;
+  if(uiShownTop!==null){
+    var typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if(!typing && Math.abs(feed.scrollTop - uiShownTop) > 40) hideUi();
+  }
+  if(passMode) setPass(false);
+  settleSoon();
+}, {passive:true});
+window.addEventListener("resize", function(){ if(current) placeLayer(current.sec); settleSoon(); });
 
-/* 右邊按鈕：刪除（按一下就刪，8 秒內可復原）、標籤、分類 */
-function closePanels(){
-  Array.prototype.forEach.call(document.querySelectorAll("#feed .panel"), function(p){ if(!p.hidden){ p.hidden = true; p.innerHTML = ""; } });
+/* ---------- 長按 0.7 秒叫出功能；點一下：靜音時只開聲音，有聲時暫停／繼續 ---------- */
+var longPressAt = 0;
+function bindLongPress(sec){
+  var wrap = sec.querySelector("[data-embed]");
+  var timer = null, sx = 0, sy = 0;
+  function cancel(){ clearTimeout(timer); timer = null; }
+  wrap.addEventListener("touchstart", function(e){
+    var t = e.touches && e.touches[0];
+    sx = t ? t.clientX : 0; sy = t ? t.clientY : 0;
+    cancel();
+    if(e.touches && e.touches.length > 1) return;
+    timer = setTimeout(function(){ timer = null; longPressAt = Date.now(); showUi(); }, 700);
+  }, {passive:true});
+  wrap.addEventListener("touchmove", function(e){
+    var t = e.touches && e.touches[0];
+    if(t && (Math.abs(t.clientX-sx) > 10 || Math.abs(t.clientY-sy) > 10)) cancel();
+  }, {passive:true});
+  wrap.addEventListener("touchend", cancel);
+  wrap.addEventListener("touchcancel", cancel);
+  wrap.addEventListener("contextmenu", function(e){ e.preventDefault(); longPressAt = Date.now(); showUi(); });
 }
-function openPanel(sec){
-  var id = sec.getAttribute("data-id"), p = findPost(state, id), d = BYID[id];
-  var panel = sec.querySelector(".panel");
-  if(!panel.hidden){ closePanels(); return; }
-  closePanels();
-  panel.innerHTML =
-    '<div class="p-name">'+esc(d.name)+'</div>'+
-    '<div class="p-meta">'+esc(srcLabel(d))+' · '+esc(catOf(d))+'</div>'+
-    (d.note ? '<div class="p-note">'+esc(d.note)+'</div>' : '')+
-    '<div class="tagrow" aria-label="分類標籤">'+tagRowHTML(p)+'</div>'+
-    '<div class="newtag-row" hidden><input type="text" placeholder="新增分類，例：握法" aria-label="新增分類" enterkeyhint="done">'+
-    '<button class="btn primary" type="button" data-act="submit-tag">新增</button></div>'+
-    '<div class="p-btns">'+
-    '<a class="yt-link" data-act="p-yt" href="'+esc(ytWatch(d))+'" target="_blank" rel="noopener">在 YouTube 開啟</a>'+
-    '<button class="arc-btn" type="button" data-act="p-arc">封存</button>'+
-    '<button class="arc-btn" type="button" data-act="p-close">收起</button></div>';
-  panel.hidden = false;
-  bindTagRow(panel, p);
-  panel.setAttribute("data-id", id);
-  panel.dataset.tagsig = tagSig(p);
+var uiShownTop = null, uiShownAt = 0;
+function showUi(){
+  document.getElementById("view-home").classList.add("show-ui");
+  uiShownTop = feedEl().scrollTop;
+  uiShownAt = Date.now();
+  hintDone();
 }
+function hideUi(){
+  document.getElementById("view-home").classList.remove("show-ui");
+  uiShownTop = null;
+  Array.prototype.forEach.call(document.querySelectorAll("#feed .newtag-row"), function(r){ r.hidden = true; });
+}
+function uiShown(){ return document.getElementById("view-home").classList.contains("show-ui"); }
 feedEl().addEventListener("click", function(e){
-  var t = e.target && e.target.closest ? e.target.closest("[data-act]") : null;
-  if(!t) return;
-  var sec = t.closest(".post");
+  var t = e.target;
+  var act = t && t.closest ? t.closest("[data-act]") : null;
+  if(act && act.closest(".ov")){ ovAct(act); return; }
+  if(t && t.closest && t.closest(".ov, button, a, input")) return;
+  if(Date.now() - longPressAt < 700) return;   // 長按放開時的那一下不算
+  if(uiShown()){ if(Date.now() - uiShownAt >= 600) hideUi(); return; }
+  var sec = t && t.closest ? t.closest(".post") : null;
+  if(!sec || !current || current.sec!==sec) return;
+  if(!soundOn) soundUp();        // 靜音時：只開聲音，不暫停
+  else togglePause();            // 已經有聲音：暫停／繼續
+});
+function ovAct(btn){
+  var sec = btn.closest(".post");
   if(!sec) return;
-  var id = sec.getAttribute("data-id"), act = t.getAttribute("data-act");
-  if(act==="fdel"){ deletePost(id); return; }
-  if(act==="ftag"){ openPanel(sec); return; }
-  if(act==="fmenu"){ switchView("classify"); return; }
-  if(act==="p-close"){ closePanels(); return; }
-  if(act==="p-yt"){ if(current && current.id===id) current.open = true; return; }
-  if(act==="p-arc"){
+  var id = sec.getAttribute("data-id"), act = btn.getAttribute("data-act");
+  if(act==="ov-del"){ hideUi(); deletePost(id); return; }
+  if(act==="ov-menu"){ hideUi(); switchView("classify"); return; }
+  if(act==="ov-yt"){ markStrong(sec, "open"); pausePlayer(); return; }
+  if(act==="ov-arc"){
     var post = findPost(state, id);
     if(!post) return;
     post.archivedAt = Date.now();
+    hideUi();
     save(); toast("已封存，不會在主頁出現；到分類頁「封存」可以移回");
     removeSec(id);
     renderFilters();
   }
-});
-/* 從畫面拿掉一支：後面那支會補上來，停下來就放它的播放器 */
+}
+/* 第一次用的提示：打開時在上面出現幾秒；長按過一次就不再出現 */
+var HINT_KEY = "miaozhen.hint";
+function hintDone(){
+  try{ if(store) store.setItem(HINT_KEY, "done"); }catch(e){}
+  document.getElementById("hint").hidden = true;
+}
+function hintMaybe(){
+  var h = document.getElementById("hint");
+  var v = null; try{ v = store ? store.getItem(HINT_KEY) : "done"; }catch(e){}
+  if(v==="done") return;
+  var n = (parseInt(v, 10) || 0) + 1;
+  try{ store.setItem(HINT_KEY, n >= 5 ? "done" : String(n)); }catch(e){}
+  h.hidden = false;
+  setTimeout(function(){ h.hidden = true; }, 6000);
+}
+
+/* 從畫面拿掉一支：後面那支補上來，停下來就播它 */
 function removeSec(id){
-  var sec = feedEl().querySelector('.post[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
   var hi = homeOrder.indexOf(id);
   if(hi>=0){ homeOrder.splice(hi, 1); if(hi < feedShown) feedShown = Math.max(0, feedShown-1); }
+  var sec = feedEl().querySelector(':scope > .post[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
   if(!sec) return;
-  var wasNow = sec===nowSec;
-  if(wasNow){ unmountPlayer(); nowSec = null; nowId = null; }
+  if(current && current.sec===sec){ endView(); current = null; layerOff(); pausePlayer(); }
   sec.parentNode.removeChild(sec);
-  if(!feedSecs().length){ moreFeed(FEED_FIRST); if(!feedSecs().length) renderHome(); }
+  if(!feedSecs().length){ moreFeed(FEED_FIRST); if(!feedSecs().length){ renderHome(); return; } }
+  var feed = feedEl(), h = feed.clientHeight || 1;
+  feed.scrollTop = Math.round(feed.scrollTop / h) * h;
   if(view==="home") settleSoon(0);
 }
 
@@ -4836,11 +4912,12 @@ function deletePost(id){
   state.posts.forEach(function(p, i){ if(p.id===id) idx = i; });
   if(idx<0) return;
   var post = state.posts[idx], homeIdx = homeOrder.indexOf(id);
-  var sec = feedEl().querySelector('.post[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
+  var sec = feedEl().querySelector(':scope > .post[data-id="'+(window.CSS && CSS.escape ? CSS.escape(id) : id)+'"]');
   var secIdx = sec ? feedSecs().indexOf(sec) : -1;
-  if(nowId===id) endView();
+  var wasNow = !!(current && current.id===id && view==="home");
+  if(current && current.id===id){ current.tag = true; endView(); }
   state.posts.splice(idx, 1);
-  lastDel = {post:post, idx:idx, homeIdx:homeIdx, secIdx:secIdx, wasNow:nowId===id && view==="home"};
+  lastDel = {post:post, idx:idx, homeIdx:homeIdx, secIdx:secIdx, wasNow:wasNow};
   removeSec(id);
   save(); renderFilters();
   if(view==="classify"){ renderPlayPick(); renderTagMgmt(); }
@@ -4861,13 +4938,15 @@ document.getElementById("undo-btn").addEventListener("click", function(){
     homeOrder.splice(Math.min(u.homeIdx, homeOrder.length), 0, id);
     if(u.secIdx>=0){
       var secs = feedSecs(), holder = document.createElement("div");
-      holder.innerHTML = postSecHTML(id);
+      holder.innerHTML = sectionHTML(id);
       var el = holder.firstChild;
       if(u.secIdx < secs.length) feedEl().insertBefore(el, secs[u.secIdx]); else feedEl().appendChild(el);
+      bindSec(el);
       feedShown += 1;
       if(view==="home"){
-        if(u.wasNow){ unmountPlayer(); nowSec = null; feedTo(u.secIdx); }
-        else if(nowSec){ var ni = feedSecs().indexOf(nowSec); var feed = feedEl(); feed.scrollTop = ni * Math.max(1, feed.clientHeight); }
+        var feed = feedEl(), h = Math.max(1, feed.clientHeight);
+        if(u.wasNow) feedTo(u.secIdx);
+        else if(current){ feed.scrollTop = feedSecs().indexOf(current.sec) * h; placeLayer(current.sec); }
       }
     }
   }
@@ -4877,25 +4956,23 @@ document.getElementById("undo-btn").addEventListener("click", function(){
   toast("已復原");
 });
 
-/* ---------- 觀看紀錄：網頁看不到 YouTube 播到哪，只記這支停在畫面上多久 ---------- */
+/* ---------- 觀看紀錄 ---------- */
 var current = null;
 var MAX_DWELL = 600;
-function markStrong(sec, kind){ if(current && current.id===sec.getAttribute("data-id")) current[kind] = true; }
-function startView(id){
-  endView();
-  current = {id:id, start:Date.now(), shownAt:Date.now(), played:0, loops:0, sound:false, tag:false, open:false};
-}
+function markStrong(sec, kind){ if(current && current.sec===sec) current[kind] = true; }
 function viewEvent(c, now){
   var post = findPost(state, c.id);
   if(!post) return null;
-  var dwell = Math.min(MAX_DWELL, Math.max(0, (now - c.shownAt)/1000));
-  return {id:c.id, t:c.start, secs:dwell, duration:0, loops:0, sound:false, tag:c.tag, open:c.open};
+  var strong = c.sound || c.tag || c.open;
+  if(!c.shownAt && !strong) return null;
+  var dwell = c.shownAt ? Math.min(MAX_DWELL, Math.max(0, (now - c.shownAt)/1000)) : 0;
+  return {id:c.id, t:c.start, secs:c.played>0 ? Math.min(MAX_DWELL, c.played) : dwell,
+    duration:c.dur||0, loops:c.loops, sound:c.sound, tag:c.tag, open:c.open};
 }
 function endView(){
   if(!current || current.ended) return;
   var c = current;
   c.ended = true;
-  current = null;
   var hadWatching = !!state.watching;
   delete state.watching;
   var ev = viewEvent(c, Date.now());
@@ -4911,13 +4988,200 @@ setInterval(function(){
   save();
 }, 4000);
 document.addEventListener("visibilitychange", function(){
-  if(document.hidden){ endView(); flushSave(); }
-  else if(view==="home" && nowId && findPost(state, nowId)) startView(nowId);
+  if(document.hidden){ endView(); flushSave(); pausePlayer(); }
+  else if(view==="home"){ current = null; settleSoon(0); }
 });
 window.addEventListener("pagehide", function(){ endView(); flushSave(); });
 
+/* ---------- YouTube 播放器：整頁只有一個，換支時 loadVideoById，整支從頭播，播完重播 ---------- */
+var player = null, playerReady = false, apiState = "idle", pending = null;
+var soundOn = false, soundCheck = null, passMode = false;
+function layerOff(){
+  document.getElementById("player-layer").classList.add("off");
+  Array.prototype.forEach.call(document.querySelectorAll("#feed .post.live"), function(s){ s.classList.remove("live"); });
+}
+function layerOn(){
+  if(view!=="home" || !current) return;
+  document.getElementById("player-layer").classList.remove("off");
+  current.sec.classList.add("live");
+}
+/* 把播放器移到這張卡片正下面（只改位置，不搬動元素，YouTube 不會重新載入） */
+function placeLayer(sec){
+  var l = document.getElementById("player-layer"), feed = feedEl();
+  l.style.top = sec.offsetTop + "px";
+  l.style.height = (feed.clientHeight || sec.offsetHeight) + "px";
+}
+function loadApi(){
+  if(apiState!=="idle") return;
+  apiState = "loading";
+  window.onYouTubeIframeAPIReady = makePlayer;
+  var s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.async = true;
+  s.onerror = function(){ apiFailed("連不到 YouTube，檢查網路後重新打開"); };
+  document.head.appendChild(s);
+  setTimeout(function(){ if(apiState==="loading") apiFailed("YouTube 播放器 20 秒都沒載入，檢查網路後重新打開"); }, 20000);
+}
+function apiFailed(msg){
+  apiState = "failed";
+  toast(msg+"；長按影片可以在 YouTube 開", 8000);
+}
+function makePlayer(){
+  if(player) return;
+  var d = pending ? BYID[pending.id] : DATA[0];
+  player = new YT.Player("yt-player", {
+    width:"100%", height:"100%", videoId:d.id, host:"https://www.youtube.com",
+    playerVars:{autoplay:1, mute:1, playsinline:1, rel:0, controls:0, disablekb:1, fs:0, iv_load_policy:3, modestbranding:1, origin:location.origin},
+    events:{onReady:onReady, onStateChange:onState, onError:onYtError}
+  });
+  apiState = "ready";
+  var f = document.querySelector("#player-layer iframe");
+  if(f){
+    f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+    f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+    f.setAttribute("allowfullscreen", "");
+  }
+}
+function onReady(){
+  playerReady = true;
+  var f = player.getIframe && player.getIframe();
+  if(f) f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  player.mute();
+  if(pending){ var c = pending; pending = null; if(current===c) loadInto(c, true); }
+}
+function loadInto(c, first){
+  c.loadedAt = Date.now();
+  if(first && player.getVideoData && player.getVideoData().video_id===c.id){ player.seekTo(0, true); player.playVideo(); }
+  else player.loadVideoById({videoId:c.id, startSeconds:0});
+  if(soundOn){ player.unMute(); player.setVolume(100); } else player.mute();
+  muteTip();
+  clearTimeout(soundCheck);
+  // 有聲音時 iPhone 可能不讓它自己播：2.5 秒還沒開始播，就改回靜音繼續播（不停住）
+  soundCheck = setTimeout(function(){
+    if(current!==c || !playerReady) return;
+    var st = player.getPlayerState();
+    if(st!==1 && st!==3 && !c.userPaused){
+      if(soundOn){ soundOn = false; player.mute(); muteTip(); }
+      player.playVideo();
+    }
+  }, 2500);
+}
+function activate(sec){
+  if(current && current.sec===sec && !current.ended){
+    if(playerReady && current.shownAt){ layerOn(); if(!current.userPaused) player.playVideo(); }
+    return;
+  }
+  document.getElementById("flash").classList.remove("hold","show");
+  setPass(false);
+  endView();
+  hideUi();
+  var id = sec.getAttribute("data-id");
+  var post = findPost(state, id);
+  if(!post) return;
+  current = {sec:sec, id:id, start:Date.now(), shownAt:0, played:0, lastT:null, loops:0, lastLoopAt:0, dur:0, sound:false, tag:false, open:false, userPaused:false};
+  if(sec.dataset.tagsig!==tagSig(post) && sec.querySelector(".newtag-row").hidden){
+    sec.querySelector(".tagrow").innerHTML = tagRowHTML(post);
+    bindTagRow(sec, post);
+    sec.dataset.tagsig = tagSig(post);
+  }
+  layerOff();
+  placeLayer(sec);
+  if(apiState==="failed") return;
+  if(!playerReady){ pending = current; loadApi(); return; }
+  loadInto(current, false);
+}
+function pausePlayer(){ if(playerReady){ try{ player.pauseVideo(); }catch(e){} } }
+function stopPlayer(){ setPass(false); hideUi(); pausePlayer(); layerOff(); current = null; }
+function togglePause(){
+  if(!playerReady || !current) return;
+  var st = player.getPlayerState();
+  if(st===1 || st===3){ current.userPaused = true; player.pauseVideo(); flash("暫停", true); }
+  else{
+    current.userPaused = false; player.playVideo(); flash("▶");
+    var c = current;
+    // iPhone 不讓網頁自己恢復有聲播放時：改成讓手指直接點到 YouTube 播放器
+    setTimeout(function(){ if(c===current && !c.userPaused && player.getPlayerState()!==1 && player.getPlayerState()!==3) setPass(true); }, 900);
+  }
+}
+function loopBack(c){
+  if(Date.now() - c.lastLoopAt > 800){ c.loops++; c.lastLoopAt = Date.now(); }
+  c.lastT = 0;
+  player.seekTo(0, true);
+  player.playVideo();
+}
+function onState(e){
+  var c = current;
+  if(!c || c.ended) return;
+  var vd = player.getVideoData ? player.getVideoData() : null;
+  if(vd && vd.video_id && vd.video_id!==c.id) return;   // 還是上一支的事件
+  if(e.data===1 || e.data===2 || e.data===3 || e.data===5) layerOn();   // 這支已經在播放器裡：蓋上播放器，不再只看縮圖
+  if(e.data===1){
+    if(!c.shownAt) c.shownAt = Date.now();
+    if(!c.dur){ try{ c.dur = player.getDuration() || 0; }catch(err){} }
+    if(passMode) setTimeout(function(){ setPass(false); }, 300);
+    if(!c.userPaused) document.getElementById("flash").classList.remove("hold");
+    if(!passMode && soundOn && player.isMuted && !player.isMuted()) c.sound = true;
+    muteTip();
+  }else if(e.data===0){
+    loopBack(c);
+  }
+}
+/* 量實際播了幾秒 */
+setInterval(function(){
+  var c = current;
+  if(!playerReady || !c || c.ended || view!=="home") return;
+  if(player.getPlayerState()!==1) return;
+  var vd = player.getVideoData ? player.getVideoData() : null;
+  if(vd && vd.video_id && vd.video_id!==c.id) return;
+  var t = player.getCurrentTime();
+  if(c.lastT!=null){ var dt = t - c.lastT; if(dt>0 && dt<1.5) c.played += dt; }
+  c.lastT = t;
+}, 250);
+function onYtError(){
+  var c = current;
+  if(!c || c.ended) return;
+  var id = c.id;
+  endView(); current = null;
+  toast("這支播不了，已跳過；可以長按別支、在分類頁點它再試", 4000);
+  removeSec(id);
+}
+/* ---------- 聲音 ----------
+   iPhone 規定網頁一開始只能靜音自動播。點一下畫面：網頁先叫 YouTube 開聲音；
+   iPhone 若因此把影片停住，就把這一下讓給 YouTube 自己的播放器（下一下手指會直接點到它），
+   點到後就有聲音，之後換片盡量沿用有聲，不行就靜音繼續播，不會停住。沒有「開聲音」鈕。 */
+function soundUp(){
+  if(!playerReady || !current) return;
+  var c = current;
+  soundOn = true;
+  try{
+    player.unMute(); player.setVolume(100);
+    if(player.getPlayerState()!==1) player.playVideo();
+  }catch(e){}
+  muteTip();
+  setTimeout(function(){
+    if(c!==current || c.userPaused) return;
+    var st = player.getPlayerState();
+    if(st===1 || st===3){ c.sound = true; return; }
+    setPass(true);   // 被 iPhone 停住：讓下一下直接點到 YouTube
+  }, 900);
+}
+function setPass(on){
+  passMode = !!on;
+  document.getElementById("player-layer").classList.toggle("pass", passMode);
+  if(current) current.sec.classList.toggle("pass", passMode);
+  if(passMode) flash("再點一下畫面，就有聲音", true);
+  else document.getElementById("flash").classList.remove("hold");
+}
+function muteTip(){
+  var tip = document.getElementById("mute-tip");
+  var muted = true;
+  try{ muted = !playerReady || player.isMuted(); }catch(e){}
+  tip.hidden = !(view==="home" && current && muted);
+}
+
 render();
 feedTo(0);
+hintMaybe();
 })();
 </script>
 </body>
